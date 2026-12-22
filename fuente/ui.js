@@ -1,8 +1,8 @@
 // ===== PARA ACTUALIZAR: si vuelve a haber descarga, poner el caudal en litros por segundo y desde cuándo.
 // El botón «Ahora» suma en vivo desde esa hora.
 // Si no hay acuerdo sobre si paró, «disputa» reemplaza el mensaje. Vaciarla cuando se aclare.
-const AHORA={caudal:0,desde:'2026-12-20T23:51',dato:'2026-12-22T14:00',nota:'Dato de la empresa, compatible con el sensor de la DGA.',
-disputa:'<b>No está claro si se detuvo.</b> La empresa dice que paró el 20 de diciembre a las 23:51. La SMA encontró 10 litros por segundo de ácido el 21 en la mañana. A ese ritmo es menos de 1 millón de litros por día.'};
+const AHORA={caudal:0,desde:'2026-12-20T23:51',dato:'2026-12-22T20:16',nota:'Dato de la empresa, compatible con el sensor de la DGA.',
+disputa:'<b>No está claro si se detuvo.</b> La empresa dice que paró el 20 de diciembre a las 23:51. La SMA encontró 10 litros por segundo de ácido el 21 en la mañana, y la ministra de Salud dice que esa noche seguía un flujo pequeño. A ese ritmo es menos de 1 millón de litros por día.'};
 const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
 const T=d=>+new Date(d.length>10?d:d+'T00:00'),TS=EV.map(e=>T(e.d)),NE=EV.length;
 const nf=(v,d=0)=>v.toLocaleString('es-CL',{minimumFractionDigits:d,maximumFractionDigits:d});
@@ -17,7 +17,7 @@ const rate=t=>t>=R0&&t<R1?745:t<T('2026-11-27T21:59')?0:Math.max(0,(litAt(LIT.c,
 const HR={'03':'11:22','04':'11:04','05':'10:53','06':'10:46','09':'11:42',10:'10:43',11:'11:04',12:'13:51',13:'10:49',14:'10:01',15:'11:26',16:'10:35',17:'10:26',18:'12:26',19:'10:44',20:'10:06'};
 const LK=Object.keys(LAB).filter(k=>LAB[k]['RM-LA']).sort(),LT=LK.map(k=>T(`2026-12-${k}T${HR[k]}`));
 const kn=(pt,ext)=>LK.filter(k=>LAB[k][pt]).map(k=>[T(`2026-12-${k}T${HR[k]}`),LAB[k][pt].Ma]).concat(ext.map(([d,v])=>[T(d),v])).sort((a,b)=>a[0]-b[0]);
-const EXT=[['2026-11-24T12:00',.51],['2026-11-25T10:00',.6],['2026-11-25T12:30',20],['2026-11-25T18:00',2.5],['2026-11-27T22:00',.9],['2026-11-28T08:00',7],['2026-12-01T12:00',7],['2026-12-07T12:00',14],['2026-12-08T10:00',1.6],['2026-12-09T03:00',1.8],['2026-12-19T08:30',1.9],['2026-12-19T09:30',70],['2026-12-21T00:00',63],['2026-12-21T09:00',26],['2026-12-21T12:00',7],['2026-12-21T20:00',4.6],['2026-12-22T10:44',2.7]];
+const EXT=[['2026-11-24T12:00',.51],['2026-11-25T10:00',.6],['2026-11-25T12:30',20],['2026-11-25T18:00',2.5],['2026-11-27T22:00',.9],['2026-11-28T08:00',7],['2026-12-01T12:00',7],['2026-12-07T12:00',14],['2026-12-08T10:00',1.6],['2026-12-09T03:00',1.8],['2026-12-19T08:30',1.9],['2026-12-19T09:30',70],['2026-12-21T00:00',63],['2026-12-21T09:00',26],['2026-12-21T12:00',7],['2026-12-21T20:00',4.6],['2026-12-22T10:44',1.6]];
 const MN={la:kn('RM-LA',EXT),ay:kn('SF-AYL',EXT.map(([d,v])=>[d,v<1?v:v*2.2])),vt:kn('SF-VTO',EXT.map(([d,v])=>[d,v<1?v:v*3.4]))};
 const li=(a,t)=>{if(t<=a[0][0])return a[0][1];if(t>=a[a.length-1][0])return a[a.length-1][1];let i=1;while(a[i][0]<t)i++;const f=(t-a[i-1][0])/(a[i][0]-a[i-1][0]);return Math.exp(Math.log(a[i-1][1])*(1-f)+Math.log(a[i][1])*f)};
 const RAMP=[[.5,'#7f9aa3'],[1.5,'#94a89f'],[4,'#dcc04a'],[10,'#ea9a35'],[22,'#e4632d'],[45,'#d42f5c'],[110,'#a21fb0'],[260,'#7a1cc4']].map(([v,c])=>[Math.log(v),c.match(/\w\w/g).map(x=>parseInt(x,16))]);
@@ -91,7 +91,8 @@ rie:{t:'Riego',r:'Rojo: el agua supera más de 10 veces la norma de riego, o el 
 {d:'2026-12-14T09:00',n:2,o:[['Mapocho',.5]],x:'La Asociación Canal de Las Mercedes informa que el cobre y el manganeso han bajado, pero siguen sobre la norma de riego. Aun así señala que se puede seguir regando, con precauciones.',c:'v',s:['bbor','repag']},
 {d:'2026-12-16T12:00',n:2,o:[['Mapocho',.5]],x:'La Delegación Presidencial informa que algunos metales siguen sobre la norma en canales que usan agua del Mapocho. El Gobierno de Santiago menciona el canal Las Mercedes.',c:'v',s:['repag','wiki']},
 {d:'2026-12-19T18:00',n:2,o:[['Mapocho',0]],x:'El Gobierno ordena cerrar las 19 bocatomas y decreta emergencia agrícola. Es el primer cierre obligatorio encontrado, 24 días después del primer derrame. Entre el 3 y el 18, las 14 muestras del río superaban la norma de riego.',c:'v',s:['frut','radag','mt']},
-{d:'2026-12-21T12:00',n:2,o:[['Mapocho',0]],x:'Las 19 bocatomas siguen cerradas y no hay fecha para reabrir. Agricultores de El Monte denuncian daños en sus cultivos. El ministro de Agricultura dice que los análisis no han acreditado daño.',c:'d',s:['uchile','campos','wiki']}]},
+{d:'2026-12-21T12:00',n:2,o:[['Mapocho',0]],x:'Las 19 bocatomas siguen cerradas y no hay fecha para reabrir. Agricultores de El Monte denuncian daños en sus cultivos. El ministro de Agricultura dice que los análisis no han acreditado daño.',c:'d',s:['uchile','campos','wiki']},
+{d:'2026-12-22T17:00',n:2,o:[['Mapocho',0]],x:'Las 19 bocatomas siguen cerradas. El Gobierno evalúa reabrirlas, sin fecha, y dice que depende de la calidad del agua. También confirma que entre el 25 de noviembre y el 18 de diciembre se regó con agua contaminada.',c:'v',s:['camp','minrec','mang']}]},
 fau:{t:'Flora y fauna',r:'Rojo: pH del Mapocho bajo 6, el mínimo para la vida acuática, o animales muertos informados.',e:[
 {d:'2002-01-01',n:0,o:[['Mapocho',null]],x:'Los peces, aves, ranas y coipos del río dependen del agua que baja. Sin alerta registrada en esta fecha.',c:'c',s:['df']},
 {d:'2025-06-02',n:1,o:[['Mapocho',null]],x:'La DGA encuentra cobre, manganeso y arsénico sobre la norma, con el agua de color calipso.',c:'v',s:['dga25']},
@@ -104,7 +105,8 @@ fau:{t:'Flora y fauna',r:'Rojo: pH del Mapocho bajo 6, el mínimo para la vida a
 {d:'2026-12-12T00:00',n:1,o:[['Mapocho',null]],x:'El pH se recupera. Los metales siguen sobre lo habitual.',c:'v',s:['mt']},
 {d:'2026-12-19T08:00',n:2,o:[['Mapocho',null]],x:'Llega el ácido con cobre y el pH cae a 4,2. Las autoridades piden que los animales no beban del río. La SMA advierte riesgo para la flora y la fauna.',c:'v',s:['mt','bbag','clinic19']},
 {d:'2026-12-21T12:00',n:2,o:[['Mapocho',null]],x:'El alcalde de Padre Hurtado informa carpas y otros peces muertos en Padre Hurtado y Maipú. No se encontró un recuento oficial ni una confirmación de Sernapesca.',c:'u',s:['orre','df','eco']},
-{d:'2026-12-22T10:44',n:2,o:[['Mapocho',null]],x:'El pH del río vuelve a lo normal, pero hay registros de peces muertos y agonizando en El Monte. La autoridad ambiental fue a terreno y espera resultados: todavía no se puede atribuir al derrame.',c:'v',s:['fact','mt']}]}};
+{d:'2026-12-22T10:44',n:2,o:[['Mapocho',null]],x:'El pH del río vuelve a lo normal, pero hay registros de peces muertos y agonizando en El Monte. La autoridad ambiental fue a terreno y espera resultados: todavía no se puede atribuir al derrame.',c:'v',s:['fact','mt']},
+{d:'2026-12-22T19:03',n:2,o:[['Mapocho',null]],x:'Un club de Las Condes informa cisnes, patos y peces muertos en una laguna que se llenaba con agua del Mapocho. También hay registros de peces muertos en El Monte. La causa no está probada en ninguno de los dos casos. Sernapesca presentó una denuncia.',c:'u',s:['golf','pesca','fact']}]}};
 const EK=['pot','rie','fau'];let ES={},abierto=null;
 const IC=v=>v===null?'<svg viewBox="0 0 12 12"><circle cx="6" cy="6" r="4" class="n"/></svg>':v===1?'<svg viewBox="0 0 12 12"><path d="M2 6.5 5 9.4 10 3" class="s"/></svg>':v===0?'<svg viewBox="0 0 12 12"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7" class="x"/></svg>':'<svg viewBox="0 0 12 12"><circle cx="6" cy="6" r="4" class="n"/><path d="M6 2a4 4 0 0 1 0 8z" class="h"/></svg>';
 const NOTA={pot:()=>'',rie:v=>v===1?'19 canales abiertos':v===0?'19 canales cortados':'algunos canales cortados',fau:()=>'no se puede cortar'};

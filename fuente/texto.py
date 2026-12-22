@@ -17,21 +17,21 @@ PREGUNTAS = [
      'Unos 447 millones de litros, con un rango de 378 a 552 millones. Es una estimación propia de esta página, no una cifra oficial. Se calculó con el sensor de la DGA y análisis de laboratorio. '
      'Lo que fue informando la empresa suma unos 344 millones, y no se encontró un total oficial. La cifra de 241 millones que publicó la prensa sale de memorandos de la empresa y cubre solo del 30 de noviembre al 9 de diciembre.'),
     ('¿Sigue cayendo agua de la mina al río?',
-     'Está en disputa. Anglo American dice que la descarga se detuvo el 20 de diciembre de 2026 a las 23:51. La SMA dice que el 21 en la mañana todavía salían 10 litros por segundo de solución ácida, y presentó una denuncia a la Fiscalía. '
+     'Está en disputa. Anglo American dice que la descarga se detuvo el 20 de diciembre de 2026 a las 23:51. La SMA dice que el 21 en la mañana todavía salían 10 litros por segundo de solución ácida, y presentó una denuncia a la Fiscalía. La ministra de Salud dice que esa noche seguía un flujo pequeño. '
      'El 22, el ministro de Minería dijo que la gran filtración se detuvo y que sigue saliendo agua neutralizada, en mucha menor cantidad. Ese día el sensor de la DGA mostró pH y conductividad normales en Los Almendros, pero ese sensor no mide metales.'),
     ('¿Se puede tomar agua de la llave en Santiago?',
      'Sí, según los datos oficiales. Un informe del Ministerio de Salud con 556 muestras, del 1 de noviembre al 21 de diciembre de 2026, indica que cumple la norma chilena en arsénico, cobre, manganeso, cloro y turbiedad. No incluye cadmio, plomo ni hierro. La SISS, que fiscaliza a las sanitarias, confirma que el agua contaminada no entró a la red. Aguas Andinas cerró sus tomas en el Mapocho y abasteció con el río Maipo y pozos. El Gobierno no descarta restringir el suministro en alguna comuna si hay un peak de calor, y dice que avisaría antes.'),
     ('¿Se pueden comer verduras regadas con agua del Mapocho?',
      'Al 22 de diciembre de 2026 no se encontraron mediciones de metales en verduras ya publicadas. Los primeros resultados se esperaban para el 23 de diciembre. Los valores altos conocidos son del agua del río. '
      'Una comida aislada no equivale a una intoxicación: lo que preocupa es la exposición alta y sostenida. La recomendación oficial es lavar bien. Eso quita lo de la superficie, pero no lo que la planta absorbió. '
-     'Como precaución propia de esta página, no oficial, se sugiere mirar si la verdura viene de la Región Metropolitana y se cosechó después del 25 de noviembre de 2026, hasta que haya mediciones oficiales. El Ministerio de Salud no recomienda evitar productos de ninguna comuna.'),
+     'Como precaución propia de esta página, no oficial, se sugiere mirar si la verdura viene de la Región Metropolitana y se cosechó después del 25 de noviembre de 2026, hasta que haya mediciones oficiales. El ministro de Agricultura confirmó que se regaron cultivos con agua contaminada entre el 25 de noviembre y el 18 de diciembre. El Gobierno afirma que las verduras a la venta son seguras, y el Colegio Médico pide precaución porque faltan datos.'),
     ('¿Está permitido regar con agua del Mapocho?',
-     'El 19 de diciembre de 2026 se ordenó cerrar las 19 bocatomas de riego y se decretó emergencia agrícola. Es la primera orden de cierre que se encontró, y no hay fecha para reabrir. Entre el 3 y el 18 de diciembre, las 14 muestras del río en Los Almendros superaban la norma de riego.'),
+     'El 19 de diciembre de 2026 se ordenó cerrar las 19 bocatomas de riego y se decretó emergencia agrícola. Es la primera orden de cierre que se encontró, y no hay fecha para reabrir. Entre el 3 y el 18 de diciembre, las 14 muestras del río en Los Almendros superaban la norma de riego. El ministro de Agricultura confirmó que en ese período se regó con agua contaminada.'),
     ('¿Por qué se puso verde el río?',
      'Por el cobre disuelto del tercer derrame. El 19 de diciembre a las 10:44 se midieron 180 mg/L de cobre en Los Almendros, 900 veces la norma chilena de riego. El río ya traía manganeso muy sobre la norma desde antes, pero a simple vista se veía café.'),
     ('¿Quién es responsable?',
      'La responsabilidad directa es de quien opera la mina, Anglo American. El 17 de diciembre la SMA le formuló tres cargos: uno gravísimo, por informar tarde e incompleto; uno grave, por medidas insuficientes y daño ambiental; y uno leve, por sensores sin transmitir. '
-     'El 21, el Consejo de Defensa del Estado presentó una querella contra dos gerentes y una demanda por daño ambiental. Son acusaciones y la empresa todavía puede defenderse. Al Estado le toca otra responsabilidad: vigilar, exigir y avisar a tiempo.'),
+     'El 21, el Consejo de Defensa del Estado presentó una querella contra dos gerentes y una demanda por daño ambiental. La Fiscalía citó a declarar como imputado, para el 23, al jefe mundial de la empresa. Son acusaciones y la empresa todavía puede defenderse. Al Estado le toca otra responsabilidad: vigilar, exigir y avisar a tiempo.'),
 ]
 
 
