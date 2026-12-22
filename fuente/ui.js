@@ -178,18 +178,55 @@ function charts(){const h=i=>L0+i*36e5,c1='#1fa394',c2='#d9743f',ix=LIT.c.map((_
 // ---- compartir ----
 const SITIO='/*URL*/',DT=document.title;
 const enlace=()=>{let m=false;try{m=window.top!==window}catch(e){m=true}const propio=!m&&/^https?:$/.test(location.protocol);return SITIO||(propio?location.origin+location.pathname:location.href.split('#')[0])};
-const SI={wa:'<path d="M4 20l1.2-4A8 8 0 1 1 8.300 19z"/><path d="M9 8.500c0 3.500 3 6.500 6.500 6.500l.8-1.800-2-1-1 .8c-1-.4-1.900-1.300-2.300-2.300l.8-1-1-2z"/>',x:'<path d="M5 4l14 16M19 4L5 20"/>',fb:'<path d="M14 21v-8h3l.5-3.500H14V7.500C14 6.300 14.500 5.500 16 5.500h1.700V2.500C15 2 10.500 2 10.500 7v2.500H8V13h2.500v8z"/>',ln:'<path d="M10 14a4.500 4.500 0 0 0 6.500 0l3-3a4.600 4.600 0 0 0-6.500-6.500L11.500 6"/><path d="M14 10a4.500 4.500 0 0 0-6.500 0l-3 3A4.600 4.600 0 0 0 11 19.500L12.500 18"/>',ok:'<path d="M4 12.500l5.500 5.500L20 6.500"/>',mas:'<path d="M12 15V3M8 7l4-4 4 4M5 12v8h14v-8"/>'};
+const SI={wa:'<path d="M4 20l1.2-4A8 8 0 1 1 8.300 19z"/><path d="M9 8.500c0 3.500 3 6.500 6.500 6.500l.8-1.800-2-1-1 .8c-1-.4-1.900-1.300-2.300-2.300l.8-1-1-2z"/>',x:'<path d="M5 4l14 16M19 4L5 20"/>',fb:'<path d="M14 21v-8h3l.5-3.500H14V7.500C14 6.300 14.500 5.500 16 5.500h1.700V2.500C15 2 10.500 2 10.500 7v2.500H8V13h2.500v8z"/>',ln:'<path d="M10 14a4.500 4.500 0 0 0 6.500 0l3-3a4.600 4.600 0 0 0-6.500-6.500L11.500 6"/><path d="M14 10a4.500 4.500 0 0 0-6.500 0l-3 3A4.600 4.600 0 0 0 11 19.500L12.500 18"/>',ok:'<path d="M4 12.500l5.500 5.500L20 6.500"/>',im:'<path d="M7 9V3h10v6M7 17H4V9h16v8h-3"/><path d="M7 14h10v7H7z"/>',mas:'<path d="M12 15V3M8 7l4-4 4 4M5 12v8h14v-8"/>'};
 const sv=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${SI[k]}</svg>`;
 function shCerrar(f){$('#shm').hidden=true;$('#shb').setAttribute('aria-expanded','false');if(f)$('#shb').focus()}
-function shAbrir(){const u=enlace(),e=encodeURIComponent,m=$('#shm');let nat=false;try{nat=!!navigator.share&&window.top===window}catch(x){}
- m.innerHTML=`<a role="menuitem" target="_blank" rel="noopener" href="https://wa.me/?text=${e(DT+' '+u)}">${sv('wa')}WhatsApp</a><a role="menuitem" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=${e(DT)}&url=${e(u)}">${sv('x')}X</a><a role="menuitem" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=${e(u)}">${sv('fb')}Facebook</a><button role="menuitem" id="shc">${sv('ln')}<span>Copiar enlace</span></button>${nat?`<button role="menuitem" id="shn">${sv('mas')}Más opciones</button>`:''}`;
+// total vertido hasta ahora, en millones de litros. Lo usan el mensaje de compartir y el sticker
+const total=(s='c')=>litAt(LIT[s],Date.now())+(AHORA.caudal?Math.max(0,(Date.now()-T(AHORA.desde))/1000*AHORA.caudal/1e6):0);
+function shAbrir(){const u=enlace(),e=encodeURIComponent,m=$('#shm'),tx=`${DT}\n\nUnos ${nf(total())} millones de litros de agua de la mina vertidos al río, como ${nf(total()/2.5)} piscinas olímpicas (estimación independiente).`;let nat=false;try{nat=!!navigator.share&&window.top===window}catch(x){}
+ m.innerHTML=`<a role="menuitem" target="_blank" rel="noopener" href="https://wa.me/?text=${e(tx+'\n\n'+u)}">${sv('wa')}WhatsApp</a><a role="menuitem" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=${e(tx+'\n')}&url=${e(u)}">${sv('x')}X</a><a role="menuitem" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=${e(u)}">${sv('fb')}Facebook</a><button role="menuitem" id="shc">${sv('ln')}<span>Copiar enlace</span></button>${nat?`<button role="menuitem" id="shn">${sv('mas')}Más opciones</button>`:''}<button role="menuitem" id="shf">${sv('im')}Compartir físicamente</button>`;
  m.hidden=false;$('#shb').setAttribute('aria-expanded','true');m.firstChild.focus({preventScroll:true});
  $('#shc').onclick=async()=>{const b=$('#shc');let ok=true;try{await navigator.clipboard.writeText(u)}catch(x){const t=document.createElement('textarea');t.value=u;t.style.cssText='position:fixed;opacity:0';document.body.append(t);t.select();try{ok=document.execCommand('copy')}catch(y){ok=false}t.remove()}
   b.className=ok?'ok':'';b.innerHTML=ok?sv('ok')+'<span role="status">Enlace copiado</span>':sv('ln')+'<span style="font-size:12.5px;user-select:all;overflow-wrap:anywhere">'+u+'</span>';if(ok)setTimeout(()=>shCerrar(true),1500)};
- if(nat)$('#shn').onclick=()=>navigator.share({title:DT,url:u}).then(()=>shCerrar(true),()=>{})}
+ $('#shf').onclick=()=>{shCerrar();stkAbre()};
+ if(nat)$('#shn').onclick=()=>navigator.share({title:DT,text:tx,url:u}).then(()=>shCerrar(true),()=>{})}
 $('#shb').onclick=()=>$('#shm').hidden?shAbrir():shCerrar();$('#dif').onclick=()=>{if($('#shm').hidden)shAbrir()};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#shm').hidden)shCerrar(true)});
 addEventListener('pointerdown',e=>{if(!$('#shm').hidden&&!e.target.closest('#sh,#dif'))shCerrar()},true);
+// ---- compartir físicamente: 10 stickers de 8,8 x 5 cm en una hoja carta o A4 ----
+// QR de https://mapochoverde.cl/ (versión 3, corrección Q): 29 filas de 29 módulos, cada una en 8 cifras hexadecimales.
+const QR='1fd7547f105b48411758a65d175cf55d1758365d104bdb411fd5557f00116e000d65c45f0d9646c9035128231699dee216ec996000a311e1166598a71a09e3a00b64034b033a2bc3146bcf870f2aed521a5c0bf0001bdb131fdac757104add13175bf5fb1746b5901755f63d10595a6a1fc7b993'.match(/.{8}/g).map(h=>parseInt(h,16));
+let stkBN=false;
+function stkDibuja(cv,k,bn){cv.width=880*k;cv.height=500*k;const g=cv.getContext('2d'),tinta=bn?'#000':'#10211a',CO="'Barlow Condensed','Arial Narrow',sans-serif",BA="Barlow,'Segoe UI',sans-serif";
+ const L=total(),n=Math.round(L),p=Math.round(L/2.5);
+ g.scale(k,k);g.fillStyle=bn?'#fff':'#4dc58d';g.fillRect(0,0,880,500);if(bn){g.strokeStyle='#999';g.lineWidth=2;g.strokeRect(1,1,878,498)}
+ const w=(t,x,y,s,f,m)=>{g.fillStyle=tinta;do g.font=f.replace('#',s);while(g.measureText(t).width>m&&--s>10);g.fillText(t,x,y);return g.measureText(t).width};
+ w('Agua de la mina Los Bronces',36,68,46,`600 #px ${CO}`,480);w('vertida al río Mapocho',36,114,46,`600 #px ${CO}`,480);
+ const a=w(nf(n),30,302,236,`600 #px ${CO}`,320);w('millones',44+a,248,54,`600 #px ${CO}`,468-a);w('de litros',44+a,301,54,`600 #px ${CO}`,468-a);
+ w(`Como ${nf(p)} piscinas olímpicas`,36,372,48,`600 #px ${CO}`,480);
+ // QR sobre blanco, con sus 4 módulos de margen y módulos de píxeles enteros
+ const q=Math.floor(300*k/37),x0=Math.round(544*k+(300*k-29*q)/2),y0=Math.round(28*k+(300*k-29*q)/2);g.fillStyle='#fff';g.beginPath();g.roundRect?g.roundRect(544,28,300,300,bn?0:12):g.rect(544,28,300,300);g.fill();
+ g.save();g.setTransform(1,0,0,1,0,0);g.fillStyle='#000';QR.forEach((f,i)=>{for(let j=0;j<29;j++)if(f>>>(28-j)&1)g.fillRect(x0+j*q,y0+i*q,q,q)});g.restore();
+ g.textAlign='center';w('mapochoverde.cl',694,372,48,`600 #px ${CO}`,300);g.textAlign='left';
+ // cada cuadro es una piscina olímpica
+ const c=Math.ceil(p/3),d=808/c,l=Math.min(d*.78,13);g.fillStyle=tinta;for(let i=0;i<p;i++)g.fillRect(36+i%c*d,406+Math.floor(i/c)*(l+3.5),l,l);
+ w(`Cada cuadro es una piscina. Estimación independiente (${nf(total('lo'))} a ${nf(total('hi'))}), al ${fd(AHORA.caudal?Date.now():T(AHORA.dato))}.`,36,480,23,`500 #px ${BA}`,808)}
+const stkListo=()=>Promise.all([document.fonts.load("600 40px 'Barlow Condensed'"),document.fonts.load('500 20px Barlow')]).catch(()=>{});
+async function stkVe(){await stkListo();stkDibuja($('#stkc'),2,stkBN);$$('#stkm button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.b===+stkBN))}
+function stkAbre(){const d=$('#stk');d.showModal?d.showModal():d.setAttribute('open','');stkVe()}
+async function stkImagen(tipo){await stkListo();const c=document.createElement('canvas');stkDibuja(c,2,stkBN);return c.toDataURL(tipo,.93)}
+async function stkImprime(){const u=await stkImagen('image/png'),h=$('#hoja');h.innerHTML=Array(10).fill(`<img src="${u}" alt="">`).join('');await Promise.all([...h.children].map(i=>i.decode?i.decode().catch(()=>{}):0));
+ const s=document.createElement('style');s.textContent='@page{margin:0}';document.head.append(s);document.documentElement.classList.add('impr');
+ const fin=()=>{document.documentElement.classList.remove('impr');s.remove();h.innerHTML='';removeEventListener('afterprint',fin)};addEventListener('afterprint',fin);print()}
+// PDF tamaño carta hecho a mano: una imagen, puesta diez veces.
+async function stkPDF(){const b=atob((await stkImagen('image/jpeg')).split(',')[1]),cm=72/2.54,W=8.8*cm,H=5*cm,f=v=>v.toFixed(2);let s='';
+ for(let r=0;r<5;r++)for(let c=0;c<2;c++)s+=`q ${f(W)} 0 0 ${f(H)} ${f((612-18*cm)/2+c*9.2*cm)} ${f(792-(792-26.2*cm)/2-H-r*5.3*cm)} cm /S Do Q\n`;
+ const O=['<</Type/Catalog/Pages 2 0 R>>','<</Type/Pages/Kids[3 0 R]/Count 1>>','<</Type/Page/Parent 2 0 R/MediaBox[0 0 612 792]/Resources<</XObject<</S 5 0 R>>>>/Contents 4 0 R>>',`<</Length ${s.length}>>\nstream\n${s}\nendstream`,`<</Type/XObject/Subtype/Image/Width 1760/Height 1000/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${b.length}>>\nstream\n${b}\nendstream`];
+ let t='%PDF-1.4\n';const o=O.map((x,i)=>{const p=t.length;t+=`${i+1} 0 obj\n${x}\nendobj\n`;return p}),z=t.length;
+ t+=`xref\n0 6\n0000000000 65535 f \n${o.map(p=>String(p).padStart(10,'0')+' 00000 n \n').join('')}trailer\n<</Size 6/Root 1 0 R>>\nstartxref\n${z}\n%%EOF`;
+ const a=document.createElement('a'),u=URL.createObjectURL(new Blob([Uint8Array.from(t,c=>c.charCodeAt(0))],{type:'application/pdf'}));a.href=u;a.download='stickers-mapochoverde'+(stkBN?'-blanco-y-negro':'')+'.pdf';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4)}
+$('#stki').onclick=stkImprime;$('#stkp').onclick=stkPDF;$('#stkx').onclick=()=>{const d=$('#stk');d.close?d.close():d.removeAttribute('open')};
+$('#stk').onclick=e=>{if(e.target.id==='stk')$('#stkx').click()};$('#stk').onclose=()=>$('#shb').focus();$$('#stkm button').forEach(b=>b.onclick=()=>{stkBN=!!+b.dataset.b;stkVe()});
 // ---- inicio ----
 $('#pool').innerHTML='<i></i>'.repeat(180);
 $('#ticks').innerHTML=EV.map((e,i)=>`<i class="${e.a}" style="left:${i/(NE-1)*100}%"></i>`).join('');

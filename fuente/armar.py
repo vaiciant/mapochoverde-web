@@ -1,5 +1,5 @@
 """Arma ../index.html y su versión en texto a partir de esta carpeta.  Uso: python fuente/armar.py  (necesita Node)"""
-import pathlib, shutil
+import json, pathlib, shutil
 
 import texto as version_texto
 
@@ -19,6 +19,12 @@ for clave, ruta in (('FONTS', 'libs/barlow.css'), ('THREE', 'libs/three.min.js')
     assert html.count(marca) == 1, clave
     html = html.replace(marca, texto)
 html = html.replace('/*CANON*/', f'<link rel="canonical" href="{URL}">\n<meta property="og:url" content="{URL}">\n').replace('/*URL*/', URL).replace('/*HOY*/', HOY)
+MLITROS = json.loads(leer('datos/litros.json'))['c'][-1] / 100  # el mismo total que muestra el contador
+# El sticker, el mensaje de compartir y la vista previa toman el total solos. Las explicaciones están escritas a mano:
+# si el total cambia, esto se detiene hasta que se revisen (también la tabla y las diferencias con la empresa).
+for donde, texto, frase in (('tpl.html', tpl, '¿Los {} millones son el caudal del río?'), ('texto.py', leer('texto.py'), 'Unos {} millones de litros, con un rango')):
+    assert frase.format(f'{MLITROS:.0f}') in texto, f'El total ahora es {MLITROS:.0f} millones: revisar los textos de {donde}'
+html = html.replace('/*MLITROS*/', f'{MLITROS:.0f}').replace('/*PISCINAS*/', f'{MLITROS / 2.5:.0f}')
 
 
 def escribir(nombre, texto):

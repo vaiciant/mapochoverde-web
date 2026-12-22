@@ -1,6 +1,6 @@
 # Los Bronces y el Mapocho
 
-> Qué pasó con los derrames de la mina Los Bronces en el río Mapocho en 2026: cronología, litros vertidos, metales medidos, agua potable, riego, efectos en la salud, responsabilidades y fuentes de cada dato. En español de Chile. Última actualización: 22 de diciembre de 2026, 15:09.
+> Qué pasó con los derrames de la mina Los Bronces en el río Mapocho en 2026: cronología, litros vertidos, metales medidos, agua potable, riego, efectos en la salud, responsabilidades y fuentes de cada dato. En español de Chile. Última actualización: 22 de diciembre de 2026, 20:16.
 
 Página ciudadana e independiente, sin relación con la empresa ni con el Estado. Cada dato lleva una marca: verificado, solo lo dice la empresa, una sola fuente, cálculo de esta página o en disputa. Los litros son una estimación propia, no una cifra oficial. Todo lo propio está bajo CC0: se puede usar sin permiso y sin atribución.
 
@@ -30,7 +30,7 @@ Sí, según los datos oficiales. Un informe del Ministerio de Salud con 556 mues
 
 ### ¿Se pueden comer verduras regadas con agua del Mapocho?
 
-Al 22 de diciembre de 2026 no se encontraron mediciones de metales en verduras ya publicadas. Los primeros resultados se esperaban para el 23 de diciembre. Los valores altos conocidos son del agua del río. Una comida aislada no equivale a una intoxicación: lo que preocupa es la exposición alta y sostenida. La recomendación oficial es lavar bien. Eso quita lo de la superficie, pero no lo que la planta absorbió.
+Al 22 de diciembre de 2026 no se encontraron mediciones de metales en verduras ya publicadas. Los primeros resultados se esperaban para el 23 de diciembre. Los valores altos conocidos son del agua del río. Una comida aislada no equivale a una intoxicación: lo que preocupa es la exposición alta y sostenida. La recomendación oficial es lavar bien. Eso quita lo de la superficie, pero no lo que la planta absorbió. Como precaución propia de esta página, no oficial, se sugiere mirar si la verdura viene de la Región Metropolitana y se cosechó después del 25 de noviembre de 2026, hasta que haya mediciones oficiales. El Ministerio de Salud no recomienda evitar productos de ninguna comuna.
 
 ### ¿Está permitido regar con agua del Mapocho?
 

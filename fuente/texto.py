@@ -23,7 +23,8 @@ PREGUNTAS = [
      'Sí, según los datos oficiales. Un informe del Ministerio de Salud con 556 muestras, del 1 de noviembre al 21 de diciembre de 2026, indica que cumple la norma chilena en arsénico, cobre, manganeso, cloro y turbiedad. No incluye cadmio, plomo ni hierro. La SISS, que fiscaliza a las sanitarias, confirma que el agua contaminada no entró a la red. Aguas Andinas cerró sus tomas en el Mapocho y abasteció con el río Maipo y pozos. El Gobierno no descarta restringir el suministro en alguna comuna si hay un peak de calor, y dice que avisaría antes.'),
     ('¿Se pueden comer verduras regadas con agua del Mapocho?',
      'Al 22 de diciembre de 2026 no se encontraron mediciones de metales en verduras ya publicadas. Los primeros resultados se esperaban para el 23 de diciembre. Los valores altos conocidos son del agua del río. '
-     'Una comida aislada no equivale a una intoxicación: lo que preocupa es la exposición alta y sostenida. La recomendación oficial es lavar bien. Eso quita lo de la superficie, pero no lo que la planta absorbió.'),
+     'Una comida aislada no equivale a una intoxicación: lo que preocupa es la exposición alta y sostenida. La recomendación oficial es lavar bien. Eso quita lo de la superficie, pero no lo que la planta absorbió. '
+     'Como precaución propia de esta página, no oficial, se sugiere mirar si la verdura viene de la Región Metropolitana y se cosechó después del 25 de noviembre de 2026, hasta que haya mediciones oficiales. El Ministerio de Salud no recomienda evitar productos de ninguna comuna.'),
     ('¿Está permitido regar con agua del Mapocho?',
      'El 19 de diciembre de 2026 se ordenó cerrar las 19 bocatomas de riego y se decretó emergencia agrícola. Es la primera orden de cierre que se encontró, y no hay fecha para reabrir. Entre el 3 y el 18 de diciembre, las 14 muestras del río en Los Almendros superaban la norma de riego.'),
     ('¿Por qué se puso verde el río?',
