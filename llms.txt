@@ -1,6 +1,6 @@
 # Los Bronces y el Mapocho
 
-> Qué pasó con los derrames de la mina Los Bronces en el río Mapocho en 2026: cronología, litros vertidos, metales medidos, agua potable, riego, efectos en la salud, responsabilidades y fuentes de cada dato. En español de Chile. Última actualización: 22 de diciembre de 2026, 14:34.
+> Qué pasó con los derrames de la mina Los Bronces en el río Mapocho en 2026: cronología, litros vertidos, metales medidos, agua potable, riego, efectos en la salud, responsabilidades y fuentes de cada dato. En español de Chile. Última actualización: 22 de diciembre de 2026, 15:09.
 
 Página ciudadana e independiente, sin relación con la empresa ni con el Estado. Cada dato lleva una marca: verificado, solo lo dice la empresa, una sola fuente, cálculo de esta página o en disputa. Los litros son una estimación propia, no una cifra oficial. Todo lo propio está bajo CC0: se puede usar sin permiso y sin atribución.
 
@@ -26,7 +26,7 @@ Está en disputa. Anglo American dice que la descarga se detuvo el 20 de diciemb
 
 ### ¿Se puede tomar agua de la llave en Santiago?
 
-El agua de la llave se declaró apta. La SISS, que fiscaliza a las sanitarias, confirma que el agua contaminada no entró a la red. Aguas Andinas cerró sus tomas en el Mapocho y abasteció con el río Maipo y pozos. El Gobierno no descarta restringir el suministro en alguna comuna si hay un peak de calor, y dice que avisaría antes.
+Sí, según los datos oficiales. Un informe del Ministerio de Salud con 556 muestras, del 1 de noviembre al 21 de diciembre de 2026, indica que cumple la norma chilena en arsénico, cobre, manganeso, cloro y turbiedad. No incluye cadmio, plomo ni hierro. La SISS, que fiscaliza a las sanitarias, confirma que el agua contaminada no entró a la red. Aguas Andinas cerró sus tomas en el Mapocho y abasteció con el río Maipo y pozos. El Gobierno no descarta restringir el suministro en alguna comuna si hay un peak de calor, y dice que avisaría antes.
 
 ### ¿Se pueden comer verduras regadas con agua del Mapocho?
 
