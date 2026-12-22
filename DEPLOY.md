@@ -1,0 +1,94 @@
+# Deploy: mapochoverde.cl en un VPS
+
+Ubuntu, usuario `deploy`, nginx y certbot. Esta página es un solo archivo HTML: no lleva Node, ni base de datos, ni
+`.env`, ni servicio de systemd, ni puertos propios.
+
+| | |
+|---|---|
+| Servidor | VPS propio, el que indica el DNS de `mapochoverde.cl` |
+| Carpeta (este repositorio) | `/srv/mapochoverde/mapochoverde-web` |
+| Rama | `main` |
+| nginx | `/etc/nginx/sites-available/mapochoverde` |
+| Certificado | Let's Encrypt, con `certbot --nginx`. Se renueva solo |
+| Deploy | cron del usuario `deploy`, cada 5 minutos |
+
+Todo como `deploy`, salvo el paso 1.
+
+## 1. El sistema y el usuario
+
+La primera vez se entra como `root`, con la contraseña del panel del proveedor. En el servidor:
+
+```bash
+adduser --gecos "" deploy                 # pide una contraseña: es la de sudo
+usermod -aG sudo deploy
+install -d -m 700 -o deploy -g deploy /home/deploy/.ssh
+install -m 600 -o deploy -g deploy /root/.ssh/authorized_keys /home/deploy/.ssh/authorized_keys
+```
+
+La última línea supone que `root` ya tiene la llave pública del PC en su `authorized_keys`. Desde ahí se entra como
+`deploy`:
+
+```bash
+sudo apt update && sudo apt install -y git nginx certbot python3-certbot-nginx
+sudo timedatectl set-timezone America/Santiago
+```
+
+Si hay firewall (`sudo ufw status` dice `active`): `sudo ufw allow OpenSSH && sudo ufw allow 'Nginx Full'`. Los puertos 80
+y 443 también tienen que estar abiertos en el panel del proveedor.
+
+## 2. DNS
+
+En Cloudflare, dos registros A al VPS, con la nube gris (solo DNS): `mapochoverde.cl` y `www`.
+
+## 3. La página
+
+Va en `/srv` y no en `/home/deploy`, para que nginx no tenga que entrar a la carpeta del usuario. El repositorio es
+público, así que no hace falta llave.
+
+```bash
+sudo install -d -o deploy -g deploy /srv/mapochoverde
+git clone https://github.com/vaiciant/mapochoverde-web.git /srv/mapochoverde/mapochoverde-web
+```
+
+## 4. nginx
+
+```bash
+sudo cp /srv/mapochoverde/mapochoverde-web/deploy/nginx/mapochoverde.conf /etc/nginx/sites-available/mapochoverde
+sudo ln -s /etc/nginx/sites-available/mapochoverde /etc/nginx/sites-enabled/
+sudo nginx -t && sudo systemctl reload nginx
+```
+
+Solo se entregan la página, los íconos, la imagen de vista previa, `robots.txt` y `sitemap.xml`. El resto da 404.
+`/v/<pestaña>` responde vacío (204): es el aviso de qué pestaña se abrió, para contarlas en el registro de nginx.
+
+## 5. El certificado
+
+```bash
+sudo certbot --nginx -d mapochoverde.cl -d www.mapochoverde.cl --redirect
+sudo certbot renew --dry-run
+```
+
+certbot edita `/etc/nginx/sites-available/mapochoverde`. Si después cambia `deploy/nginx/mapochoverde.conf`, se copia de
+nuevo y se repite el primer comando (elegir «reinstall»).
+
+## 6. El deploy automático
+
+```bash
+(crontab -l 2>/dev/null; echo '*/5 * * * * cd /srv/mapochoverde/mapochoverde-web && git fetch -q origin main && git reset -q --hard origin/main') | crontab -
+```
+
+**Sin runner de GitHub Actions, a propósito.** Este repositorio es público: con un runner en el servidor, cualquiera
+podría abrir un PR y hacer correr su código ahí.
+
+## 7. Probar
+
+```bash
+curl -sI https://mapochoverde.cl | head -1              # HTTP/1.1 200 OK
+curl -sI https://www.mapochoverde.cl | grep -i location # https://mapochoverde.cl/
+curl -sI https://mapochoverde.cl/.git/config | head -1  # 404
+```
+
+## Actualizar la página
+
+Editar en `fuente/`, correr `python fuente/armar.py` y subir a `main`. En 5 minutos está en línea. Para no esperar, en el
+servidor: `git -C /srv/mapochoverde/mapochoverde-web pull`.

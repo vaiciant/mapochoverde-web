@@ -139,7 +139,10 @@ function frame(ms){requestAnimationFrame(frame);const real=(ms-lt)/1000,dt=Math.
  if(mv>.01||!calm||dirty>0){R.render(scene,cam);labels();dirty--}}
 // ---- pestañas ----
 let tab='linea';
-function show(t,push){tab=t;$$('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.t===t?'page':'false'));$('#page').hidden=t==='linea';document.body.dataset.tab=t;if(t!=='linea'){stop();$('#page').scrollTop=0;$$('#page>section').forEach(s=>s.hidden=s.id!=='t-'+t);if(t==='datos')charts()}else{resize()}}
+const abiertas=new Set(['linea']);
+// Cuenta cuántas personas abren cada pestaña: una vez por visita, sin cookies ni terceros, y solo en el sitio oficial.
+function contar(t){if(abiertas.has(t)||location.hostname!=='mapochoverde.cl')return;abiertas.add(t);fetch('/v/'+t,{cache:'no-store',keepalive:true}).catch(()=>{})}
+function show(t,push){tab=t;contar(t);$$('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.t===t?'page':'false'));$('#page').hidden=t==='linea';document.body.dataset.tab=t;if(t!=='linea'){stop();$('#page').scrollTop=0;$$('#page>section').forEach(s=>s.hidden=s.id!=='t-'+t);if(t==='datos')charts()}else{resize()}}
 // ---- gráficos ----
 function chart(id,o){const el=$(id),W=Math.max(300,el.clientWidth),H=o.h||230,m={l:46,r:16,t:14,b:26},x=t=>m.l+(t-o.x0)/(o.x1-o.x0)*(W-m.l-m.r),y=v=>o.log?H-m.b-(Math.log(v/o.y0)/Math.log(o.y1/o.y0))*(H-m.t-m.b):H-m.b-(v-o.y0)/(o.y1-o.y0)*(H-m.t-m.b);
  let s=`<svg width="${W}" height="${H}" role="img" aria-label="${o.alt}">`;o.yt.forEach(v=>s+=`<line class="gr" x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}"/><text x="${m.l-7}" y="${y(v)+4}" text-anchor="end">${nf(v,v<1&&v?1:0)}</text>`);
