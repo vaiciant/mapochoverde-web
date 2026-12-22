@@ -168,9 +168,9 @@ function shAbrir(){const u=enlace(),e=encodeURIComponent,m=$('#shm');let nat=fal
  $('#shc').onclick=async()=>{const b=$('#shc');let ok=true;try{await navigator.clipboard.writeText(u)}catch(x){const t=document.createElement('textarea');t.value=u;t.style.cssText='position:fixed;opacity:0';document.body.append(t);t.select();try{ok=document.execCommand('copy')}catch(y){ok=false}t.remove()}
   b.className=ok?'ok':'';b.innerHTML=ok?sv('ok')+'<span role="status">Enlace copiado</span>':sv('ln')+'<span style="font-size:12.5px;user-select:all;overflow-wrap:anywhere">'+u+'</span>';if(ok)setTimeout(()=>shCerrar(true),1500)};
  if(nat)$('#shn').onclick=()=>navigator.share({title:DT,url:u}).then(()=>shCerrar(true),()=>{})}
-$('#shb').onclick=()=>$('#shm').hidden?shAbrir():shCerrar();
+$('#shb').onclick=()=>$('#shm').hidden?shAbrir():shCerrar();$('#dif').onclick=()=>{if($('#shm').hidden)shAbrir()};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#shm').hidden)shCerrar(true)});
-addEventListener('pointerdown',e=>{if(!$('#shm').hidden&&!e.target.closest('#sh'))shCerrar()},true);
+addEventListener('pointerdown',e=>{if(!$('#shm').hidden&&!e.target.closest('#sh,#dif'))shCerrar()},true);
 // ---- inicio ----
 $('#pool').innerHTML='<i></i>'.repeat(180);
 $('#ticks').innerHTML=EV.map((e,i)=>`<i class="${e.a}" style="left:${i/(NE-1)*100}%"></i>`).join('');
@@ -184,8 +184,9 @@ $$('#sp button').forEach(b=>b.onclick=()=>{if(innerWidth<880)b=$$('#sp button')[
 $$('#eye button').forEach(b=>b.onclick=()=>{cerca=+b.dataset.e;$$('#eye button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#leg').hidden=!!cerca;sync()});
 $$('#cams button').forEach(b=>b.onclick=()=>{stop();setModo('terreno',b.dataset.v)});
 $$('nav button').forEach(b=>b.onclick=()=>show(b.dataset.t,1));
+$$('[data-ir2]').forEach(b=>b.onclick=()=>show(b.dataset.ir2));
 addEventListener('keydown',e=>{if(tab!=='linea'||/INPUT|A/.test(e.target.tagName))return;if(e.key==='ArrowRight'){stop();goto(cur+1)}else if(e.key==='ArrowLeft'){stop();goto(cur-1)}else if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();playing?stop():play()}});
 let rz;addEventListener('resize',()=>{resize();clearTimeout(rz);rz=setTimeout(()=>{if(OK)view(vista(now?'valle':EV[cur].v),1)},150);if(tab==='datos')charts()});
 initGL();mkLabels();resize();if(OK)controls();
-{const h=location.hash.slice(1),m=h.match(/^hecho-(\d+)$/);const i=m?Math.max(0,Math.min(NE-1,m[1]-1)):INI;cur=-1;if(OK)view(vista(EV[i].v),1);goto(i,{cut:calm,force:1});pos=i;tw=null;sync();if(['responsabilidades','datos','salud','metodo'].includes(h))show(h)}
+{const h=location.hash.slice(1),m=h.match(/^hecho-(\d+)$/);const i=m?Math.max(0,Math.min(NE-1,m[1]-1)):INI;cur=-1;if(OK)view(vista(EV[i].v),1);goto(i,{cut:calm,force:1});pos=i;tw=null;sync();if(['responsabilidades','datos','salud','metodo','carta'].includes(h))show(h)}
 requestAnimationFrame(frame);

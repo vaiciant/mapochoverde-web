@@ -29,6 +29,12 @@ Cada dato lleva una marca: verificado, solo lo dice la empresa, una sola fuente,
 
 Datos reunidos al 21 de diciembre de 2026.
 
+## Uso libre
+
+Todo lo propio de esta página (textos, cálculos, gráficos, código y diseño) está bajo [CC0](LICENSE): se puede copiar, adaptar y difundir gratis, sin permiso y sin atribución. La idea es informar a la ciudadanía. Por favor, difúndela.
+
+Los materiales de terceros mantienen sus propias licencias y sus créditos.
+
 ## Créditos
 
 - Imagen satelital: Sentinel-2 cloudless 2016, https://s2maps.eu, por EOX IT Services GmbH (contiene datos Copernicus Sentinel modificados de 2016), CC BY 4.0.
