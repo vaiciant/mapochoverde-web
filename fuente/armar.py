@@ -1,12 +1,15 @@
-"""Arma ../index.html a partir de esta carpeta.  Uso: python fuente/armar.py"""
+"""Arma ../index.html y su versión en texto a partir de esta carpeta.  Uso: python fuente/armar.py  (necesita Node)"""
 import datetime, pathlib, shutil
+
+import texto as version_texto
 
 AQUI = pathlib.Path(__file__).resolve().parent
 SALIDA = AQUI.parent
 URL = 'https://mapochoverde.cl/'
+HOY = datetime.date.today().isoformat()
 
 leer = lambda p: (AQUI / p).read_text(encoding='utf-8')
-html = leer('tpl.html')
+html = tpl = leer('tpl.html')
 for clave, ruta in (('FONTS', 'libs/barlow.css'), ('THREE', 'libs/three.min.js'), ('GEO', 'datos/geo.json'),
                     ('LIT', 'datos/litros.json'), ('LAB', 'datos/lab.json'), ('DGA', 'datos/dga.json'),
                     ('DATA', 'data.js'), ('SCENE', 'scene.js'), ('UI', 'ui.js')):
@@ -15,7 +18,7 @@ for clave, ruta in (('FONTS', 'libs/barlow.css'), ('THREE', 'libs/three.min.js')
     marca = f'/*{clave}*/'
     assert html.count(marca) == 1, clave
     html = html.replace(marca, texto)
-html = html.replace('/*CANON*/', f'<link rel="canonical" href="{URL}">\n<meta property="og:url" content="{URL}">\n').replace('/*URL*/', URL)
+html = html.replace('/*CANON*/', f'<link rel="canonical" href="{URL}">\n<meta property="og:url" content="{URL}">\n').replace('/*URL*/', URL).replace('/*HOY*/', HOY)
 
 
 def escribir(nombre, texto):
@@ -23,9 +26,13 @@ def escribir(nombre, texto):
 
 
 escribir('index.html', html)
-escribir('robots.txt', f'User-agent: *\nAllow: /\n\nSitemap: {URL}sitemap.xml\n')
+plano, llms = version_texto.armar(AQUI, tpl, URL, HOY)
+escribir('texto.html', plano)
+escribir('llms.txt', llms)
+escribir('robots.txt', '# Buscadores y asistentes de IA: pueden leer, citar y usar todo.\n'
+         f'User-agent: *\nContent-Signal: search=yes, ai-input=yes, ai-train=yes\nAllow: /\n\nSitemap: {URL}sitemap.xml\n')
 escribir('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
-         f'<url><loc>{URL}</loc><lastmod>{datetime.date.today().isoformat()}</lastmod></url></urlset>\n')
+         + ''.join(f'<url><loc>{URL}{p}</loc><lastmod>{HOY}</lastmod></url>' for p in ('', 'texto.html')) + '</urlset>\n')
 for f in ('icono.svg', 'apple-touch-icon.png', 'favicon-48.png', 'preview.jpg'):
     shutil.copy(AQUI / 'logo' / f, SALIDA / f)
-print(f'index.html: {len(html) / 1e6:.1f} MB')
+print(f'index.html: {len(html) / 1e6:.1f} MB, texto.html: {len(plano) / 1e3:.0f} KB')

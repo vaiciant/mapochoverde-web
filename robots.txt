@@ -1,4 +1,6 @@
+# Buscadores y asistentes de IA: pueden leer, citar y usar todo.
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 Sitemap: https://mapochoverde.cl/sitemap.xml

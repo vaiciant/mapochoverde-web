@@ -6,7 +6,7 @@ La página es un solo archivo, `index.html`. No necesita servidor ni instalació
 
 ## Cómo actualizarla
 
-Los cambios se hacen en `fuente/` y después se arma la página:
+Los cambios se hacen en `fuente/` y después se arma la página (necesita Python y Node):
 
 ```
 python fuente/armar.py
@@ -18,6 +18,7 @@ python fuente/armar.py
 | `fuente/ui.js` | Interfaz, contador, semáforo, gráficos y botón de compartir |
 | `fuente/scene.js` | Mapa y maqueta en 3D |
 | `fuente/tpl.html` | Textos de las pestañas, estilos y SEO |
+| `fuente/texto.py` | Versión en texto (`texto.html` y `llms.txt`) para buscadores, IA y lectores de pantalla. Las preguntas del comienzo se escriben ahí |
 | `fuente/datos/` | Relieve, ríos, mediciones y serie de litros |
 | `fuente/calculo/litros.py` | Cálculo de los litros vertidos |
 

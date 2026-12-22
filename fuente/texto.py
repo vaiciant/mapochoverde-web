@@ -1,0 +1,172 @@
+"""Versión en texto de la página, para buscadores, asistentes de IA, lectores de pantalla y conexiones lentas.
+La usa armar.py. Sale de los mismos datos que la página en 3D: aquí solo se escriben las preguntas del comienzo.
+Necesita Node, para leer data.js y ui.js."""
+import json, re, subprocess
+
+TITULO = 'Los Bronces y el Mapocho: qué pasó, hecho por hecho (versión en texto)'
+RESUMEN = ('Qué pasó con los derrames de la mina Los Bronces en el río Mapocho en 2026: cronología, litros vertidos, metales medidos, '
+           'agua potable, riego, efectos en la salud, responsabilidades y fuentes de cada dato.')
+CORTE = 'Datos reunidos al 21 de diciembre de 2026.'
+
+# Todo lo que se afirma aquí está en la página, con su fuente. Si cambia allá, hay que cambiarlo aquí.
+PREGUNTAS = [
+    ('¿Qué pasó en el río Mapocho?',
+     'Entre el 25 de noviembre y el 20 de diciembre de 2026, la mina Los Bronces, que opera Anglo American, tuvo tres derrames grandes hacia el río San Francisco, que desemboca en el Mapocho. '
+     'El primero fue el 25 de noviembre a las 03:40: solución ácida que rebalsó. El segundo empezó el 27 de noviembre a las 22:00: agua neutralizada con cerca de 1 gramo de manganeso por litro, tras romperse un clarificador. '
+     'El tercero fue el 19 de diciembre a las 00:15: ácido sin tratar. También hubo descargas menores: hasta el 14 de diciembre, CIPER contó al menos nueve en total.'),
+    ('¿Cuántos litros cayeron al río?',
+     'Unos 447 millones de litros, con un rango de 378 a 552 millones. Es una estimación propia de esta página, no una cifra oficial. Se calculó con el sensor de la DGA y análisis de laboratorio. '
+     'Lo que fue informando la empresa suma unos 350 millones, y no se encontró un total publicado por ella ni por una autoridad.'),
+    ('¿Sigue cayendo agua de la mina al río?',
+     'Anglo American informó que la descarga se detuvo el 20 de diciembre de 2026 a las 23:51. El sensor de la DGA es compatible con esa hora. No se encontró una confirmación oficial de la SMA. La empresa advirtió que el sistema seguía inestable.'),
+    ('¿Se puede tomar agua de la llave en Santiago?',
+     'El agua de la llave se declaró apta. La SISS, que fiscaliza a las sanitarias, confirma que el agua contaminada no entró a la red. Aguas Andinas cerró sus tomas en el Mapocho y abasteció con el río Maipo y pozos.'),
+    ('¿Se pueden comer verduras regadas con agua del Mapocho?',
+     'Al 21 de diciembre de 2026 no había mediciones de metales en verduras publicadas. Los primeros resultados se esperaban para el 23 de diciembre. Los valores altos conocidos son del agua del río. '
+     'Una comida aislada no equivale a una intoxicación: lo que preocupa es la exposición alta y sostenida. La recomendación oficial es lavar bien. Eso quita lo de la superficie, pero no lo que la planta absorbió.'),
+    ('¿Está permitido regar con agua del Mapocho?',
+     'El 19 de diciembre de 2026 se ordenó cerrar las 19 bocatomas de riego y se decretó emergencia agrícola. Es la primera orden de cierre que se encontró. Entre el 3 y el 18 de diciembre, las 14 muestras del río en Los Almendros superaban la norma de riego.'),
+    ('¿Por qué se puso verde el río?',
+     'Por el cobre disuelto del tercer derrame. El 19 de diciembre a las 10:44 se midieron 180 mg/L de cobre en Los Almendros, 900 veces la norma chilena de riego. El río ya traía manganeso muy sobre la norma desde antes, pero a simple vista se veía café.'),
+    ('¿Quién es responsable?',
+     'La responsabilidad directa es de quien opera la mina, Anglo American. El 17 de diciembre la SMA le formuló tres cargos: uno gravísimo, por informar tarde e incompleto; uno grave, por medidas insuficientes y daño ambiental; y uno leve, por sensores sin transmitir. '
+     'Son acusaciones y la empresa todavía puede defenderse. Al Estado le toca otra responsabilidad: vigilar, exigir y avisar a tiempo.'),
+]
+
+
+def datos(aqui):
+    guion = r"""
+const fs=require('fs'),vm=require('vm'),l=f=>fs.readFileSync(f,'utf8');
+const ui=l('ui.js'),i=ui.indexOf('const EST={'),j=ui.indexOf('\nconst EK=',i);
+if(i<0||j<0)throw Error('no se encontró el semáforo en ui.js');
+const c=vm.createContext({});
+vm.runInContext(l('data.js')+';'+ui.slice(i,j)+';globalThis.r=JSON.stringify({S,MARK,ACT,EV,EST})',c);
+process.stdout.write(c.r);"""
+    r = subprocess.run(['node', '-e', guion], cwd=aqui, capture_output=True, check=True)
+    return json.loads(r.stdout.decode('utf-8'))
+
+
+def seccion(tpl, id):
+    t = tpl[tpl.index(f'<section id="t-{id}">'):]
+    return t[t.index('>') + 1:t.index('</section>')]
+
+
+def sin_apartado(t, titulo):
+    """Quita un apartado que solo tiene sentido en la página en 3D."""
+    n, k = re.subn(r'<h3>' + re.escape(titulo) + r'</h3>.*?(?=<h3)', '', t, flags=re.S)
+    assert k == 1, titulo
+    return n
+
+
+def armar(aqui, tpl, url, hoy):
+    d = datos(aqui)
+    S, EV = d['S'], d['EV']
+    num = lambda v, n=0: f'{v:,.{n}f}'.replace(',', ' ').replace('.', ',').replace(' ', '.')
+    enlace = lambda k: f'<a href="{S[k][1]}">{S[k][0]}</a>'
+    baja = lambda t: re.sub(r'<(/?)h([23])', lambda m: f'<{m[1]}h{int(m[2]) + 1}', t)  # un nivel menos: h1 es el título
+
+    hechos = []
+    for e in EV:
+        texto = e['x'].replace(' Cambia entre «Lo medido» y «Lo que se veía» para ver la diferencia.', '')
+        hechos.append(f'<article id="{e["d"].replace(":", "")}"><h3>{e["l"]}. {e["t"]}</h3><p>{texto}</p><ul>'
+                      + ''.join(f'<li><b>{d["MARK"][m]}:</b> {t}</li>' for m, t in e['c'])
+                      + f'</ul><p class="f">Actor: {d["ACT"][e["a"]]}. Fuentes: {", ".join(map(enlace, e["s"]))}.</p></article>')
+
+    niveles = ['Verde', 'Amarillo', 'Rojo']
+    estado = ''
+    for x in d['EST'].values():
+        estado += f'<h3>{x["t"]}</h3><p class="f">{x["r"]}</p><ul>'
+        for e in x['e']:
+            a, m, dia = e['d'][:10].split('-')
+            hora = f', {e["d"][11:]}' if 'T' in e['d'] and e['d'][11:] != '00:00' else ''
+            estado += (f'<li><b>Desde el {int(dia)}-{int(m)}-{a}{hora}: {niveles[e["n"]].lower()}.</b> {e["x"]} '
+                       f'<span class="f">({d["MARK"][e["c"]]}. {", ".join(map(enlace, e["s"]))})</span></li>')
+        estado += '</ul>'
+
+    lab = json.loads((aqui / 'datos/lab.json').read_text(encoding='utf-8'))
+    filas = [('24 nov', .51, .98)] + [(f'{int(k)} dic', lab[k]['RM-LA']['Ma'], lab[k]['RM-LA']['Co']) for k in sorted(lab) if 'RM-LA' in lab[k]]
+    metales = ('<table><tr><th>Fecha (2026)</th><th>Manganeso total (mg/L)</th><th>Veces la norma de riego</th><th>Cobre total (mg/L)</th><th>Veces la norma de riego</th></tr>'
+               + ''.join(f'<tr><td style="white-space:nowrap">{f}</td><td>{num(m, 2)}</td><td>{num(m / .2)}</td><td>{num(c, 2)}</td><td>{num(c / .2)}</td></tr>' for f, m, c in filas) + '</table>')
+
+    metodo = seccion(tpl, 'metodo')
+    for t in ('El botón «Ahora»', 'El mapa y la maqueta', 'Tus datos'):
+        metodo = sin_apartado(metodo, t)
+    metodo = re.sub(r'<div class="prop".*?</div>\s*<div class="lgd">.*?</div>', '', metodo, flags=re.S)
+    metodo, k = re.subn(r'<h3>Fuentes</h3>.*', '', metodo, flags=re.S)
+    assert k == 1
+    for a, b in ((' También existe <a href="/*URL*/texto.html">todo el contenido en una versión en texto</a>, más liviana y para lectores de pantalla.', ''),
+                 ('De dónde sale el contador', 'De dónde sale la cifra de litros'),
+                 (' La cruz roja indica que esa toma de agua está cortada, y el círculo a medias que está cortada en parte. Al tocar cada uno se ve el detalle, de dónde sale el agua y las fuentes.', ''),
+                 ('los créditos que están al final', 'sus créditos')):
+        assert metodo.count(a) == 1, a
+        metodo = metodo.replace(a, b)
+    limpio = lambda t: re.sub(r' (?:target="_blank"|rel="noopener"|style="[^"]*")', '', baja(t))
+
+    cuerpo = ''.join(f'<section id="{i}"><h2>{t}</h2>{c}</section>\n' for i, t, c in (
+        ('resumen', 'Lo principal, en preguntas', ''.join(f'<h3>{p}</h3><p>{r}</p>' for p, r in PREGUNTAS)),
+        ('cronologia', 'Cronología', '<p>Cada dato dice qué tan firme es. La explicación de las marcas está en <a href="#verificacion">Verificación y método</a>.</p>' + '\n'.join(hechos)),
+        ('metales', 'Metales medidos en el río',
+         '<p>Río Mapocho en Los Almendros, una muestra por día. La norma chilena de riego admite 0,2 mg/L de manganeso y 0,2 mg/L de cobre. '
+         'La primera muestra es anterior al derrame. Es un laboratorio acreditado, contratado por Anglo American y entregado a la SMA. No hay muestras del 7 ni del 8 de diciembre. '
+         f'Datos recopilados por {enlace("mt")}.</p>' + metales),
+        ('estado', 'Agua potable, riego, y flora y fauna', '<p>Los colores siguen reglas definidas para esta página. No son una clasificación oficial.</p>' + estado),
+        ('responsabilidades', 'Responsabilidades', limpio(seccion(tpl, 'responsabilidades'))),
+        ('salud', 'Salud y verduras', limpio(seccion(tpl, 'salud'))),
+        ('verificacion', 'Verificación y método', limpio(metodo)),
+        ('fuentes', 'Fuentes', '<ul>' + ''.join(f'<li>{enlace(k)}</li>' for k in S) + '</ul>')))
+    assert '<button' not in cuerpo and '<script' not in cuerpo and cuerpo.count('<article') == len(EV)
+
+    ld = json.dumps({'@context': 'https://schema.org', '@type': 'Article', 'headline': TITULO, 'description': RESUMEN, 'inLanguage': 'es-CL',
+                     'datePublished': '2026-12-22', 'dateModified': hoy, 'isAccessibleForFree': True, 'url': url + 'texto.html',
+                     'mainEntityOfPage': url + 'texto.html', 'image': url + 'preview.jpg', 'license': 'https://creativecommons.org/publicdomain/zero/1.0/',
+                     'isPartOf': {'@type': 'WebSite', 'name': 'Los Bronces y el Mapocho', 'url': url},
+                     'about': [{'@type': 'Place', 'name': 'Río Mapocho, Santiago, Chile'}, {'@type': 'Place', 'name': 'Mina Los Bronces, Chile'},
+                               {'@type': 'Thing', 'name': 'Contaminación del río Mapocho de 2026'}]}, ensure_ascii=False)
+    indice = ''.join(f'<li><a href="#{i}">{t}</a></li>' for i, t in re.findall(r'<section id="([^"]+)"><h2>(.*?)</h2>', cuerpo))
+    html = f'''<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{TITULO}</title>
+<meta name="description" content="{RESUMEN}">
+<link rel="canonical" href="{url}texto.html">
+<link rel="icon" type="image/svg+xml" href="icono.svg">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<meta name="theme-color" content="#1f1915">
+<meta property="og:type" content="article"><meta property="og:locale" content="es_CL"><meta property="og:url" content="{url}texto.html">
+<meta property="og:title" content="{TITULO}"><meta property="og:description" content="{RESUMEN}"><meta property="og:image" content="{url}preview.jpg">
+<script type="application/ld+json">{ld}</script>
+<style>
+:root{{color-scheme:dark}}body{{margin:0;background:#1a1512;color:#f1e9dc;font:400 17px/1.6 'Segoe UI',system-ui,sans-serif}}
+main{{max-width:760px;margin:0 auto;padding:28px 20px 60px}}h1,h2,h3,h4{{line-height:1.25;text-wrap:balance}}h1{{font-size:30px;margin:0 0 12px}}
+h2{{font-size:25px;margin:52px 0 12px;padding-top:20px;border-top:1px solid #43382e}}h3{{font-size:19px;margin:30px 0 6px}}h4{{font-size:17px;margin:24px 0 6px}}
+p,ul,ol,dl{{margin:8px 0}}li{{margin:5px 0}}ul,ol{{padding-left:22px}}a{{color:#4fc6b7;text-underline-offset:3px}}.f,small{{color:#bfb09c;font-size:15px}}
+:focus-visible{{outline:2px solid #4fc6b7;outline-offset:2px}}small{{font-weight:400}}dt{{font-weight:600;margin-top:10px}}dd{{margin:2px 0 0}}
+.tw,#metales{{overflow-x:auto}}table{{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}}th,td{{text-align:left;padding:7px 10px 7px 0;border-bottom:1px solid #43382e;vertical-align:top}}
+</style>
+</head>
+<body><main>
+<h1>Los Bronces y el Mapocho: qué pasó, hecho por hecho</h1>
+<p>{RESUMEN}</p>
+<p>Esta es la versión en texto. <a href="{url}">La página principal</a> muestra lo mismo en un mapa en 3D, con gráficos y contador de litros. La carta del autor, que es una opinión, está solo allá. {CORTE}</p>
+<p>Es gratis y se puede copiar y difundir sin permiso ni atribución (<a href="https://creativecommons.org/publicdomain/zero/1.0/deed.es">CC0</a>). No representa a la empresa ni a ningún organismo del Estado.</p>
+<nav aria-label="Contenido"><ul>{indice}</ul></nav>
+{cuerpo}</main></body></html>
+'''
+    llms = f'''# Los Bronces y el Mapocho
+
+> {RESUMEN} En español de Chile. {CORTE}
+
+Página ciudadana e independiente, sin relación con la empresa ni con el Estado. Cada dato lleva una marca: verificado, solo lo dice la empresa, una sola fuente, cálculo de esta página o en disputa. Los litros son una estimación propia, no una cifra oficial. Todo lo propio está bajo CC0: se puede usar sin permiso y sin atribución.
+
+## Contenido
+
+- [Versión completa en texto]({url}texto.html): cronología desde 2002, mediciones, responsabilidades, salud, método y todas las fuentes. No necesita JavaScript.
+- [Página principal en 3D]({url}): lo mismo en un mapa interactivo. Pesa cerca de 3,6 MB y necesita JavaScript.
+- [Código y datos](https://github.com/vaiciant/mapochoverde-web): incluye el cálculo de los litros.
+
+## Lo principal
+
+''' + '\n\n'.join(f'### {p}\n\n{r}' for p, r in PREGUNTAS) + '\n'
+    return html, llms
