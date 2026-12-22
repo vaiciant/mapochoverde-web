@@ -148,6 +148,16 @@ const abiertas=new Set(['linea']);
 // Cuenta cuántas personas abren cada pestaña: una vez por visita, sin cookies ni terceros, y solo en el sitio oficial.
 function contar(t){if(abiertas.has(t)||location.hostname!=='mapochoverde.cl')return;abiertas.add(t);fetch('/v/'+t,{cache:'no-store',keepalive:true}).catch(()=>{})}
 function show(t,push){tab=t;contar(t);$$('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.t===t?'page':'false'));$('#page').hidden=t==='linea';document.body.dataset.tab=t;if(t!=='linea'){stop();$('#page').scrollTop=0;$$('#page>section').forEach(s=>s.hidden=s.id!=='t-'+t);if(t==='datos')charts()}else{resize()}}
+// ---- sensor del río: viene incluido en la página y, en el sitio oficial, se renueva solo con rio.json (deploy/rio) ----
+let RIO={r:DGA.map(r=>{const[m,d,h]=r[0].split('-');return[`2026-${m}-${p2(d)}T${p2(h)}:00`,r[1],r[2]]}),u:'2026-12-22T10:44',ph:7.35,ce:301};
+function rioLee(){const v=RIO.ph,h=(Date.now()-T(RIO.u))/36e5;
+ const q=v<5.5?'muy ácido: bajo el mínimo para riego':v<6?'ácido: bajo el mínimo para la vida acuática':v<7?'más ácido que lo habitual':v>8.5?'más alcalino que lo habitual':'dentro de lo habitual';
+ const s=RIO.ce>400?'Más sales que lo habitual':'Sales dentro de lo habitual';
+ const x=`<p><b>pH ${nf(v,2)}</b>, ${q}. ${s} (${nf(RIO.ce)} µS/cm).</p><p class="z">Medido el ${fd(T(RIO.u),1)}, en Los Almendros.${h>24?` <b>Es un dato de hace ${h<48?'más de un día':nf(Math.floor(h/24))+' días'}: puede haber cambiado.</b>`:''} El sensor no mide metales.</p>`;
+ $('#rio').innerHTML=x;$('#rio2').innerHTML=x}
+function rioTrae(){if(!location.protocol.startsWith('http'))return;const f=/^\d{4}-\d\d-\d\dT\d\d:\d\d$/;fetch('/rio.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
+ if(j&&f.test(j.u)&&j.u>RIO.u&&j.ph>=2&&j.ph<=10&&j.ce>0&&j.ce<=2e4&&Array.isArray(j.r)&&j.r.length>100&&j.r.every(r=>f.test(r[0])&&Number.isFinite(r[1])&&Number.isFinite(r[2]))){RIO={r:j.r,u:j.u,ph:j.ph,ce:j.ce};if(tab==='datos')charts()}
+ rioLee()}).catch(()=>{})}
 // ---- gráficos ----
 function chart(id,o){const el=$(id),W=Math.max(300,el.clientWidth),H=o.h||230,m={l:46,r:16,t:14,b:26},x=t=>m.l+(t-o.x0)/(o.x1-o.x0)*(W-m.l-m.r),y=v=>o.log?H-m.b-(Math.log(v/o.y0)/Math.log(o.y1/o.y0))*(H-m.t-m.b):H-m.b-(v-o.y0)/(o.y1-o.y0)*(H-m.t-m.b);
  let s=`<svg width="${W}" height="${H}" role="img" aria-label="${o.alt}">`;o.yt.forEach(v=>s+=`<line class="gr" x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}"/><text x="${m.l-7}" y="${y(v)+4}" text-anchor="end">${nf(v,v<1&&v?1:0)}</text>`);
@@ -161,8 +171,8 @@ function charts(){const h=i=>L0+i*36e5,c1='#1fa394',c2='#d9743f',ix=LIT.c.map((_
  chart('#g1',{alt:'Litros acumulados según el cálculo de esta página y según la empresa',h:260,x0:L0,x1:h(LIT.c.length-1),y0:0,y1:600,yt:[0,150,300,450,600],band:ix.map(i=>[h(i),LIT.lo[i]/100,LIT.hi[i]/100]),series:[{n:'c',c:c1,d:ix.map(i=>[h(i),LIT.c[i]/100])},{n:'e',c:c2,d:ix.map(i=>[h(i),LIT.em[i]/100])}],tip:t=>`<b>${fd(t,1)}</b><br>Cálculo independiente: ${nf(litAt(LIT.c,t))} millones<br>Rango: ${nf(litAt(LIT.lo,t))} a ${nf(litAt(LIT.hi,t))}<br>Empresa: ${nf(litAt(LIT.em,t))} millones`});
  const a=T('2026-11-24'),b=T('2026-12-21T12:00'),mk=k=>[[T('2026-11-24T12:00'),k==='Ma'?.51:.98],...LK.map((d,i)=>[LT[i],LAB[d]['RM-LA'][k]])];
  const mm=mk('Ma'),cu=mk('Co');[['#g2',mm,'Manganeso',c1],['#g3',cu,'Cobre',c1]].forEach(([q,d,n,c])=>chart(q,{alt:n+' total en Los Almendros por día',x0:a,x1:b,log:1,y0:.1,y1:200,yt:[.1,1,10,100],ref:[.2,'Norma de riego: 0,2'],series:[{c,d,dots:1}],tip:t=>{const v=d.find(p=>p[0]===t)[1];return`<b>${fd(t,1)}</b><br>${n}: ${nf(v,2)} mg/L<br>${nf(v/.2)} veces la norma`}}));
- const ph=DGA.filter(r=>r[1]!=null).map(r=>{const[m,d,hh]=r[0].split('-');return[+new Date(2026,m-1,d,hh),r[1],r[2]]});
- chart('#g4',{alt:'pH del Mapocho en el sensor DGA',x0:T('2026-12-02'),x1:T('2026-12-23'),y0:4,y1:8,yt:[4,5,6,7,8],ref:[5.5,'Mínimo para riego: 5,5'],rx:T('2026-12-14'),series:[{c:c1,d:ph.map(p=>[p[0],p[1]])}],tip:t=>{const p=ph.find(q=>q[0]===t);return`<b>${fd(t,1)}</b><br>pH ${nf(p[1],1)}<br>Conductividad: ${nf(p[2])} µS/cm`}});
+ const ph=RIO.r.filter(r=>r[1]!=null).map(r=>[T(r[0]),r[1],r[2]]);
+ chart('#g4',{alt:'pH del Mapocho en el sensor DGA',x0:T('2026-12-02'),x1:Math.max(T('2026-12-23'),ph[ph.length-1][0]+36e5),y0:Math.min(4,Math.floor(Math.min(...ph.map(p=>p[1])))),y1:Math.max(8.4,...ph.map(p=>p[1])),yt:[4,5,6,7,8],ref:[5.5,'Mínimo para riego: 5,5'],rx:T('2026-12-14'),series:[{c:c1,d:ph.map(p=>[p[0],p[1]])}],tip:t=>{const p=ph.find(q=>q[0]===t);return`<b>${fd(t,1)}</b><br>pH ${nf(p[1],1)}<br>Conductividad: ${nf(p[2])} µS/cm`}});
  $('#tb').innerHTML='<tr><th>Fecha</th><th>Manganeso</th><th>Cobre</th><th>Veces la norma (Mn)</th></tr>'+mm.map((p,i)=>`<tr><td>${fd(p[0])}</td><td>${nf(p[1],2)}</td><td>${nf(cu[i][1],2)}</td><td>${nf(p[1]/.2)}</td></tr>`).join('')}
 // ---- compartir ----
 const SITIO='/*URL*/',DT=document.title;
@@ -187,7 +197,7 @@ $('#ticks').innerHTML=EV.map((e,i)=>`<i class="${e.a}" style="left:${i/(NE-1)*10
 $('#act').innerHTML=`Actualizada: <b>${fd(T(CAMBIOS[0].f),1)}</b><u>Qué cambió</u>`;$('#act').onclick=()=>{show('metodo');$('#cambios').scrollIntoView()};
 const li=c=>`<li><b>${h(c.f)}</b><br>${c.t}<ul class="bul">${c.c.map(x=>`<li>${x}</li>`).join('')}</ul></li>`,[u,...v]=CAMBIOS;
 $('#camb').innerHTML=`<ul class="cb">${li(u)}</ul>`+(v.length?`<details><summary>Ver actualizaciones anteriores (${v.length})</summary><ul class="cb">${v.map(li).join('')}</ul></details>`:'')}
-$('#rng').max=NE-1;
+rioLee();rioTrae();setInterval(()=>{if(!document.hidden)rioTrae()},18e5);
 $('#srcs').innerHTML=Object.values(S).map(s=>`<li><a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a></li>`).join('');
 $('#rng').max=NE-1;$('#rng').oninput=e=>{stop();setNow(false);tw=null;pos=+e.target.value;const i=Math.round(pos);if(i!==cur)goto(i,{scrub:1});sync()};
 $('#rng').onchange=()=>{goto(Math.round(pos))};

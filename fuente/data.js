@@ -135,6 +135,7 @@ const EV=[
 
 // ===== Registro de actualizaciones. La primera es la vigente: agregar arriba una nueva cada vez que cambien los datos.
 const CAMBIOS=[
+{f:'2026-12-22T14:34',t:'El sensor del río se actualiza solo',c:['La acidez y las sales que mide la DGA en Los Almendros se revisan cada 30 minutos, sin esperar una nueva versión de la página. En Verificación se explica qué se actualiza solo y qué no.']},
 {f:'2026-12-22T14:10',t:'Lo ocurrido entre el 21 y el 22 de diciembre',c:[
 'El cese de la descarga pasa a estar en disputa: la SMA dice que el 21 en la mañana seguía saliendo solución ácida, y la empresa lo niega.',
 'Cinco hechos nuevos: la fiscalización de la SMA, la querella y la demanda del CDE, el aviso de que la emergencia no está contenida, la mejora del sensor del río y las disculpas de la empresa.',

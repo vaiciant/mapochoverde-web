@@ -81,7 +81,24 @@ nuevo y se repite el primer comando (elegir «reinstall»).
 **Sin runner de GitHub Actions, a propósito.** Este repositorio es público: con un runner en el servidor, cualquiera
 podría abrir un PR y hacer correr su código ahí.
 
-## 7. Probar
+## 7. El sensor del río
+
+Cada 30 minutos, `rio.timer` baja las mediciones de la DGA que recopila Minería Transparente, comprueba que tengan sentido
+y las deja en `/var/lib/rio/rio.json`. La página las lee desde ahí. Si algo falla, queda el último archivo bueno.
+
+```bash
+cd /srv/mapochoverde/mapochoverde-web/deploy/rio
+id rio >/dev/null 2>&1 || sudo useradd --system --no-create-home --shell /usr/sbin/nologin rio
+sudo install -m 755 rio.py /usr/local/bin/rio
+sudo install -m 644 rio.service rio.timer /etc/systemd/system/
+sudo systemctl daemon-reload && sudo systemctl enable --now rio.timer
+sudo systemctl start rio && journalctl -u rio -n 3 --no-pager
+```
+
+El programa se instala como copia de `root`, a propósito: así un cambio en este repositorio no ejecuta nada en el servidor.
+Si cambia `rio.py`, se repite el tercer comando.
+
+## 8. Probar
 
 ```bash
 curl -sI https://mapochoverde.cl | head -1              # HTTP/1.1 200 OK

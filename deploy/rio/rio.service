@@ -1,0 +1,22 @@
+[Unit]
+Description=Baja el sensor de la DGA en el rio Mapocho
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=rio
+ExecStart=/usr/bin/python3 -I /usr/local/bin/rio
+StateDirectory=rio
+UMask=0022
+TimeoutStartSec=90
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+CapabilityBoundingSet=

@@ -151,6 +151,7 @@ ul{margin:0;padding:0;list-style:none}.cl li{padding:8px 0;border-top:1px solid 
 .nogl #gl{display:none}.nogl #ng{display:block!important}
 #act{position:fixed;left:0;bottom:112px;width:400px;z-index:5;display:flex;align-items:center;gap:7px;min-height:38px;padding:0 20px;border:0;border-top:1px solid var(--ln);border-right:1px solid var(--ln);border-radius:0;background:var(--pn);color:var(--mu);font-size:13.5px;font-weight:400}#act b{font-weight:500;color:var(--tx)}#act u{margin-left:auto;color:var(--ac);text-underline-offset:3px}#act:hover:not(:disabled){border-color:var(--ln);background:var(--pn2)}#left{padding-bottom:58px}body:not([data-tab=linea]) #act{display:none}
 #page .cb{list-style:none;padding:0;margin:0;max-width:70ch;font-size:16px}#page .cb>li{margin:0 0 18px;padding-left:14px;border-left:2px solid var(--ln)}#page #camb>.cb>li{border-color:var(--ac)}#camb summary{min-height:44px;display:list-item;padding:11px 0;color:var(--ac)}#camb details .cb{margin-top:6px}
+.rio p{margin:6px 0 0!important;font-size:15px}.rio .z{font-size:13px!important;color:var(--mu)}.rio .z b{color:var(--em);font-weight:500}.rh{margin:18px 0 0;font:600 18px 'Barlow Condensed',sans-serif}
 #mov,#mini{display:none}
 @media(max-width:1180px) and (min-width:880px){header{gap:10px;padding:0 10px}header h1{font-size:16px}nav button{padding:0 6px;font-size:13.5px}#modo,#tres,#est{left:calc(310px + (100vw - 546px)/2)}#est{width:calc(100vw - 558px)}#est .fila{gap:4px}#est button{padding:6px;gap:6px;font-size:11.5px}.tx b{font-size:12.5px;display:block}.tx em{display:none}#tres button{padding:0 9px;font-size:13px}#left{width:310px;padding:14px 16px 56px}#act{width:310px;padding:0 16px;font-size:12.5px}#right{width:236px;padding:14px}#logo{width:26px;height:26px;margin-right:-4px}#card h2{font-size:24px}body{font-size:14.5px}#lit{font-size:50px}#mn{font-size:34px}.seg button{padding:0 4px;font-size:13px}.dl{max-width:150px;font-size:11.5px;padding:3px 6px}}
 @media(max-width:879px){
@@ -212,6 +213,7 @@ body:not([data-tab=linea]) #sh{right:18px;left:auto;top:auto;bottom:64px;align-i
  <div class="det"><div class="bar"><b id="mb"></b></div><div class="bl"><span>norma 0,2</span><span>100 mg/L</span></div></div>
  <div class="seg" id="eye" role="group" aria-label="Color del río"><button data-e="0" aria-pressed="true">Lo medido</button><button data-e="1" aria-pressed="false">Lo que se veía</button></div>
  <div id="leg" class="det">El río se pinta según el manganeso. Tramo punteado: nadie ha publicado mediciones.</div></div>
+ <div class="rv"><h2>El río ahora, según el sensor</h2><div id="rio" class="rio"></div></div>
  <div class="rv det"><h2>Ir a</h2><div id="cams"><button data-v="riego">De dónde sale el agua</button><button data-v="mina">La mina</button><button data-v="valle">El valle</button><button data-v="stgo">Santiago</button><button data-v="mar">El mar</button><button data-v="cuenca">Toda la cuenca</button></div></div>
  <button id="mov" onclick="const r=document.getElementById('right');r.classList.toggle('ab');this.textContent=r.classList.contains('ab')?'Ver menos':'Ver detalle y cámaras'">Ver detalle y cámaras</button>
 </aside></div>
@@ -246,6 +248,7 @@ body:not([data-tab=linea]) #sh{right:18px;left:auto;top:auto;bottom:64px;align-i
 <h3>Acidez</h3>
 <p>pH en el sensor de la DGA, que no depende de la empresa. Más bajo es más ácido. El agua normal del río ronda 7,5.</p>
 <div class="ch-w" id="g4"></div>
+<h4 class="rh">Última medición</h4><div id="rio2" class="rio"></div>
 <details><summary>Ver los datos en una tabla</summary><div class="tw"><table id="tb"></table></div></details>
 <p style="margin-top:20px">Laboratorio acreditado, contratado por Anglo American y entregado a la SMA. No hay muestras del 7 ni del 8 de diciembre. El río Yerba Loca, que no recibe agua de la mina, trae manganeso de 0,6 a 1,7 mg/L y cobre de 3 a 4,6: la cordillera aporta metales por sí sola, pero mucho menos.</p>
 </section>
@@ -318,7 +321,10 @@ body:not([data-tab=linea]) #sh{right:18px;left:auto;top:auto;bottom:64px;align-i
 <h3>Lo que este cálculo no puede asegurar</h3>
 <ul class="bul"><li><b>El 17% del total no sale del sensor.</b> No hay datos públicos de conductividad antes del 2 de diciembre a las 14:44.</li><li>Para el primer rebalse, que no tuvo medidor, se usa el valor alto de la empresa: 8,5 millones.</li><li>Del 27 de noviembre al 2 de diciembre se usan unos 174 litros por segundo. Es algo más que los 150 informados y que los 130 a 165 que resultan del manganeso medido el 1 de diciembre. Con 150, el total bajaría de 447 a unos 438 millones.</li><li>Los últimos 4 millones, del 21 de diciembre en la madrugada, pueden ser agua que venía en camino o que todavía salía: el sensor no las distingue. Desde ese mediodía no se suma nada más. La SMA habla de 10 litros por segundo esa mañana, que serían menos de 1 millón por día.</li><li>El ácido pudo disolver metales que ya estaban en el fondo del río. Eso inflaría la cifra del 19 y 20 de diciembre.</li><li>Los análisis de laboratorio los contrata la empresa. Calzan con el sensor de la DGA y con el estudio del Gobierno de Santiago, que son independientes.</li><li>Con los sólidos disueltos, el tramo del 3 al 6 de diciembre daría cerca del doble. Se dejó fuera por ser el único que no calza.</li><li>Entre el 8 y el 18, parte de lo que se cuenta puede ser arrastre de lo anterior y no una descarga nueva.</li></ul>
 <h3>El botón «Ahora»</h3>
-<p>Muestra el último estado conocido. Esta página no recibe datos sola: si se informa otra descarga, hay que cargar su caudal y desde ahí el contador sigue sumando en vivo.</p>
+<p>Muestra el último estado conocido. Los litros no se actualizan solos: si se informa otra descarga, hay que revisar su caudal y cargarlo, y desde ahí el contador sigue sumando en vivo.</p>
+<h3 id="auto">Qué se actualiza solo</h3>
+<p>Solo las mediciones del sensor de la DGA en Los Almendros: acidez y sales. Se revisan cada 30 minutos en el archivo que recopila <a href="https://mineriatransparente.cl/casopiloto1mapocho.html" target="_blank" rel="noopener">Minería Transparente</a>, que lo carga a mano, casi siempre varias veces al día. Por eso el último dato puede tener algunas horas. Si llega un valor imposible o la fuente falla, se mantiene el anterior.</p>
+<p>Los metales de laboratorio, los litros y los hechos se revisan antes de publicarlos. El semáforo tampoco cambia solo.</p>
 <h3>El semáforo</h3>
 <p>Resume tres cosas en cada fecha: agua potable, riego, y flora y fauna. El color es la gravedad. La cruz roja indica que esa toma de agua está cortada, y el círculo a medias que está cortada en parte. Al tocar cada uno se ve el detalle, de dónde sale el agua y las fuentes.</p>
 <ul class="bul"><li><b>Agua potable.</b> Rojo solo si las casas se quedan sin agua, lo que no ha ocurrido.</li><li><b>Riego.</b> Rojo si el agua supera más de 10 veces la norma o si el riego está cortado.</li><li><b>Flora y fauna.</b> Rojo si el pH del Mapocho baja de 6 o se informan animales muertos.</li></ul>
@@ -481,6 +487,7 @@ const EV=[
 
 // ===== Registro de actualizaciones. La primera es la vigente: agregar arriba una nueva cada vez que cambien los datos.
 const CAMBIOS=[
+{f:'2026-12-22T14:34',t:'El sensor del río se actualiza solo',c:['La acidez y las sales que mide la DGA en Los Almendros se revisan cada 30 minutos, sin esperar una nueva versión de la página. En Verificación se explica qué se actualiza solo y qué no.']},
 {f:'2026-12-22T14:10',t:'Lo ocurrido entre el 21 y el 22 de diciembre',c:[
 'El cese de la descarga pasa a estar en disputa: la SMA dice que el 21 en la mañana seguía saliendo solución ácida, y la empresa lo niega.',
 'Cinco hechos nuevos: la fiscalización de la SMA, la querella y la demanda del CDE, el aviso de que la emergencia no está contenida, la mejora del sensor del río y las disculpas de la empresa.',
@@ -825,6 +832,16 @@ const abiertas=new Set(['linea']);
 // Cuenta cuántas personas abren cada pestaña: una vez por visita, sin cookies ni terceros, y solo en el sitio oficial.
 function contar(t){if(abiertas.has(t)||location.hostname!=='mapochoverde.cl')return;abiertas.add(t);fetch('/v/'+t,{cache:'no-store',keepalive:true}).catch(()=>{})}
 function show(t,push){tab=t;contar(t);$$('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.t===t?'page':'false'));$('#page').hidden=t==='linea';document.body.dataset.tab=t;if(t!=='linea'){stop();$('#page').scrollTop=0;$$('#page>section').forEach(s=>s.hidden=s.id!=='t-'+t);if(t==='datos')charts()}else{resize()}}
+// ---- sensor del río: viene incluido en la página y, en el sitio oficial, se renueva solo con rio.json (deploy/rio) ----
+let RIO={r:DGA.map(r=>{const[m,d,h]=r[0].split('-');return[`2026-${m}-${p2(d)}T${p2(h)}:00`,r[1],r[2]]}),u:'2026-12-22T10:44',ph:7.35,ce:301};
+function rioLee(){const v=RIO.ph,h=(Date.now()-T(RIO.u))/36e5;
+ const q=v<5.5?'muy ácido: bajo el mínimo para riego':v<6?'ácido: bajo el mínimo para la vida acuática':v<7?'más ácido que lo habitual':v>8.5?'más alcalino que lo habitual':'dentro de lo habitual';
+ const s=RIO.ce>400?'Más sales que lo habitual':'Sales dentro de lo habitual';
+ const x=`<p><b>pH ${nf(v,2)}</b>, ${q}. ${s} (${nf(RIO.ce)} µS/cm).</p><p class="z">Medido el ${fd(T(RIO.u),1)}, en Los Almendros.${h>24?` <b>Es un dato de hace ${h<48?'más de un día':nf(Math.floor(h/24))+' días'}: puede haber cambiado.</b>`:''} El sensor no mide metales.</p>`;
+ $('#rio').innerHTML=x;$('#rio2').innerHTML=x}
+function rioTrae(){if(!location.protocol.startsWith('http'))return;const f=/^\d{4}-\d\d-\d\dT\d\d:\d\d$/;fetch('/rio.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
+ if(j&&f.test(j.u)&&j.u>RIO.u&&j.ph>=2&&j.ph<=10&&j.ce>0&&j.ce<=2e4&&Array.isArray(j.r)&&j.r.length>100&&j.r.every(r=>f.test(r[0])&&Number.isFinite(r[1])&&Number.isFinite(r[2]))){RIO={r:j.r,u:j.u,ph:j.ph,ce:j.ce};if(tab==='datos')charts()}
+ rioLee()}).catch(()=>{})}
 // ---- gráficos ----
 function chart(id,o){const el=$(id),W=Math.max(300,el.clientWidth),H=o.h||230,m={l:46,r:16,t:14,b:26},x=t=>m.l+(t-o.x0)/(o.x1-o.x0)*(W-m.l-m.r),y=v=>o.log?H-m.b-(Math.log(v/o.y0)/Math.log(o.y1/o.y0))*(H-m.t-m.b):H-m.b-(v-o.y0)/(o.y1-o.y0)*(H-m.t-m.b);
  let s=`<svg width="${W}" height="${H}" role="img" aria-label="${o.alt}">`;o.yt.forEach(v=>s+=`<line class="gr" x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}"/><text x="${m.l-7}" y="${y(v)+4}" text-anchor="end">${nf(v,v<1&&v?1:0)}</text>`);
@@ -838,8 +855,8 @@ function charts(){const h=i=>L0+i*36e5,c1='#1fa394',c2='#d9743f',ix=LIT.c.map((_
  chart('#g1',{alt:'Litros acumulados según el cálculo de esta página y según la empresa',h:260,x0:L0,x1:h(LIT.c.length-1),y0:0,y1:600,yt:[0,150,300,450,600],band:ix.map(i=>[h(i),LIT.lo[i]/100,LIT.hi[i]/100]),series:[{n:'c',c:c1,d:ix.map(i=>[h(i),LIT.c[i]/100])},{n:'e',c:c2,d:ix.map(i=>[h(i),LIT.em[i]/100])}],tip:t=>`<b>${fd(t,1)}</b><br>Cálculo independiente: ${nf(litAt(LIT.c,t))} millones<br>Rango: ${nf(litAt(LIT.lo,t))} a ${nf(litAt(LIT.hi,t))}<br>Empresa: ${nf(litAt(LIT.em,t))} millones`});
  const a=T('2026-11-24'),b=T('2026-12-21T12:00'),mk=k=>[[T('2026-11-24T12:00'),k==='Ma'?.51:.98],...LK.map((d,i)=>[LT[i],LAB[d]['RM-LA'][k]])];
  const mm=mk('Ma'),cu=mk('Co');[['#g2',mm,'Manganeso',c1],['#g3',cu,'Cobre',c1]].forEach(([q,d,n,c])=>chart(q,{alt:n+' total en Los Almendros por día',x0:a,x1:b,log:1,y0:.1,y1:200,yt:[.1,1,10,100],ref:[.2,'Norma de riego: 0,2'],series:[{c,d,dots:1}],tip:t=>{const v=d.find(p=>p[0]===t)[1];return`<b>${fd(t,1)}</b><br>${n}: ${nf(v,2)} mg/L<br>${nf(v/.2)} veces la norma`}}));
- const ph=DGA.filter(r=>r[1]!=null).map(r=>{const[m,d,hh]=r[0].split('-');return[+new Date(2026,m-1,d,hh),r[1],r[2]]});
- chart('#g4',{alt:'pH del Mapocho en el sensor DGA',x0:T('2026-12-02'),x1:T('2026-12-23'),y0:4,y1:8,yt:[4,5,6,7,8],ref:[5.5,'Mínimo para riego: 5,5'],rx:T('2026-12-14'),series:[{c:c1,d:ph.map(p=>[p[0],p[1]])}],tip:t=>{const p=ph.find(q=>q[0]===t);return`<b>${fd(t,1)}</b><br>pH ${nf(p[1],1)}<br>Conductividad: ${nf(p[2])} µS/cm`}});
+ const ph=RIO.r.filter(r=>r[1]!=null).map(r=>[T(r[0]),r[1],r[2]]);
+ chart('#g4',{alt:'pH del Mapocho en el sensor DGA',x0:T('2026-12-02'),x1:Math.max(T('2026-12-23'),ph[ph.length-1][0]+36e5),y0:Math.min(4,Math.floor(Math.min(...ph.map(p=>p[1])))),y1:Math.max(8.4,...ph.map(p=>p[1])),yt:[4,5,6,7,8],ref:[5.5,'Mínimo para riego: 5,5'],rx:T('2026-12-14'),series:[{c:c1,d:ph.map(p=>[p[0],p[1]])}],tip:t=>{const p=ph.find(q=>q[0]===t);return`<b>${fd(t,1)}</b><br>pH ${nf(p[1],1)}<br>Conductividad: ${nf(p[2])} µS/cm`}});
  $('#tb').innerHTML='<tr><th>Fecha</th><th>Manganeso</th><th>Cobre</th><th>Veces la norma (Mn)</th></tr>'+mm.map((p,i)=>`<tr><td>${fd(p[0])}</td><td>${nf(p[1],2)}</td><td>${nf(cu[i][1],2)}</td><td>${nf(p[1]/.2)}</td></tr>`).join('')}
 // ---- compartir ----
 const SITIO='https://mapochoverde.cl/',DT=document.title;
@@ -864,7 +881,7 @@ $('#ticks').innerHTML=EV.map((e,i)=>`<i class="${e.a}" style="left:${i/(NE-1)*10
 $('#act').innerHTML=`Actualizada: <b>${fd(T(CAMBIOS[0].f),1)}</b><u>Qué cambió</u>`;$('#act').onclick=()=>{show('metodo');$('#cambios').scrollIntoView()};
 const li=c=>`<li><b>${h(c.f)}</b><br>${c.t}<ul class="bul">${c.c.map(x=>`<li>${x}</li>`).join('')}</ul></li>`,[u,...v]=CAMBIOS;
 $('#camb').innerHTML=`<ul class="cb">${li(u)}</ul>`+(v.length?`<details><summary>Ver actualizaciones anteriores (${v.length})</summary><ul class="cb">${v.map(li).join('')}</ul></details>`:'')}
-$('#rng').max=NE-1;
+rioLee();rioTrae();setInterval(()=>{if(!document.hidden)rioTrae()},18e5);
 $('#srcs').innerHTML=Object.values(S).map(s=>`<li><a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a></li>`).join('');
 $('#rng').max=NE-1;$('#rng').oninput=e=>{stop();setNow(false);tw=null;pos=+e.target.value;const i=Math.round(pos);if(i!==cur)goto(i,{scrub:1});sync()};
 $('#rng').onchange=()=>{goto(Math.round(pos))};

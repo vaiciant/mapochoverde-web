@@ -53,7 +53,7 @@ def seccion(tpl, id):
 
 def sin_apartado(t, titulo):
     """Quita un apartado que solo tiene sentido en la página en 3D."""
-    n, k = re.subn(r'<h3>' + re.escape(titulo) + r'</h3>.*?(?=<h3)', '', t, flags=re.S)
+    n, k = re.subn(r'<h3(?: id="[^"]*")?>' + re.escape(titulo) + r'</h3>.*?(?=<h3)', '', t, flags=re.S)
     assert k == 1, titulo
     return n
 
@@ -95,7 +95,7 @@ def armar(aqui, tpl, url):
                + ''.join(f'<tr><td style="white-space:nowrap">{f}</td><td>{num(m, 2)}</td><td>{num(m / .2)}</td><td>{num(c, 2)}</td><td>{num(c / .2)}</td></tr>' for f, m, c in filas) + '</table>')
 
     metodo = seccion(tpl, 'metodo')
-    for t in ('El botón «Ahora»', 'El mapa y la maqueta', 'Tus datos'):
+    for t in ('El botón «Ahora»', 'Qué se actualiza solo', 'El mapa y la maqueta', 'Tus datos'):
         metodo = sin_apartado(metodo, t)
     metodo = re.sub(r'<div class="prop".*?</div>\s*<div class="lgd">.*?</div>', '', metodo, flags=re.S)
     metodo, k = re.subn(r'<h3>Fuentes</h3>.*', '', metodo, flags=re.S)
