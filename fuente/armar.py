@@ -1,15 +1,15 @@
 """Arma ../index.html y su versión en texto a partir de esta carpeta.  Uso: python fuente/armar.py  (necesita Node)"""
-import datetime, pathlib, shutil
+import pathlib, shutil
 
 import texto as version_texto
 
 AQUI = pathlib.Path(__file__).resolve().parent
 SALIDA = AQUI.parent
 URL = 'https://mapochoverde.cl/'
-HOY = datetime.date.today().isoformat()
 
 leer = lambda p: (AQUI / p).read_text(encoding='utf-8')
 html = tpl = leer('tpl.html')
+plano, llms, HOY = version_texto.armar(AQUI, tpl, URL)  # HOY: la última actualización anotada en data.js
 for clave, ruta in (('FONTS', 'libs/barlow.css'), ('THREE', 'libs/three.min.js'), ('GEO', 'datos/geo.json'),
                     ('LIT', 'datos/litros.json'), ('LAB', 'datos/lab.json'), ('DGA', 'datos/dga.json'),
                     ('DATA', 'data.js'), ('SCENE', 'scene.js'), ('UI', 'ui.js')):
@@ -26,7 +26,6 @@ def escribir(nombre, texto):
 
 
 escribir('index.html', html)
-plano, llms = version_texto.armar(AQUI, tpl, URL, HOY)
 escribir('texto.html', plano)
 escribir('llms.txt', llms)
 escribir('robots.txt', '# Buscadores y asistentes de IA: pueden leer, citar y usar todo.\n'

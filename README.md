@@ -28,7 +28,7 @@ Si se informa una nueva descarga, se cambia `AHORA` al inicio de `fuente/ui.js` 
 
 Cada dato lleva una marca: verificado, solo lo dice la empresa, una sola fuente, cálculo de esta página o en disputa. El método y sus límites están en la pestaña Verificación. Los litros son una estimación propia, no una cifra oficial.
 
-Datos reunidos al 21 de diciembre de 2026.
+La fecha de los datos y lo que cambió en cada actualización están en `CAMBIOS`, en `fuente/data.js`. Cada vez que cambien los datos se agrega una entrada arriba: de ahí salen la fecha que muestra la página, el registro en Verificación y la fecha para los buscadores.
 
 ## Uso libre
 

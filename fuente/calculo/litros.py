@@ -49,11 +49,15 @@ m[w]=m2[w]/m2[w].sum()*165000
 tot={}
 for t,v,ww in zip(g,m,w):
     for i,fz in enumerate((1,.91,1.27) if not ww else (1,128/165,198/165)): add(i,t-LAG,t-LAG+.5,v*fz)
-# empresa: caudales y volumenes que ella informo
-dia=lambda d,hh=0,mm=0:h(12,d,hh)+mm/60
-E=[(a1,dia(2,14),150*3.6*(dia(2,14)-a1)),(dia(2,14),dia(3,14),187*86.4),(dia(3,14),dia(4,14),596*86.4),(dia(4,14),dia(5,14),648*86.4),(dia(5,14),dia(6,14),584*86.4),
- (dia(6,14),dia(7,20),270*3.6*30),(dia(7,12),dia(7,13),361),(dia(8,23),dia(9,11),50*3.6*12),(dia(13,12),dia(13,13),216),(dia(14,9,30),dia(14,18),50*3.6*8.5),(dia(17,12),dia(17,13),7.7),
- (dia(19,0,15),dia(19,14),608*3.6*13.75),(dia(19,14),dia(20,14),41026),(dia(20,14),dia(20,23,51),200*9.85)]
+# empresa: promedios de 14:00 a 14:00 de sus memorandos y reportes diarios a la SMA (L/s; x 86,4 = m3).
+# Los memorandos del 6 al 9 de diciembre corrigieron hacia arriba lo informado antes (2 al 3 dic: de 187 a 384 L/s).
+# Del 27 al 30 de noviembre (24, 87 y 86 L/s) la empresa dice que su balance no permite asegurar que hubo descarga.
+d14=lambda m,d:h(m,d,14); dia=lambda d,hh=0,mm=0:h(12,d,hh)+mm/60
+E=[(a1,d14(11,28),24*86.4),(d14(11,28),d14(11,29),87*86.4),(d14(11,29),d14(11,30),86*86.4),(d14(11,30),d14(12,1),186*86.4),(d14(12,1),d14(12,2),329*86.4)]
+E+=[(d14(12,d-1),d14(12,d),v*86.4) for d,v in ((3,384),(4,596),(5,648),(6,584))]
+E+=[(dia(6,14),dia(6,20),39*86.4),(dia(7,11),dia(7,14),361),(dia(8,23),dia(9,11),26*86.4)]
+E+=[(d14(12,d-1),d14(12,d),v*86.4) for d,v in ((11,3),(12,1.7),(13,2.4),(14,13.4),(15,10),(17,6),(18,7))]
+E+=[(dia(19,0,15),dia(19,14),608*3.6*13.75),(dia(19,14),dia(20,14),41026),(dia(20,14),dia(20,23,51),200*9.85)]
 for a,b,v in E: add(3,a,b,v)
 S=inc.cumsum(axis=1)
 for n,z in(('25 nov',30),('3 dic 14',h(12,3,14)),('6 dic 14',h(12,6,14)),('8 dic 12',h(12,8,12)),('19 dic 0',h(12,19,0)),('fin',len(tt)-1)): print(n,[round(S[i][int(z)]/1000,1) for i in range(4)])
@@ -63,3 +67,8 @@ json.dump({'t0':'2026-11-25T00:00','c':[round(v/10) for v in S[0]],'lo':[round(v
 # fraccion de agua de la mina en el rio el 19 dic
 for par in('Manganeso Disuelto','Cobre Total','Sólidos Disueltos Totales'):
     x=L[(par,'RM-LA')]; s=L[(par,PLS)]['12-19'][1]; y=L[(par,'SF-AYL')]['12-19'][1]; print(par,'Almendros',round((x['12-19'][1]-x['12-18'][1])/s,3),'San Francisco',round(y/s,3))
+
+w=[(S[i][int(d14(12,9))]-S[i][int(d14(11,30))])/1000 for i in range(4)]
+print('30 nov 14h a 9 dic 14h, lo que sumo la prensa (241,6):',[round(x,1) for x in w])
+print('27 nov-2 dic 15h',seg(a1,h(12,2,15)),'2-8',seg(h(12,2,15),h(12,8,12)),'8-18',seg(h(12,8,12),h(12,19,0)))
+print('2 dic 14h-6 dic 14h',seg(d14(12,2),d14(12,6)))

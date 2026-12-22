@@ -6,7 +6,6 @@ import json, re, subprocess
 TITULO = 'Los Bronces y el Mapocho: qué pasó, hecho por hecho (versión en texto)'
 RESUMEN = ('Qué pasó con los derrames de la mina Los Bronces en el río Mapocho en 2026: cronología, litros vertidos, metales medidos, '
            'agua potable, riego, efectos en la salud, responsabilidades y fuentes de cada dato.')
-CORTE = 'Datos reunidos al 21 de diciembre de 2026.'
 
 # Todo lo que se afirma aquí está en la página, con su fuente. Si cambia allá, hay que cambiarlo aquí.
 PREGUNTAS = [
@@ -16,21 +15,22 @@ PREGUNTAS = [
      'El tercero fue el 19 de diciembre a las 00:15: ácido sin tratar. También hubo descargas menores: hasta el 14 de diciembre, CIPER contó al menos nueve en total.'),
     ('¿Cuántos litros cayeron al río?',
      'Unos 447 millones de litros, con un rango de 378 a 552 millones. Es una estimación propia de esta página, no una cifra oficial. Se calculó con el sensor de la DGA y análisis de laboratorio. '
-     'Lo que fue informando la empresa suma unos 350 millones, y no se encontró un total publicado por ella ni por una autoridad.'),
+     'Lo que fue informando la empresa suma unos 344 millones, y no se encontró un total oficial. La cifra de 241 millones que publicó la prensa sale de memorandos de la empresa y cubre solo del 30 de noviembre al 9 de diciembre.'),
     ('¿Sigue cayendo agua de la mina al río?',
-     'Anglo American informó que la descarga se detuvo el 20 de diciembre de 2026 a las 23:51. El sensor de la DGA es compatible con esa hora. No se encontró una confirmación oficial de la SMA. La empresa advirtió que el sistema seguía inestable.'),
+     'Está en disputa. Anglo American dice que la descarga se detuvo el 20 de diciembre de 2026 a las 23:51. La SMA dice que el 21 en la mañana todavía salían 10 litros por segundo de solución ácida, y presentó una denuncia a la Fiscalía. '
+     'El 22, el ministro de Minería dijo que la gran filtración se detuvo y que sigue saliendo agua neutralizada, en mucha menor cantidad. Ese día el sensor de la DGA mostró pH y conductividad normales en Los Almendros, pero ese sensor no mide metales.'),
     ('¿Se puede tomar agua de la llave en Santiago?',
-     'El agua de la llave se declaró apta. La SISS, que fiscaliza a las sanitarias, confirma que el agua contaminada no entró a la red. Aguas Andinas cerró sus tomas en el Mapocho y abasteció con el río Maipo y pozos.'),
+     'El agua de la llave se declaró apta. La SISS, que fiscaliza a las sanitarias, confirma que el agua contaminada no entró a la red. Aguas Andinas cerró sus tomas en el Mapocho y abasteció con el río Maipo y pozos. El Gobierno no descarta restringir el suministro en alguna comuna si hay un peak de calor, y dice que avisaría antes.'),
     ('¿Se pueden comer verduras regadas con agua del Mapocho?',
-     'Al 21 de diciembre de 2026 no había mediciones de metales en verduras publicadas. Los primeros resultados se esperaban para el 23 de diciembre. Los valores altos conocidos son del agua del río. '
+     'Al 22 de diciembre de 2026 no se encontraron mediciones de metales en verduras ya publicadas. Los primeros resultados se esperaban para el 23 de diciembre. Los valores altos conocidos son del agua del río. '
      'Una comida aislada no equivale a una intoxicación: lo que preocupa es la exposición alta y sostenida. La recomendación oficial es lavar bien. Eso quita lo de la superficie, pero no lo que la planta absorbió.'),
     ('¿Está permitido regar con agua del Mapocho?',
-     'El 19 de diciembre de 2026 se ordenó cerrar las 19 bocatomas de riego y se decretó emergencia agrícola. Es la primera orden de cierre que se encontró. Entre el 3 y el 18 de diciembre, las 14 muestras del río en Los Almendros superaban la norma de riego.'),
+     'El 19 de diciembre de 2026 se ordenó cerrar las 19 bocatomas de riego y se decretó emergencia agrícola. Es la primera orden de cierre que se encontró, y no hay fecha para reabrir. Entre el 3 y el 18 de diciembre, las 14 muestras del río en Los Almendros superaban la norma de riego.'),
     ('¿Por qué se puso verde el río?',
      'Por el cobre disuelto del tercer derrame. El 19 de diciembre a las 10:44 se midieron 180 mg/L de cobre en Los Almendros, 900 veces la norma chilena de riego. El río ya traía manganeso muy sobre la norma desde antes, pero a simple vista se veía café.'),
     ('¿Quién es responsable?',
      'La responsabilidad directa es de quien opera la mina, Anglo American. El 17 de diciembre la SMA le formuló tres cargos: uno gravísimo, por informar tarde e incompleto; uno grave, por medidas insuficientes y daño ambiental; y uno leve, por sensores sin transmitir. '
-     'Son acusaciones y la empresa todavía puede defenderse. Al Estado le toca otra responsabilidad: vigilar, exigir y avisar a tiempo.'),
+     'El 21, el Consejo de Defensa del Estado presentó una querella contra dos gerentes y una demanda por daño ambiental. Son acusaciones y la empresa todavía puede defenderse. Al Estado le toca otra responsabilidad: vigilar, exigir y avisar a tiempo.'),
 ]
 
 
@@ -40,7 +40,7 @@ const fs=require('fs'),vm=require('vm'),l=f=>fs.readFileSync(f,'utf8');
 const ui=l('ui.js'),i=ui.indexOf('const EST={'),j=ui.indexOf('\nconst EK=',i);
 if(i<0||j<0)throw Error('no se encontró el semáforo en ui.js');
 const c=vm.createContext({});
-vm.runInContext(l('data.js')+';'+ui.slice(i,j)+';globalThis.r=JSON.stringify({S,MARK,ACT,EV,EST})',c);
+vm.runInContext(l('data.js')+';'+ui.slice(i,j)+';globalThis.r=JSON.stringify({S,MARK,ACT,EV,EST,CAMBIOS})',c);
 process.stdout.write(c.r);"""
     r = subprocess.run(['node', '-e', guion], cwd=aqui, capture_output=True, check=True)
     return json.loads(r.stdout.decode('utf-8'))
@@ -58,9 +58,15 @@ def sin_apartado(t, titulo):
     return n
 
 
-def armar(aqui, tpl, url, hoy):
+def armar(aqui, tpl, url):
     d = datos(aqui)
     S, EV = d['S'], d['EV']
+    MESES = 'enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split()
+    fecha = lambda f: f'{int(f[8:10])} de {MESES[int(f[5:7]) - 1]} de {f[:4]}, {f[11:]}'
+    ultima = d['CAMBIOS'][0]['f']
+    CORTE = f'Última actualización: {fecha(ultima)}.'
+    cambio = lambda c: f'<h3>{fecha(c["f"])}. {c["t"]}</h3><ul>' + ''.join(f'<li>{x}</li>' for x in c['c']) + '</ul>'
+    cambios = cambio(d['CAMBIOS'][0]) + '<details><summary>Ver actualizaciones anteriores</summary>' + ''.join(map(cambio, d['CAMBIOS'][1:])) + '</details>'
     num = lambda v, n=0: f'{v:,.{n}f}'.replace(',', ' ').replace('.', ',').replace(' ', '.')
     enlace = lambda k: f'<a href="{S[k][1]}">{S[k][0]}</a>'
     baja = lambda t: re.sub(r'<(/?)h([23])', lambda m: f'<{m[1]}h{int(m[2]) + 1}', t)  # un nivel menos: h1 es el título
@@ -94,6 +100,8 @@ def armar(aqui, tpl, url, hoy):
     metodo = re.sub(r'<div class="prop".*?</div>\s*<div class="lgd">.*?</div>', '', metodo, flags=re.S)
     metodo, k = re.subn(r'<h3>Fuentes</h3>.*', '', metodo, flags=re.S)
     assert k == 1
+    metodo, k = re.subn(r'<h3 id="cambios">.*?</div>\s*', '', metodo, flags=re.S)
+    assert k == 1
     for a, b in ((' También existe <a href="/*URL*/texto.html">todo el contenido en una versión en texto</a>, más liviana y para lectores de pantalla.', ''),
                  ('De dónde sale el contador', 'De dónde sale la cifra de litros'),
                  (' La cruz roja indica que esa toma de agua está cortada, y el círculo a medias que está cortada en parte. Al tocar cada uno se ve el detalle, de dónde sale el agua y las fuentes.', ''),
@@ -104,6 +112,7 @@ def armar(aqui, tpl, url, hoy):
 
     cuerpo = ''.join(f'<section id="{i}"><h2>{t}</h2>{c}</section>\n' for i, t, c in (
         ('resumen', 'Lo principal, en preguntas', ''.join(f'<h3>{p}</h3><p>{r}</p>' for p, r in PREGUNTAS)),
+        ('cambios', 'Qué cambió en cada actualización', cambios),
         ('cronologia', 'Cronología', '<p>Cada dato dice qué tan firme es. La explicación de las marcas está en <a href="#verificacion">Verificación y método</a>.</p>' + '\n'.join(hechos)),
         ('metales', 'Metales medidos en el río',
          '<p>Río Mapocho en Los Almendros, una muestra por día. La norma chilena de riego admite 0,2 mg/L de manganeso y 0,2 mg/L de cobre. '
@@ -117,7 +126,7 @@ def armar(aqui, tpl, url, hoy):
     assert '<button' not in cuerpo and '<script' not in cuerpo and cuerpo.count('<article') == len(EV)
 
     ld = json.dumps({'@context': 'https://schema.org', '@type': 'Article', 'headline': TITULO, 'description': RESUMEN, 'inLanguage': 'es-CL',
-                     'datePublished': '2026-12-22', 'dateModified': hoy, 'isAccessibleForFree': True, 'url': url + 'texto.html',
+                     'datePublished': '2026-12-22', 'dateModified': ultima[:10], 'isAccessibleForFree': True, 'url': url + 'texto.html',
                      'mainEntityOfPage': url + 'texto.html', 'image': url + 'preview.jpg', 'license': 'https://creativecommons.org/publicdomain/zero/1.0/',
                      'isPartOf': {'@type': 'WebSite', 'name': 'Los Bronces y el Mapocho', 'url': url},
                      'about': [{'@type': 'Place', 'name': 'Río Mapocho, Santiago, Chile'}, {'@type': 'Place', 'name': 'Mina Los Bronces, Chile'},
@@ -169,4 +178,4 @@ Página ciudadana e independiente, sin relación con la empresa ni con el Estado
 ## Lo principal
 
 ''' + '\n\n'.join(f'### {p}\n\n{r}' for p, r in PREGUNTAS) + '\n'
-    return html, llms
+    return html, llms, ultima[:10]

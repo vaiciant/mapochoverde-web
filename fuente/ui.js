@@ -1,6 +1,8 @@
 // ===== PARA ACTUALIZAR: si vuelve a haber descarga, poner el caudal en litros por segundo y desde cuándo.
 // El botón «Ahora» suma en vivo desde esa hora.
-const AHORA={caudal:0,desde:'2026-12-20T23:51',dato:'2026-12-21T19:44',nota:'Dato de la empresa, compatible con el sensor de la DGA.'};
+// Si no hay acuerdo sobre si paró, «disputa» reemplaza el mensaje. Vaciarla cuando se aclare.
+const AHORA={caudal:0,desde:'2026-12-20T23:51',dato:'2026-12-22T14:00',nota:'Dato de la empresa, compatible con el sensor de la DGA.',
+disputa:'<b>No está claro si se detuvo.</b> La empresa dice que paró el 20 de diciembre a las 23:51. La SMA encontró 10 litros por segundo de ácido el 21 en la mañana. A ese ritmo es menos de 1 millón de litros por día.'};
 const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
 const T=d=>+new Date(d.length>10?d:d+'T00:00'),TS=EV.map(e=>T(e.d)),NE=EV.length;
 const nf=(v,d=0)=>v.toLocaleString('es-CL',{minimumFractionDigits:d,maximumFractionDigits:d});
@@ -15,7 +17,7 @@ const rate=t=>t>=R0&&t<R1?745:t<T('2026-11-27T21:59')?0:Math.max(0,(litAt(LIT.c,
 const HR={'03':'11:22','04':'11:04','05':'10:53','06':'10:46','09':'11:42',10:'10:43',11:'11:04',12:'13:51',13:'10:49',14:'10:01',15:'11:26',16:'10:35',17:'10:26',18:'12:26',19:'10:44',20:'10:06'};
 const LK=Object.keys(LAB).filter(k=>LAB[k]['RM-LA']).sort(),LT=LK.map(k=>T(`2026-12-${k}T${HR[k]}`));
 const kn=(pt,ext)=>LK.filter(k=>LAB[k][pt]).map(k=>[T(`2026-12-${k}T${HR[k]}`),LAB[k][pt].Ma]).concat(ext.map(([d,v])=>[T(d),v])).sort((a,b)=>a[0]-b[0]);
-const EXT=[['2026-11-24T12:00',.51],['2026-11-25T10:00',.6],['2026-11-25T12:30',20],['2026-11-25T18:00',2.5],['2026-11-27T22:00',.9],['2026-11-28T08:00',7],['2026-12-01T12:00',7],['2026-12-07T12:00',14],['2026-12-08T10:00',1.6],['2026-12-09T03:00',1.8],['2026-12-19T08:30',1.9],['2026-12-19T09:30',70],['2026-12-21T00:00',63],['2026-12-21T09:00',26],['2026-12-21T12:00',7],['2026-12-21T20:00',4.6]];
+const EXT=[['2026-11-24T12:00',.51],['2026-11-25T10:00',.6],['2026-11-25T12:30',20],['2026-11-25T18:00',2.5],['2026-11-27T22:00',.9],['2026-11-28T08:00',7],['2026-12-01T12:00',7],['2026-12-07T12:00',14],['2026-12-08T10:00',1.6],['2026-12-09T03:00',1.8],['2026-12-19T08:30',1.9],['2026-12-19T09:30',70],['2026-12-21T00:00',63],['2026-12-21T09:00',26],['2026-12-21T12:00',7],['2026-12-21T20:00',4.6],['2026-12-22T10:44',2.7]];
 const MN={la:kn('RM-LA',EXT),ay:kn('SF-AYL',EXT.map(([d,v])=>[d,v<1?v:v*2.2])),vt:kn('SF-VTO',EXT.map(([d,v])=>[d,v<1?v:v*3.4]))};
 const li=(a,t)=>{if(t<=a[0][0])return a[0][1];if(t>=a[a.length-1][0])return a[a.length-1][1];let i=1;while(a[i][0]<t)i++;const f=(t-a[i-1][0])/(a[i][0]-a[i-1][0]);return Math.exp(Math.log(a[i-1][1])*(1-f)+Math.log(a[i][1])*f)};
 const RAMP=[[.5,'#7f9aa3'],[1.5,'#94a89f'],[4,'#dcc04a'],[10,'#ea9a35'],[22,'#e4632d'],[45,'#d42f5c'],[110,'#a21fb0'],[260,'#7a1cc4']].map(([v,c])=>[Math.log(v),c.match(/\w\w/g).map(x=>parseInt(x,16))]);
@@ -61,10 +63,11 @@ function sync(){const t=dateAt(pos),i=Math.min(NE-1,Math.floor(pos)),f=pos-i;
  const pz=c/2.5;$('#pz').innerHTML=c<.05?(t<R0?'Todavía no hay derrame':'El rebalse está empezando'):`Como <b>${nf(pz,pz<10?1:0)}</b> piscinas olímpicas`;
  const n=Math.round(pz);if(n!==shown){shown=n;const a=8.5/2.5,b=282/2.5;$$('#pool i').forEach((x,k)=>x.className=k<n?(k<a||k>=b?'ac':'ne'):'')}
  $('#rg').innerHTML=c<.05?'':`Cálculo independiente: entre ${nf(lo)} y ${nf(hi)} millones`;$('#em').innerHTML=c<.05?'':`Lo informado por la empresa suma <b>${nf(em)}</b> millones`;
- const q=rate(t),s=$('#fl');if(now){const h=(Date.now()-T(AHORA.desde))/36e5,vj=(Date.now()-T(AHORA.dato))/864e5;s.className=AHORA.caudal?'fl si':'fl';s.innerHTML=AHORA.caudal?`<b>Sigue saliendo:</b> unos ${nf(AHORA.caudal)} litros por segundo. ${AHORA.nota}`:`<b>Sin descarga informada</b> desde hace ${h<48?nf(Math.floor(h))+' horas':nf(Math.floor(h/24))+' días'}. ${AHORA.nota}<br><small>Último dato cargado: ${fd(T(AHORA.dato),1)}.${vj>1.5?' Esto puede haber cambiado.':''}</small>`}
+ const q=rate(t),s=$('#fl');if(now){const h=(Date.now()-T(AHORA.desde))/36e5,vj=(Date.now()-T(AHORA.dato))/864e5;s.className=AHORA.caudal?'fl si':'fl';s.innerHTML=AHORA.caudal?`<b>Sigue saliendo:</b> unos ${nf(AHORA.caudal)} litros por segundo. ${AHORA.nota}`:(AHORA.disputa||`<b>Sin descarga informada</b> desde hace ${h<48?nf(Math.floor(h))+' horas':nf(Math.floor(h/24))+' días'}. ${AHORA.nota}`)+`<br><small>Último dato cargado: ${fd(T(AHORA.dato),1)}.${vj>1.5?' Esto puede haber cambiado.':''}</small>`}
+ else if(AHORA.disputa&&t>=T(AHORA.desde)){s.className='fl';s.innerHTML=AHORA.disputa}
  else if(q>1){s.className='fl si';const m=2.5e6/q/60;s.innerHTML=`<b>Entrando al río:</b> unos ${nf(q<100?Math.round(q):Math.round(q/10)*10)} litros por segundo${m<600?`, una piscina olímpica cada ${m<90?nf(m)+' minutos':nf(m/60,1)+' horas'}`:''}`}else{s.className='fl';s.innerHTML=c<.05?'':'<b>Sin descarga grande</b> en este momento'}
  const dl=Math.min(...LT.map(x=>Math.abs(x-t))),med=dl<12*36e5||Math.abs(t-TS[0])<0,pre=t<T('2026-11-24');
- $('#mn').textContent=pre?'–':nf(la,la<10?1:0);$('#mk').textContent=pre?'sin dato en esta fecha':med?'medido en laboratorio':t<T('2026-11-25')?'medido el 24 nov':'estimado entre mediciones';
+ $('#mn').textContent=pre?'–':nf(la,la<10?1:0);$('#mk').textContent=pre?'sin dato en esta fecha':med?'medido en laboratorio':t>LT[LT.length-1]?'estimado con el sensor, sin laboratorio':t<T('2026-11-25')?'medido el 24 nov':'estimado entre mediciones';
  $('#m1').textContent=$('#lit').textContent;$('#m1u').textContent=vivo?'litros':c===1?'millón de litros':'millones de litros';$('#m2').textContent=pre?'':'Manganeso: '+nf(la/.2,la<2?1:0)+' veces la norma';$('#mnx').innerHTML=pre?'':`<b>${nf(la/.2,la<2?1:0)} veces</b> la norma de riego`;$('#mb').style.left=pre?'0%':Math.max(0,Math.min(100,Math.log(la/.2)/Math.log(500)*100))+'%';$('#mb').style.background=hex(ramp(la));$('#mb').hidden=pre;
  $('#lap').style.background=cerca?`rgb(${[139,110,78].map((x,j)=>Math.round(x+([66,190,150][j]-x)*verde(t)))})`:pre?'#7f9aa3':hex(ramp(la));dirty=Math.max(dirty,3)}
 
@@ -76,7 +79,8 @@ pot:{t:'Agua potable',r:'Rojo sería sin agua en las casas. Amarillo: una de sus
 {d:'2002-01-01',n:0,o:[['Mapocho',1],['Maipo',1],['Pozos',1]],x:'Santiago toma agua de los ríos Maipo y Mapocho y de pozos. El Mapocho abastece sobre todo a Las Condes, Vitacura y Lo Barnechea.',c:'v',s:['siss','bb8']},
 {d:'2026-11-25T14:37',n:1,o:[['Mapocho',0],['Maipo',1],['Pozos',1]],x:'Aguas Andinas detecta agua ácida y cierra sus tomas en el Mapocho. Las casas siguen con agua, que ahora sale del Maipo, de pozos y del estero Arrayán.',c:'v',s:['siss','bb19']},
 {d:'2026-11-26T12:00',n:1,o:[['Mapocho',.5],['Maipo',1],['Pozos',1]],x:'Hay dos versiones. La prensa informó que las plantas retomaron la operación al mediodía. El organismo que las fiscaliza (SISS) y el encargado de la planta San Enrique dicen que no se volvió a tomar agua del Mapocho desde el 25.',c:'d',s:['abast','siss','bb8']},
-{d:'2026-12-01T12:00',n:1,o:[['Mapocho',0],['Maipo',1],['Pozos',1]],x:'Seis de las ocho plantas de la zona están detenidas y la toma del Mapocho sigue cortada. Las casas tienen agua: en Las Condes, Vitacura y Lo Barnechea, 60% sale del Maipo y 40% de pozos.',c:'v',s:['siss','bb8','redi']}]},
+{d:'2026-12-01T12:00',n:1,o:[['Mapocho',0],['Maipo',1],['Pozos',1]],x:'Seis de las ocho plantas de la zona están detenidas y la toma del Mapocho sigue cortada. Las casas tienen agua: en Las Condes, Vitacura y Lo Barnechea, 60% sale del Maipo y 40% de pozos.',c:'v',s:['siss','bb8','redi']},
+{d:'2026-12-21T21:00',n:1,o:[['Mapocho',0],['Maipo',1],['Pozos',1]],x:'La toma del Mapocho sigue cortada y las casas tienen agua del Maipo y de pozos. La SISS dice que es segura y cumple la norma. El Gobierno no descarta restringir el suministro en alguna comuna si hay un peak de calor, y dice que avisaría antes.',c:'v',s:['fact','mas','restr']}]},
 rie:{t:'Riego',r:'Rojo: el agua supera más de 10 veces la norma de riego, o el riego está cortado.',e:[
 {d:'2002-01-01',n:0,o:[['Mapocho',1]],x:'El Mapocho riega entre 12.000 y 35.000 hectáreas al poniente de Santiago, según la fuente. Entran por 19 canales.',c:'d',s:['df','frut','t1321']},
 {d:'2026-11-25T03:40',n:1,o:[['Mapocho',1]],x:'Cae ácido al río y los canales siguen abiertos. A los regantes les avisan cerca de las 15:00. No se encontró una orden de cierre en estos días.',c:'v',s:['fdc','df']},
@@ -98,7 +102,8 @@ fau:{t:'Flora y fauna',r:'Rojo: pH del Mapocho bajo 6, el mínimo para la vida a
 {d:'2026-12-11T17:30',n:2,o:[['Mapocho',null]],x:'El pH del Mapocho baja otra vez, hasta 4,7, durante unas cuatro horas.',c:'v',s:['mt']},
 {d:'2026-12-12T00:00',n:1,o:[['Mapocho',null]],x:'El pH se recupera. Los metales siguen sobre lo habitual.',c:'v',s:['mt']},
 {d:'2026-12-19T08:00',n:2,o:[['Mapocho',null]],x:'Llega el ácido con cobre y el pH cae a 4,2. Las autoridades piden que los animales no beban del río. La SMA advierte riesgo para la flora y la fauna.',c:'v',s:['mt','bbag','clinic19']},
-{d:'2026-12-21T12:00',n:2,o:[['Mapocho',null]],x:'El alcalde de Padre Hurtado informa carpas y otros peces muertos en Padre Hurtado y Maipú. No se encontró un recuento oficial ni una confirmación de Sernapesca.',c:'u',s:['orre','df','eco']}]}};
+{d:'2026-12-21T12:00',n:2,o:[['Mapocho',null]],x:'El alcalde de Padre Hurtado informa carpas y otros peces muertos en Padre Hurtado y Maipú. No se encontró un recuento oficial ni una confirmación de Sernapesca.',c:'u',s:['orre','df','eco']},
+{d:'2026-12-22T10:44',n:2,o:[['Mapocho',null]],x:'El pH del río vuelve a lo normal, pero hay registros de peces muertos y agonizando en El Monte. La autoridad ambiental fue a terreno y espera resultados: todavía no se puede atribuir al derrame.',c:'v',s:['fact','mt']}]}};
 const EK=['pot','rie','fau'];let ES={},abierto=null;
 const IC=v=>v===null?'<svg viewBox="0 0 12 12"><circle cx="6" cy="6" r="4" class="n"/></svg>':v===1?'<svg viewBox="0 0 12 12"><path d="M2 6.5 5 9.4 10 3" class="s"/></svg>':v===0?'<svg viewBox="0 0 12 12"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7" class="x"/></svg>':'<svg viewBox="0 0 12 12"><circle cx="6" cy="6" r="4" class="n"/><path d="M6 2a4 4 0 0 1 0 8z" class="h"/></svg>';
 const NOTA={pot:()=>'',rie:v=>v===1?'19 canales abiertos':v===0?'19 canales cortados':'algunos canales cortados',fau:()=>'no se puede cortar'};
@@ -157,7 +162,7 @@ function charts(){const h=i=>L0+i*36e5,c1='#1fa394',c2='#d9743f',ix=LIT.c.map((_
  const a=T('2026-11-24'),b=T('2026-12-21T12:00'),mk=k=>[[T('2026-11-24T12:00'),k==='Ma'?.51:.98],...LK.map((d,i)=>[LT[i],LAB[d]['RM-LA'][k]])];
  const mm=mk('Ma'),cu=mk('Co');[['#g2',mm,'Manganeso',c1],['#g3',cu,'Cobre',c1]].forEach(([q,d,n,c])=>chart(q,{alt:n+' total en Los Almendros por día',x0:a,x1:b,log:1,y0:.1,y1:200,yt:[.1,1,10,100],ref:[.2,'Norma de riego: 0,2'],series:[{c,d,dots:1}],tip:t=>{const v=d.find(p=>p[0]===t)[1];return`<b>${fd(t,1)}</b><br>${n}: ${nf(v,2)} mg/L<br>${nf(v/.2)} veces la norma`}}));
  const ph=DGA.filter(r=>r[1]!=null).map(r=>{const[m,d,hh]=r[0].split('-');return[+new Date(2026,m-1,d,hh),r[1],r[2]]});
- chart('#g4',{alt:'pH del Mapocho en el sensor DGA',x0:T('2026-12-02'),x1:T('2026-12-22'),y0:4,y1:8,yt:[4,5,6,7,8],ref:[5.5,'Mínimo para riego: 5,5'],rx:T('2026-12-14'),series:[{c:c1,d:ph.map(p=>[p[0],p[1]])}],tip:t=>{const p=ph.find(q=>q[0]===t);return`<b>${fd(t,1)}</b><br>pH ${nf(p[1],1)}<br>Conductividad: ${nf(p[2])} µS/cm`}});
+ chart('#g4',{alt:'pH del Mapocho en el sensor DGA',x0:T('2026-12-02'),x1:T('2026-12-23'),y0:4,y1:8,yt:[4,5,6,7,8],ref:[5.5,'Mínimo para riego: 5,5'],rx:T('2026-12-14'),series:[{c:c1,d:ph.map(p=>[p[0],p[1]])}],tip:t=>{const p=ph.find(q=>q[0]===t);return`<b>${fd(t,1)}</b><br>pH ${nf(p[1],1)}<br>Conductividad: ${nf(p[2])} µS/cm`}});
  $('#tb').innerHTML='<tr><th>Fecha</th><th>Manganeso</th><th>Cobre</th><th>Veces la norma (Mn)</th></tr>'+mm.map((p,i)=>`<tr><td>${fd(p[0])}</td><td>${nf(p[1],2)}</td><td>${nf(cu[i][1],2)}</td><td>${nf(p[1]/.2)}</td></tr>`).join('')}
 // ---- compartir ----
 const SITIO='/*URL*/',DT=document.title;
@@ -178,6 +183,11 @@ addEventListener('pointerdown',e=>{if(!$('#shm').hidden&&!e.target.closest('#sh,
 $('#pool').innerHTML='<i></i>'.repeat(180);
 $('#ticks').innerHTML=EV.map((e,i)=>`<i class="${e.a}" style="left:${i/(NE-1)*100}%"></i>`).join('');
 {const m=[[0,'2002'],[EV.findIndex(e=>e.d>'2026'),'2026'],[EV.findIndex(e=>e.d.startsWith('2026-11-25')),'25 nov'],[EV.findIndex(e=>e.d.startsWith('2026-12-05')),'5 dic'],[EV.findIndex(e=>e.d.startsWith('2026-12-19')),'19 dic'],[NE-1,'Hoy']];$('#eras').innerHTML=m.map(([i,t],k)=>`<span style="left:${i/(NE-1)*100}%" class="${k===0?'a':k===m.length-1?'z':''}">${t}</span>`).join('')}
+{const h=x=>{const d=new Date(x);return`${d.getDate()} de ${['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'][d.getMonth()]} de ${d.getFullYear()}, ${p2(d.getHours())}:${p2(d.getMinutes())}`};
+$('#act').innerHTML=`Actualizada: <b>${fd(T(CAMBIOS[0].f),1)}</b><u>Qué cambió</u>`;$('#act').onclick=()=>{show('metodo');$('#cambios').scrollIntoView()};
+const li=c=>`<li><b>${h(c.f)}</b><br>${c.t}<ul class="bul">${c.c.map(x=>`<li>${x}</li>`).join('')}</ul></li>`,[u,...v]=CAMBIOS;
+$('#camb').innerHTML=`<ul class="cb">${li(u)}</ul>`+(v.length?`<details><summary>Ver actualizaciones anteriores (${v.length})</summary><ul class="cb">${v.map(li).join('')}</ul></details>`:'')}
+$('#rng').max=NE-1;
 $('#srcs').innerHTML=Object.values(S).map(s=>`<li><a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a></li>`).join('');
 $('#rng').max=NE-1;$('#rng').oninput=e=>{stop();setNow(false);tw=null;pos=+e.target.value;const i=Math.round(pos);if(i!==cur)goto(i,{scrub:1});sync()};
 $('#rng').onchange=()=>{goto(Math.round(pos))};
