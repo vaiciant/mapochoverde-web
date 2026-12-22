@@ -1,0 +1,191 @@
+// ===== PARA ACTUALIZAR: si vuelve a haber descarga, poner el caudal en litros por segundo y desde cuándo.
+// El botón «Ahora» suma en vivo desde esa hora.
+const AHORA={caudal:0,desde:'2026-12-20T23:51',dato:'2026-12-21T19:44',nota:'Dato de la empresa, compatible con el sensor de la DGA.'};
+const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
+const T=d=>+new Date(d.length>10?d:d+'T00:00'),TS=EV.map(e=>T(e.d)),NE=EV.length;
+const nf=(v,d=0)=>v.toLocaleString('es-CL',{minimumFractionDigits:d,maximumFractionDigits:d});
+// estados de la maqueta, arrastrados al evento siguiente
+let lastO=EV[0].o;const OS=EV.map(e=>lastO=e.o||lastO);
+let pos=INI,cur=INI,playing=false,speed=1,seen=false,tw=null,hold=0,now=false,cerca=0;
+const dateAt=p=>{const i=Math.min(NE-1,Math.floor(p)),f=p-i;return i>=NE-1?TS[NE-1]:TS[i]+(TS[i+1]-TS[i])*f};
+// ---- litros ----
+const L0=T(LIT.t0),R0=T('2026-11-25T03:40'),R1=T('2026-11-25T06:50'),litAt=(a,t)=>{const h=(t-L0)/36e5;if(t<=R0)return 0;if(t<R1)return a[9]/100*(t-R0)/(R1-R0);if(h<9)return a[9]/100;const i=Math.floor(h);if(i>=a.length-1)return a[a.length-1]/100;return(a[i]+(a[i+1]-a[i])*(h-i))/100}; // millones de litros
+const rate=t=>t>=R0&&t<R1?745:t<T('2026-11-27T21:59')?0:Math.max(0,(litAt(LIT.c,t+18e5)-litAt(LIT.c,t-18e5))*1e6/3600);
+// ---- manganeso en el río (mg/L totales), Los Almendros ----
+const HR={'03':'11:22','04':'11:04','05':'10:53','06':'10:46','09':'11:42',10:'10:43',11:'11:04',12:'13:51',13:'10:49',14:'10:01',15:'11:26',16:'10:35',17:'10:26',18:'12:26',19:'10:44',20:'10:06'};
+const LK=Object.keys(LAB).filter(k=>LAB[k]['RM-LA']).sort(),LT=LK.map(k=>T(`2026-12-${k}T${HR[k]}`));
+const kn=(pt,ext)=>LK.filter(k=>LAB[k][pt]).map(k=>[T(`2026-12-${k}T${HR[k]}`),LAB[k][pt].Ma]).concat(ext.map(([d,v])=>[T(d),v])).sort((a,b)=>a[0]-b[0]);
+const EXT=[['2026-11-24T12:00',.51],['2026-11-25T10:00',.6],['2026-11-25T12:30',20],['2026-11-25T18:00',2.5],['2026-11-27T22:00',.9],['2026-11-28T08:00',7],['2026-12-01T12:00',7],['2026-12-07T12:00',14],['2026-12-08T10:00',1.6],['2026-12-09T03:00',1.8],['2026-12-19T08:30',1.9],['2026-12-19T09:30',70],['2026-12-21T00:00',63],['2026-12-21T09:00',26],['2026-12-21T12:00',7],['2026-12-21T20:00',4.6]];
+const MN={la:kn('RM-LA',EXT),ay:kn('SF-AYL',EXT.map(([d,v])=>[d,v<1?v:v*2.2])),vt:kn('SF-VTO',EXT.map(([d,v])=>[d,v<1?v:v*3.4]))};
+const li=(a,t)=>{if(t<=a[0][0])return a[0][1];if(t>=a[a.length-1][0])return a[a.length-1][1];let i=1;while(a[i][0]<t)i++;const f=(t-a[i-1][0])/(a[i][0]-a[i-1][0]);return Math.exp(Math.log(a[i-1][1])*(1-f)+Math.log(a[i][1])*f)};
+const RAMP=[[.5,'#7f9aa3'],[1.5,'#94a89f'],[4,'#dcc04a'],[10,'#ea9a35'],[22,'#e4632d'],[45,'#d42f5c'],[110,'#a21fb0'],[260,'#7a1cc4']].map(([v,c])=>[Math.log(v),c.match(/\w\w/g).map(x=>parseInt(x,16))]);
+const ramp=v=>{const l=Math.log(Math.max(.5,v));let i=1;while(i<RAMP.length-1&&RAMP[i][0]<l)i++;const a=RAMP[i-1],b=RAMP[i],f=Math.max(0,Math.min(1,(l-a[0])/(b[0]-a[0])));return a[1].map((x,k)=>x+(b[1][k]-x)*f)};
+const hex=c=>'rgb('+c.map(Math.round).join(',')+')';
+const verde=t=>{const a=T('2026-12-19T08:00'),b=T('2026-12-19T10:00'),c=T('2026-12-20T20:00'),d=T('2026-12-21T09:00');return t<a||t>d?0:t<b?(t-a)/(b-a):t<c?1:1-(t-c)/(d-c)};
+function paintRiver(t){const la=li(MN.la,t),ay=li(MN.ay,t),vt=li(MN.vt,t),g=verde(t),post=t>T('2026-11-25T03:40');
+ const pts=[[1.5,.5],[4.5,vt],[7,vt],[22.8,ay],[28.5,la*1.08],[34,la],[62.4,la<1.5?la:la*.77]];
+ for(let i=0;i<512;i++){const km=i/511*KMTOT;let c,a=255;if(cerca){const k=g*(km<4?0:km<53?1:Math.max(0,1-(km-53)/12));const b=[139,110,78],v=[66,190,150];c=b.map((x,j)=>x+(v[j]-x)*k)}
+  else{let j=1;while(j<pts.length-1&&pts[j][0]<km)j++;const p=pts[j-1],q=pts[j],f=Math.max(0,Math.min(1,(km-p[0])/(q[0]-p[0])));const v=km<=1.5?.5:Math.exp(Math.log(p[1])*(1-f)+Math.log(q[1])*f);c=ramp(v);if(km>62.4&&post){a=100;c=[205,196,182]}}
+  rDat[i*4]=c[0];rDat[i*4+1]=c[1];rDat[i*4+2]=c[2];rDat[i*4+3]=a}
+ if(OK){rTex.needsUpdate=true;const S={'SF-VTO':vt,'SF-AYL':ay,'RM-LA':la,QN:la<1.5?la:la*.77};for(const k in S)staMesh[k].m.material.color.set(cerca?'#efe6d8':hex(ramp(S[k])))}
+ return la}
+const SNOW=[['2002-01-01',4.25],['2025-12-31',4.3],['2026-03-31',4.9],['2026-05-15',3.8],['2026-06-20',2.9],['2026-07-15',2.4],['2026-08-25',2.35],['2026-09-20',2.7],['2026-10-20',3.2],['2026-11-09',3.5],['2026-11-25',3.85],['2026-12-21',4.3]].map(([d,v])=>[T(d),v]);
+// ---- panel del hecho ----
+const MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'],p2=n=>String(n).padStart(2,'0');
+const fd=(t,h)=>{const d=new Date(t);return`${d.getDate()} ${MES[d.getMonth()]} ${d.getFullYear()}`+(h?`, ${p2(d.getHours())}:${p2(d.getMinutes())}`:'')};
+function card(i){const e=EV[i];$('#card').innerHTML=`<div class="meta"><span class="act ${e.a}">${ACT[e.a]}</span><span class="when">${e.l}</span></div><h2>${e.t}</h2><p>${e.x}</p><h3>Qué tan firme es cada dato</h3><ul class="cl">${e.c.map(c=>`<li><b class="mk ${c[0]}">${MARK[c[0]]}</b><span>${c[1]}</span></li>`).join('')}</ul><h3>Fuentes</h3><ul class="src">${e.s.map(k=>`<li><a href="${S[k][1]}" target="_blank" rel="noopener">${S[k][0]}</a></li>`).join('')}</ul>`;$('#left').scrollTop=0;$('#sc').scrollTop=0;
+ $('#n').textContent=`${i+1} de ${NE}`;$$('#tres button').forEach((b,k)=>b.setAttribute('aria-pressed',i>=D3[k][0]&&i<=D3[k][1]));$('#prev').disabled=i===0;$('#next').disabled=i===NE-1;$$('#ticks i').forEach((x,k)=>{x.classList.toggle('on',k===i);x.classList.toggle('past',k<i)});}
+function goto(i,o={}){i=Math.max(0,Math.min(NE-1,i));if(!o.keepNow)setNow(false);if(i!==cur||o.force){cur=i;card(i);if(!o.scrub)seguir(EV[i].v,o.cut);else viewLater()}
+ if(o.scrub)return;if(o.cut||calm){pos=i;tw=null;sync()}else tw={a:pos,b:i,t:0,d:Math.min(2.4,.9+.5*Math.abs(i-pos))};hold=0}
+// los tres derrames: primer y último hecho de cada uno
+const ix=d=>EV.findIndex(e=>e.d===d),D3=[[INI,ix('2026-11-25T06:50')],[ix('2026-11-27T22:00'),ix('2026-12-07T20:00')],[ix('2026-12-19T00:15'),ix('2026-12-20T23:51')]];
+let vl;function viewLater(){clearTimeout(vl);vl=setTimeout(()=>seguir(EV[cur].v),220)}
+// planta o terreno: la vista elegida se mantiene al avanzar por los hechos
+let modo='planta';const vista=v=>modo==='planta'?'dio':v==='dio'?'mina':v;
+function seguir(v,cut){if(modo==='planta'&&dioT)return;view(vista(v),cut)}
+function setModo(m,v){modo=m;$$('#modo button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));view(vista(v||(now?'valle':EV[cur].v)))}
+function play(){if(cur===NE-1&&!tw){goto(0)}playing=true;hold=0;setNow(false);$('#play').textContent='Pausar';$('#play').setAttribute('aria-pressed','true');$('#play').classList.add('on')}
+function stop(){if(!playing)return;playing=false;$('#play').textContent='Reproducir';$('#play').setAttribute('aria-pressed','false');$('#play').classList.remove('on')}
+function setNow(v){now=v;$('#now').classList.toggle('on',v);$('#now').setAttribute('aria-pressed',v)}
+function gotoNow(){stop();goto(NE-1,{keepNow:true});setNow(true);seguir('valle')}
+const dwell=i=>Math.max(5,Math.min(11,EV[i].x.length/38));
+// ---- lecturas ----
+let shown=-1;
+function sync(){const t=dateAt(pos),i=Math.min(NE-1,Math.floor(pos)),f=pos-i;
+ const la=paintRiver(t);if(OK){U.snow.value=(()=>{let k=1;while(k<SNOW.length-1&&SNOW[k][0]<t)k++;const a=SNOW[k-1],b=SNOW[k];return a[1]+(b[1]-a[1])*Math.max(0,Math.min(1,(t-a[0])/(b[0]-a[0])))})()*EX}
+ estado(now?Date.now():t);dioSet(OS[i],OS[Math.min(NE-1,i+1)],f);
+ $('#rng').value=pos;$('#rng').setAttribute('aria-valuetext',EV[cur].l+': '+EV[cur].t);$('#fill').style.width=(pos/(NE-1)*100)+'%';
+ const live=now?Math.max(0,(Date.now()-T(AHORA.desde))/1000*AHORA.caudal/1e6):0,c=litAt(LIT.c,t)+live,lo=litAt(LIT.lo,t)+live,hi=litAt(LIT.hi,t)+live,em=litAt(LIT.em,t)+live;
+ const vivo=live>0;$('#lit').textContent=vivo?nf(c*1e6):nf(c,c&&c<100?1:0);$('#litu').textContent=vivo?'litros':c===1?'millón de litros':'millones de litros';$('#lit').classList.toggle('largo',vivo);
+ $('#cd').textContent=now?fd(Date.now(),1):t<T('2026-01-01')?String(new Date(t).getFullYear()):t<T('2026-11-24')?fd(t):fd(t,1);
+ const pz=c/2.5;$('#pz').innerHTML=c<.05?(t<R0?'Todavía no hay derrame':'El rebalse está empezando'):`Como <b>${nf(pz,pz<10?1:0)}</b> piscinas olímpicas`;
+ const n=Math.round(pz);if(n!==shown){shown=n;const a=8.5/2.5,b=282/2.5;$$('#pool i').forEach((x,k)=>x.className=k<n?(k<a||k>=b?'ac':'ne'):'')}
+ $('#rg').innerHTML=c<.05?'':`Cálculo independiente: entre ${nf(lo)} y ${nf(hi)} millones`;$('#em').innerHTML=c<.05?'':`Lo informado por la empresa suma <b>${nf(em)}</b> millones`;
+ const q=rate(t),s=$('#fl');if(now){const h=(Date.now()-T(AHORA.desde))/36e5,vj=(Date.now()-T(AHORA.dato))/864e5;s.className=AHORA.caudal?'fl si':'fl';s.innerHTML=AHORA.caudal?`<b>Sigue saliendo:</b> unos ${nf(AHORA.caudal)} litros por segundo. ${AHORA.nota}`:`<b>Sin descarga informada</b> desde hace ${h<48?nf(Math.floor(h))+' horas':nf(Math.floor(h/24))+' días'}. ${AHORA.nota}<br><small>Último dato cargado: ${fd(T(AHORA.dato),1)}.${vj>1.5?' Esto puede haber cambiado.':''}</small>`}
+ else if(q>1){s.className='fl si';const m=2.5e6/q/60;s.innerHTML=`<b>Entrando al río:</b> unos ${nf(q<100?Math.round(q):Math.round(q/10)*10)} litros por segundo${m<600?`, una piscina olímpica cada ${m<90?nf(m)+' minutos':nf(m/60,1)+' horas'}`:''}`}else{s.className='fl';s.innerHTML=c<.05?'':'<b>Sin descarga grande</b> en este momento'}
+ const dl=Math.min(...LT.map(x=>Math.abs(x-t))),med=dl<12*36e5||Math.abs(t-TS[0])<0,pre=t<T('2026-11-24');
+ $('#mn').textContent=pre?'–':nf(la,la<10?1:0);$('#mk').textContent=pre?'sin dato en esta fecha':med?'medido en laboratorio':t<T('2026-11-25')?'medido el 24 nov':'estimado entre mediciones';
+ $('#m1').textContent=$('#lit').textContent;$('#m1u').textContent=vivo?'litros':c===1?'millón de litros':'millones de litros';$('#m2').textContent=pre?'':'Manganeso: '+nf(la/.2,la<2?1:0)+' veces la norma';$('#mnx').innerHTML=pre?'':`<b>${nf(la/.2,la<2?1:0)} veces</b> la norma de riego`;$('#mb').style.left=pre?'0%':Math.max(0,Math.min(100,Math.log(la/.2)/Math.log(500)*100))+'%';$('#mb').style.background=hex(ramp(la));$('#mb').hidden=pre;
+ $('#lap').style.background=cerca?`rgb(${[139,110,78].map((x,j)=>Math.round(x+([66,190,150][j]-x)*verde(t)))})`:pre?'#7f9aa3':hex(ramp(la));dirty=Math.max(dirty,3)}
+
+// ===== semáforo: agua potable, riego, flora y fauna =====
+// n: 0 normal, 1 alerta, 2 grave. o: de dónde sale el agua [nombre, 1 abierto | 0 cortado | .5 en parte | null no se puede cortar]
+const NIV=['Normal','Alerta','Grave'];
+const EST={
+pot:{t:'Agua potable',r:'Rojo sería sin agua en las casas. Amarillo: una de sus fuentes está cortada.',e:[
+{d:'2002-01-01',n:0,o:[['Mapocho',1],['Maipo',1],['Pozos',1]],x:'Santiago toma agua de los ríos Maipo y Mapocho y de pozos. El Mapocho abastece sobre todo a Las Condes, Vitacura y Lo Barnechea.',c:'v',s:['siss','bb8']},
+{d:'2026-11-25T14:37',n:1,o:[['Mapocho',0],['Maipo',1],['Pozos',1]],x:'Aguas Andinas detecta agua ácida y cierra sus tomas en el Mapocho. Las casas siguen con agua, que ahora sale del Maipo, de pozos y del estero Arrayán.',c:'v',s:['siss','bb19']},
+{d:'2026-11-26T12:00',n:1,o:[['Mapocho',.5],['Maipo',1],['Pozos',1]],x:'Hay dos versiones. La prensa informó que las plantas retomaron la operación al mediodía. El organismo que las fiscaliza (SISS) y el encargado de la planta San Enrique dicen que no se volvió a tomar agua del Mapocho desde el 25.',c:'d',s:['abast','siss','bb8']},
+{d:'2026-12-01T12:00',n:1,o:[['Mapocho',0],['Maipo',1],['Pozos',1]],x:'Seis de las ocho plantas de la zona están detenidas y la toma del Mapocho sigue cortada. Las casas tienen agua: en Las Condes, Vitacura y Lo Barnechea, 60% sale del Maipo y 40% de pozos.',c:'v',s:['siss','bb8','redi']}]},
+rie:{t:'Riego',r:'Rojo: el agua supera más de 10 veces la norma de riego, o el riego está cortado.',e:[
+{d:'2002-01-01',n:0,o:[['Mapocho',1]],x:'El Mapocho riega entre 12.000 y 35.000 hectáreas al poniente de Santiago, según la fuente. Entran por 19 canales.',c:'d',s:['df','frut','t1321']},
+{d:'2026-11-25T03:40',n:1,o:[['Mapocho',1]],x:'Cae ácido al río y los canales siguen abiertos. A los regantes les avisan cerca de las 15:00. No se encontró una orden de cierre en estos días.',c:'v',s:['fdc','df']},
+{d:'2026-12-01T12:00',n:2,o:[['Mapocho',1]],x:'El río trae 35 veces el manganeso que admite la norma de riego. No se encontró una orden de cerrar los canales.',c:'c',s:['fdc','mt']},
+{d:'2026-12-03T12:00',n:2,o:[['Mapocho',.5]],x:'Algunos canalistas cierran sus compuertas por precaución y otros siguen sacando agua del río. Es una decisión de cada uno, no una orden.',c:'u',s:['t133']},
+{d:'2026-12-07T12:00',n:2,o:[['Mapocho',.5]],x:'La Delegación Presidencial informa que «no existen riesgos significativos para el riego de cultivos». El 9 de diciembre, el manganeso seguía 33 veces sobre la norma.',c:'v',s:['cnnr','mt']},
+{d:'2026-12-14T09:00',n:2,o:[['Mapocho',.5]],x:'La Asociación Canal de Las Mercedes informa que el cobre y el manganeso han bajado, pero siguen sobre la norma de riego. Aun así señala que se puede seguir regando, con precauciones.',c:'v',s:['bbor','repag']},
+{d:'2026-12-16T12:00',n:2,o:[['Mapocho',.5]],x:'La Delegación Presidencial informa que algunos metales siguen sobre la norma en canales que usan agua del Mapocho. El Gobierno de Santiago menciona el canal Las Mercedes.',c:'v',s:['repag','wiki']},
+{d:'2026-12-19T18:00',n:2,o:[['Mapocho',0]],x:'El Gobierno ordena cerrar las 19 bocatomas y decreta emergencia agrícola. Es el primer cierre obligatorio encontrado, 24 días después del primer derrame. Entre el 3 y el 18, las 14 muestras del río superaban la norma de riego.',c:'v',s:['frut','radag','mt']},
+{d:'2026-12-21T12:00',n:2,o:[['Mapocho',0]],x:'Las 19 bocatomas siguen cerradas y no hay fecha para reabrir. Agricultores de El Monte denuncian daños en sus cultivos. El ministro de Agricultura dice que los análisis no han acreditado daño.',c:'d',s:['uchile','campos','wiki']}]},
+fau:{t:'Flora y fauna',r:'Rojo: pH del Mapocho bajo 6, el mínimo para la vida acuática, o animales muertos informados.',e:[
+{d:'2002-01-01',n:0,o:[['Mapocho',null]],x:'Los peces, aves, ranas y coipos del río dependen del agua que baja. Sin alerta registrada en esta fecha.',c:'c',s:['df']},
+{d:'2025-06-02',n:1,o:[['Mapocho',null]],x:'La DGA encuentra cobre, manganeso y arsénico sobre la norma, con el agua de color calipso.',c:'v',s:['dga25']},
+{d:'2025-12-31',n:0,o:[['Mapocho',null]],x:'El Mapocho es declarado humedal urbano: 647 hectáreas en trece comunas.',c:'v',s:['df','wiki']},
+{d:'2026-11-25T03:40',n:2,o:[['Mapocho',null]],x:'Entra solución con pH entre 2 y 3 al río San Francisco. La vida acuática necesita entre 6 y 9.',c:'v',s:['fdc','df']},
+{d:'2026-11-26T00:00',n:1,o:[['Mapocho',null]],x:'Pasa el golpe de ácido. Quedan metales sobre lo habitual. No hay un recuento público de daños.',c:'c',s:['df','mt']},
+{d:'2026-12-02T14:44',n:2,o:[['Mapocho',null]],x:'El sensor de la DGA marca pH bajo 6 en el Mapocho todos los días entre el 2 y el 6 de diciembre. El 4 llega a 4,4.',c:'v',s:['mt','fdc']},
+{d:'2026-12-07T00:00',n:1,o:[['Mapocho',null]],x:'El pH vuelve sobre 6, pero los metales siguen altos. Pueden quedarse en el fondo del río por años.',c:'v',s:['mt','wiki']},
+{d:'2026-12-11T17:30',n:2,o:[['Mapocho',null]],x:'El pH del Mapocho baja otra vez, hasta 4,7, durante unas cuatro horas.',c:'v',s:['mt']},
+{d:'2026-12-12T00:00',n:1,o:[['Mapocho',null]],x:'El pH se recupera. Los metales siguen sobre lo habitual.',c:'v',s:['mt']},
+{d:'2026-12-19T08:00',n:2,o:[['Mapocho',null]],x:'Llega el ácido con cobre y el pH cae a 4,2. Las autoridades piden que los animales no beban del río. La SMA advierte riesgo para la flora y la fauna.',c:'v',s:['mt','bbag','clinic19']},
+{d:'2026-12-21T12:00',n:2,o:[['Mapocho',null]],x:'El alcalde de Padre Hurtado informa carpas y otros peces muertos en Padre Hurtado y Maipú. No se encontró un recuento oficial ni una confirmación de Sernapesca.',c:'u',s:['orre','df','eco']}]}};
+const EK=['pot','rie','fau'];let ES={},abierto=null;
+const IC=v=>v===null?'<svg viewBox="0 0 12 12"><circle cx="6" cy="6" r="4" class="n"/></svg>':v===1?'<svg viewBox="0 0 12 12"><path d="M2 6.5 5 9.4 10 3" class="s"/></svg>':v===0?'<svg viewBox="0 0 12 12"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7" class="x"/></svg>':'<svg viewBox="0 0 12 12"><circle cx="6" cy="6" r="4" class="n"/><path d="M6 2a4 4 0 0 1 0 8z" class="h"/></svg>';
+const NOTA={pot:()=>'',rie:v=>v===1?'19 canales abiertos':v===0?'19 canales cortados':'algunos canales cortados',fau:()=>'no se puede cortar'};
+const CORTE=v=>v===null?'no se puede cortar':v===1?'abierto':v===0?'cortado':'en parte';
+function estado(t){let ch=false;EK.forEach(k=>{const L=EST[k].e;let i=L.length-1;while(i>0&&T(L[i].d)>t)i--;if(ES[k]!==L[i]){ES[k]=L[i];ch=true;const e=L[i],b=$('#e-'+k);b.dataset.n=e.n;
+ b.innerHTML=`<span class="lz"><i></i><i></i><i></i></span><span class="tx"><b>${EST[k].t}</b><em>${NIV[e.n]}</em>${e.o.map(o=>`<span class="or">${IC(o[1])}${o[0]}<u class="sr">, ${CORTE(o[1])}</u></span>`).join(' ')}<span class="nt">${NOTA[k](e.o[0][1])}</span></span>`}});
+ if(ch){detalle();marcas()}}
+function detalle(){EK.forEach(k=>$('#e-'+k).setAttribute('aria-expanded',k===abierto));const d=$('#det');d.hidden=!abierto;if(!abierto)return;const e=ES[abierto];
+ d.innerHTML=`<b>${EST[abierto].t}: ${NIV[e.n].toLowerCase()}</b><p>${e.x}</p><p><b>De dónde sale el agua:</b> ${e.o.map(o=>o[0]+' ('+CORTE(o[1])+')').join(', ')}.</p><p><b class="mk ${e.c}">${MARK[e.c]}</b>${e.s.map(k=>`<a href="${S[k][1]}" target="_blank" rel="noopener">${S[k][0]}</a>`).join(', ')}</p><p class="rg">${EST[abierto].r}</p>`}
+let ML=[];
+function marcas(){ML.forEach(m=>{const v=m.f();m.e.innerHTML=IC(v)+m.t+' <u>'+CORTE(v)+'</u>';m.e.dataset.v=v})}
+// ---- etiquetas en el mapa ----
+const LB=[['Mina Los Bronces',-70.287,-33.142,1,1],['Tranque Pérez Caldera',-70.3426,-33.2183,3,0],['Río San Francisco',-70.352,-33.27,2,0],['Río Molina',-70.36,-33.385,4,0],['Nace el Mapocho',-70.3972,-33.3737,2,0],['Los Almendros: aquí se mide',-70.4511,-33.3706,1,0],['El Arrayán',-70.475,-33.352,4,0],['Lo Barnechea',-70.518,-33.352,3,0],['Providencia',-70.61,-33.425,3,0],['Santiago',-70.655,-33.46,1,1],['Quinta Normal',-70.70,-33.43,3,0],['Talagante',-70.93,-33.665,3,0],['Río Maipo',-70.86,-33.72,3,0],['Humedal y desembocadura',-71.628,-33.618,1,0],['Las Tórtolas',-70.72,-33.135,3,0],['Quilapilún',-70.70,-33.09,3,0],['Andes',-70.12,-33.35,5,0]];
+let LE=[],DE=[];
+function mkLabels(){const w=$('#labels');const mk=(t,lon,lat,f)=>{const e=document.createElement('div');e.className='lb mt';w.append(e);const m={e,t,f,p:OK?at(lon,lat,.9):null,pr:0};ML.push(m);return m},se=kmPoint(39.6);
+ mk('Toma San Enrique:',se[0],se[1],()=>ES.pot.o[0][1]);mk('Canales de riego:',-70.84,-33.56,()=>ES.rie.o[0][1]);mk('Agua del Maipo:',-70.70,-33.70,()=>ES.pot.o[1][1]);
+ LE=ML.concat(LB.map(l=>{const e=document.createElement('div');e.className='lb'+(l[4]?' big':'');e.textContent=l[0];w.append(e);return{e,p:OK?at(l[1],l[2],.5):null,pr:l[3]}})).sort((a,b)=>a.pr-b.pr);
+ const ord=['cu','ne','cl','pc','rio','pu','p2','p3','p1','bot','cat','em'];DE=[...DIO.lab].sort((a,b)=>ord.indexOf(a.id)-ord.indexOf(b.id)).map(l=>{const e=document.createElement('div');e.className='dl';e.innerHTML='<b></b><span></span>';e.firstChild.textContent=l.n;w.append(e);return{e,l,s:''}})}
+const BAD=/sin cal|roto|rebals|97%|9\d%|100%|detenid|no acreditado|una sola|ácido sin|recibe la descarga|casi lleno/;
+const tv=OK?new THREE.Vector3():null;
+function labels(){const w=cv.clientWidth,h=cv.clientHeight,use=[],hit=(x,y,a,b)=>use.some(r=>x<r[2]&&x+a>r[0]&&y<r[3]&&y+b>r[1]);
+ if(innerWidth>=880)use.push([0,h-182,w,h]);const ph=innerWidth<880,x0=innerWidth>=880?LP:0,x1=innerWidth>=880?w-RP:w;
+ const EB=innerWidth>=880?$('#est .fila').getBoundingClientRect().bottom+5:48;LE.forEach(l=>{let v=DIO.k<.25;if(v){tv.copy(l.p).project(cam);v=tv.z<1;const d=cam.position.distanceTo(l.p);if(l.pr>1&&d>(l.pr===2?75:l.pr===3?52:34))v=false;if(d>130)v=false;if(v){const x=(tv.x+1)/2*w,y=(1-tv.y)/2*h,b=l.e.offsetWidth||90;const X=x-b/2,Y=y-26;if(X<x0+4||X+b>x1-4||Y<EB||Y>h-10||hit(X,Y,b,20))v=false;else{use.push([X-4,Y-2,X+b+4,Y+22]);l.e.style.transform=`translate(${X}px,${Y}px)`}}}l.e.style.opacity=v?1:0});
+ const on=DIO.k>.8;const st=DIO.st;DE.forEach(d=>{let v=on;if(v){const s=d.l.fn(st);if(s!==d.s){d.s=s;d.e.lastChild.textContent=s;d.e.classList.toggle('bad',BAD.test(s))}tv.copy(d.l.p).multiplyScalar(DIO.g.scale.x).add(DIO.g.position).project(cam);const x=(tv.x+1)/2*w,y=(1-tv.y)/2*h,b=d.e.offsetWidth||120,hh=d.e.offsetHeight||30;let X=x-b/2,Y=y-hh;if(ph&&!d.e.classList.contains('bad')&&d.l.id!=='rio'&&d.l.id!=='bot')v=false;if(X<x0+2)X=x0+2;if(X+b>x1-2)X=x1-2-b;for(let q=0;q<4&&hit(X,Y,b,hh);q++)Y-=hh*.6;if(hit(X,Y,b,hh)||Y<EB)v=false;if(v){use.push([X-3,Y-2,X+b+3,Y+hh+2]);d.e.style.transform=`translate(${X}px,${Y}px)`}}d.e.style.opacity=v?1:0})}
+// ---- bucle ----
+let lt=0,lastNow=0;
+function frame(ms){requestAnimationFrame(frame);const real=(ms-lt)/1000,dt=Math.min(.4,real);lt=ms;if(document.hidden||tab!=='linea'){return}
+ if(tw){tw.t+=real*(playing?Math.min(speed,2):1.25)/tw.d;const k=Math.min(1,tw.t),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;pos=tw.a+(tw.b-tw.a)*e;if(k>=1){pos=tw.b;tw=null}sync()}
+ else if(playing){hold+=dt*speed;$('#hold').style.transform=`scaleX(${Math.min(1,hold/dwell(cur))})`;if(hold>dwell(cur)){if(cur<NE-1)goto(cur+1);else stop()}}
+ if(!playing)$('#hold').style.transform='scaleX(0)';
+ if(now&&ms-lastNow>(AHORA.caudal?100:5000)){lastNow=ms;sync()}
+ if(!OK)return;let mv=0;const s=1-Math.exp(-dt*3.4);for(const k in C){const d=Ct[k]-C[k];C[k]+=d*s;mv+=Math.abs(d)}const dk=dioT-DIO.k;DIO.k+=dk*(1-Math.exp(-dt*4));if(Math.abs(dk)<.002)DIO.k=dioT;
+ if(!calm)U.t.value+=dt;
+ const a=C.az*Math.PI/180,el=C.el*Math.PI/180;cam.position.set(C.x+C.r*Math.sin(a)*Math.cos(el),C.y+C.r*Math.sin(el),C.z+C.r*Math.cos(a)*Math.cos(el));
+ const lo=cam.position.x/KX+LON0,la=-cam.position.z/KZ+LAT0;if(lo>GEO.B[0]&&lo<GEO.B[2]&&la>GEO.B[1]&&la<GEO.B[3])cam.position.y=Math.max(cam.position.y,wy(lo,la)+.8);
+ cam.lookAt(C.x,C.y,C.z);cam.updateMatrixWorld();
+ const g=DIO.g;g.visible=DIO.k>.02;g.scale.setScalar(Math.max(.001,DIO.k*DS));DIO.ring.visible=true;DIO.ring.scale.setScalar(1+.25*Math.sin(U.t.value*2.4));U.dim.value=1-.62*DIO.k;U.fogD.value=Math.max(150,C.r*2.6);
+ if(mv>.01||!calm||dirty>0){R.render(scene,cam);labels();dirty--}}
+// ---- pestañas ----
+let tab='linea';
+function show(t,push){tab=t;$$('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.t===t?'page':'false'));$('#page').hidden=t==='linea';document.body.dataset.tab=t;if(t!=='linea'){stop();$('#page').scrollTop=0;$$('#page>section').forEach(s=>s.hidden=s.id!=='t-'+t);if(t==='datos')charts()}else{resize()}}
+// ---- gráficos ----
+function chart(id,o){const el=$(id),W=Math.max(300,el.clientWidth),H=o.h||230,m={l:46,r:16,t:14,b:26},x=t=>m.l+(t-o.x0)/(o.x1-o.x0)*(W-m.l-m.r),y=v=>o.log?H-m.b-(Math.log(v/o.y0)/Math.log(o.y1/o.y0))*(H-m.t-m.b):H-m.b-(v-o.y0)/(o.y1-o.y0)*(H-m.t-m.b);
+ let s=`<svg width="${W}" height="${H}" role="img" aria-label="${o.alt}">`;o.yt.forEach(v=>s+=`<line class="gr" x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}"/><text x="${m.l-7}" y="${y(v)+4}" text-anchor="end">${nf(v,v<1&&v?1:0)}</text>`);
+ const days=(o.x1-o.x0)/864e5,st=W<520?Math.ceil(days/5):Math.ceil(days/9);for(let d=o.x0;d<=o.x1;d+=st*864e5){const D=new Date(d);s+=`<text x="${x(d)}" y="${H-7}" text-anchor="middle">${D.getDate()} ${MES[D.getMonth()]}</text>`}
+ if(o.band)s+=`<path d="M${o.band.map(p=>x(p[0])+','+y(p[1])).join('L')}L${[...o.band].reverse().map(p=>x(p[0])+','+y(p[2])).join('L')}Z" fill="${o.series[0].c}" opacity=".2"/>`;
+ if(o.ref)s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(o.ref[0])}" y2="${y(o.ref[0])}" stroke="#efe6d8" stroke-dasharray="5 4" opacity=".75"/><text x="${o.rx?x(o.rx):m.l+8}" y="${y(o.ref[0])-6}" text-anchor="${o.rx?'middle':'start'}" class="rf">${o.ref[1]}</text>`;
+ o.series.forEach(r=>{if(!r.dots)s+=`<path d="M${r.d.map(p=>x(p[0]).toFixed(1)+','+y(p[1]).toFixed(1)).join('L')}" fill="none" stroke="${r.c}" stroke-width="2" stroke-linejoin="round"/>`;else r.d.forEach(p=>s+=`<line x1="${x(p[0])}" x2="${x(p[0])}" y1="${H-m.b}" y2="${y(p[1])}" stroke="${r.c}" stroke-width="2" opacity=".55"/><circle cx="${x(p[0])}" cy="${y(p[1])}" r="4.5" fill="${r.c}" stroke="#1b1713" stroke-width="2"/>`);if(r.n&&r.end){const p=r.d[r.d.length-1];s+=`<text class="en" x="${x(p[0])-6}" y="${y(p[1])+(r.dy||-8)}" text-anchor="end">${r.end}</text>`}});
+ s+=`<line class="ch" y1="${m.t}" y2="${H-m.b}" x1="-9" x2="-9"/></svg><div class="tip" hidden></div>`;el.innerHTML=s;const tp=el.querySelector('.tip'),ch=el.querySelector('.ch');
+ el.onpointermove=el.onpointerdown=e=>{const b=el.getBoundingClientRect(),t=o.x0+(e.clientX-b.left-m.l)/(W-m.l-m.r)*(o.x1-o.x0),near=o.series[0].d.reduce((a,p)=>Math.abs(p[0]-t)<Math.abs(a[0]-t)?p:a),X=x(near[0]);ch.setAttribute('x1',X);ch.setAttribute('x2',X);tp.hidden=false;tp.innerHTML=o.tip(near[0]);const w=tp.offsetWidth;tp.style.left=Math.max(0,Math.min(W-w,X+(X>W/2?-w-10:10)))+'px'};el.onpointerleave=()=>{tp.hidden=true;ch.setAttribute('x1',-9);ch.setAttribute('x2',-9)}}
+function charts(){const h=i=>L0+i*36e5,c1='#1fa394',c2='#d9743f',ix=LIT.c.map((_,i)=>i).filter(i=>i%3===0||i===LIT.c.length-1);
+ chart('#g1',{alt:'Litros acumulados según el cálculo de esta página y según la empresa',h:260,x0:L0,x1:h(LIT.c.length-1),y0:0,y1:600,yt:[0,150,300,450,600],band:ix.map(i=>[h(i),LIT.lo[i]/100,LIT.hi[i]/100]),series:[{n:'c',c:c1,d:ix.map(i=>[h(i),LIT.c[i]/100])},{n:'e',c:c2,d:ix.map(i=>[h(i),LIT.em[i]/100])}],tip:t=>`<b>${fd(t,1)}</b><br>Cálculo independiente: ${nf(litAt(LIT.c,t))} millones<br>Rango: ${nf(litAt(LIT.lo,t))} a ${nf(litAt(LIT.hi,t))}<br>Empresa: ${nf(litAt(LIT.em,t))} millones`});
+ const a=T('2026-11-24'),b=T('2026-12-21T12:00'),mk=k=>[[T('2026-11-24T12:00'),k==='Ma'?.51:.98],...LK.map((d,i)=>[LT[i],LAB[d]['RM-LA'][k]])];
+ const mm=mk('Ma'),cu=mk('Co');[['#g2',mm,'Manganeso',c1],['#g3',cu,'Cobre',c1]].forEach(([q,d,n,c])=>chart(q,{alt:n+' total en Los Almendros por día',x0:a,x1:b,log:1,y0:.1,y1:200,yt:[.1,1,10,100],ref:[.2,'Norma de riego: 0,2'],series:[{c,d,dots:1}],tip:t=>{const v=d.find(p=>p[0]===t)[1];return`<b>${fd(t,1)}</b><br>${n}: ${nf(v,2)} mg/L<br>${nf(v/.2)} veces la norma`}}));
+ const ph=DGA.filter(r=>r[1]!=null).map(r=>{const[m,d,hh]=r[0].split('-');return[+new Date(2026,m-1,d,hh),r[1],r[2]]});
+ chart('#g4',{alt:'pH del Mapocho en el sensor DGA',x0:T('2026-12-02'),x1:T('2026-12-22'),y0:4,y1:8,yt:[4,5,6,7,8],ref:[5.5,'Mínimo para riego: 5,5'],rx:T('2026-12-14'),series:[{c:c1,d:ph.map(p=>[p[0],p[1]])}],tip:t=>{const p=ph.find(q=>q[0]===t);return`<b>${fd(t,1)}</b><br>pH ${nf(p[1],1)}<br>Conductividad: ${nf(p[2])} µS/cm`}});
+ $('#tb').innerHTML='<tr><th>Fecha</th><th>Manganeso</th><th>Cobre</th><th>Veces la norma (Mn)</th></tr>'+mm.map((p,i)=>`<tr><td>${fd(p[0])}</td><td>${nf(p[1],2)}</td><td>${nf(cu[i][1],2)}</td><td>${nf(p[1]/.2)}</td></tr>`).join('')}
+// ---- compartir ----
+const SITIO='/*URL*/',DT=document.title;
+const enlace=()=>{let m=false;try{m=window.top!==window}catch(e){m=true}const propio=!m&&/^https?:$/.test(location.protocol);return SITIO||(propio?location.origin+location.pathname:location.href.split('#')[0])};
+const SI={wa:'<path d="M4 20l1.2-4A8 8 0 1 1 8.300 19z"/><path d="M9 8.500c0 3.500 3 6.500 6.500 6.500l.8-1.800-2-1-1 .8c-1-.4-1.900-1.300-2.300-2.300l.8-1-1-2z"/>',x:'<path d="M5 4l14 16M19 4L5 20"/>',fb:'<path d="M14 21v-8h3l.5-3.500H14V7.500C14 6.300 14.500 5.500 16 5.500h1.700V2.500C15 2 10.500 2 10.500 7v2.500H8V13h2.500v8z"/>',ln:'<path d="M10 14a4.500 4.500 0 0 0 6.500 0l3-3a4.600 4.600 0 0 0-6.500-6.500L11.500 6"/><path d="M14 10a4.500 4.500 0 0 0-6.500 0l-3 3A4.600 4.600 0 0 0 11 19.500L12.500 18"/>',ok:'<path d="M4 12.500l5.500 5.500L20 6.500"/>',mas:'<path d="M12 15V3M8 7l4-4 4 4M5 12v8h14v-8"/>'};
+const sv=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${SI[k]}</svg>`;
+function shCerrar(f){$('#shm').hidden=true;$('#shb').setAttribute('aria-expanded','false');if(f)$('#shb').focus()}
+function shAbrir(){const u=enlace(),e=encodeURIComponent,m=$('#shm');let nat=false;try{nat=!!navigator.share&&window.top===window}catch(x){}
+ m.innerHTML=`<a role="menuitem" target="_blank" rel="noopener" href="https://wa.me/?text=${e(DT+' '+u)}">${sv('wa')}WhatsApp</a><a role="menuitem" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=${e(DT)}&url=${e(u)}">${sv('x')}X</a><a role="menuitem" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=${e(u)}">${sv('fb')}Facebook</a><button role="menuitem" id="shc">${sv('ln')}<span>Copiar enlace</span></button>${nat?`<button role="menuitem" id="shn">${sv('mas')}Más opciones</button>`:''}`;
+ m.hidden=false;$('#shb').setAttribute('aria-expanded','true');m.firstChild.focus({preventScroll:true});
+ $('#shc').onclick=async()=>{const b=$('#shc');let ok=true;try{await navigator.clipboard.writeText(u)}catch(x){const t=document.createElement('textarea');t.value=u;t.style.cssText='position:fixed;opacity:0';document.body.append(t);t.select();try{ok=document.execCommand('copy')}catch(y){ok=false}t.remove()}
+  b.className=ok?'ok':'';b.innerHTML=ok?sv('ok')+'<span role="status">Enlace copiado</span>':sv('ln')+'<span style="font-size:12.5px;user-select:all;overflow-wrap:anywhere">'+u+'</span>';if(ok)setTimeout(()=>shCerrar(true),1500)};
+ if(nat)$('#shn').onclick=()=>navigator.share({title:DT,url:u}).then(()=>shCerrar(true),()=>{})}
+$('#shb').onclick=()=>$('#shm').hidden?shAbrir():shCerrar();
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#shm').hidden)shCerrar(true)});
+addEventListener('pointerdown',e=>{if(!$('#shm').hidden&&!e.target.closest('#sh'))shCerrar()},true);
+// ---- inicio ----
+$('#pool').innerHTML='<i></i>'.repeat(180);
+$('#ticks').innerHTML=EV.map((e,i)=>`<i class="${e.a}" style="left:${i/(NE-1)*100}%"></i>`).join('');
+{const m=[[0,'2002'],[EV.findIndex(e=>e.d>'2026'),'2026'],[EV.findIndex(e=>e.d.startsWith('2026-11-25')),'25 nov'],[EV.findIndex(e=>e.d.startsWith('2026-12-05')),'5 dic'],[EV.findIndex(e=>e.d.startsWith('2026-12-19')),'19 dic'],[NE-1,'Hoy']];$('#eras').innerHTML=m.map(([i,t],k)=>`<span style="left:${i/(NE-1)*100}%" class="${k===0?'a':k===m.length-1?'z':''}">${t}</span>`).join('')}
+$('#srcs').innerHTML=Object.values(S).map(s=>`<li><a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a></li>`).join('');
+$('#rng').max=NE-1;$('#rng').oninput=e=>{stop();setNow(false);tw=null;pos=+e.target.value;const i=Math.round(pos);if(i!==cur)goto(i,{scrub:1});sync()};
+$('#rng').onchange=()=>{goto(Math.round(pos))};
+$('#rng').onkeydown=e=>{const d={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[e.key];if(d){e.preventDefault();e.stopPropagation();stop();goto(cur+d)}};
+$('#play').onclick=()=>playing?stop():play();$('#prev').onclick=()=>{stop();goto(cur-1)};$('#next').onclick=()=>{stop();goto(cur+1)};$('#now').onclick=gotoNow;EK.forEach(k=>$('#e-'+k).onclick=()=>{abierto=abierto===k?null:k;detalle()});$$('#tres button').forEach((b,k)=>b.onclick=()=>{stop();goto(D3[k][0])});$$('#modo button').forEach(b=>b.onclick=()=>setModo(b.dataset.m));
+$$('#sp button').forEach(b=>b.onclick=()=>{if(innerWidth<880)b=$$('#sp button')[($$('#sp button').indexOf(b)+1)%3];speed=+b.dataset.s;$$('#sp button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+$$('#eye button').forEach(b=>b.onclick=()=>{cerca=+b.dataset.e;$$('#eye button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#leg').hidden=!!cerca;sync()});
+$$('#cams button').forEach(b=>b.onclick=()=>{stop();setModo('terreno',b.dataset.v)});
+$$('nav button').forEach(b=>b.onclick=()=>show(b.dataset.t,1));
+addEventListener('keydown',e=>{if(tab!=='linea'||/INPUT|A/.test(e.target.tagName))return;if(e.key==='ArrowRight'){stop();goto(cur+1)}else if(e.key==='ArrowLeft'){stop();goto(cur-1)}else if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();playing?stop():play()}});
+let rz;addEventListener('resize',()=>{resize();clearTimeout(rz);rz=setTimeout(()=>{if(OK)view(vista(now?'valle':EV[cur].v),1)},150);if(tab==='datos')charts()});
+initGL();mkLabels();resize();if(OK)controls();
+{const h=location.hash.slice(1),m=h.match(/^hecho-(\d+)$/);const i=m?Math.max(0,Math.min(NE-1,m[1]-1)):INI;cur=-1;if(OK)view(vista(EV[i].v),1);goto(i,{cut:calm,force:1});pos=i;tw=null;sync();if(['responsabilidades','datos','salud','metodo'].includes(h))show(h)}
+requestAnimationFrame(frame);
