@@ -3,9 +3,9 @@ La usa armar.py. Sale de los mismos datos que la página en 3D: aquí solo se es
 Necesita Node, para leer data.js y ui.js."""
 import json, re, subprocess
 
-TITULO = 'Los Bronces y el Mapocho: qué pasó, hecho por hecho (versión en texto)'
-RESUMEN = ('Qué pasó con los derrames de la mina Los Bronces en el río Mapocho en 2026: cronología, litros vertidos, metales medidos, '
-           'agua potable, riego, efectos en la salud, responsabilidades y fuentes de cada dato.')
+TITULO = 'Contaminación del río Mapocho 2026: preguntas y cronología'
+RESUMEN = ('Respuestas con fuentes sobre los derrames de la mina Los Bronces al río Mapocho: litros, metales, agua de la llave, verduras, riego, '
+           'responsables y cronología.')
 
 # Todo lo que se afirma aquí está en la página, con su fuente. Si cambia allá, hay que cambiarlo aquí.
 PREGUNTAS = [
@@ -27,6 +27,9 @@ PREGUNTAS = [
      'Como precaución propia de esta página, no oficial, se sugiere mirar si la verdura viene de la Región Metropolitana y se cosechó después del 25 de noviembre de 2026, hasta que haya mediciones oficiales. El ministro de Agricultura confirmó que se regaron cultivos con agua contaminada entre el 25 de noviembre y el 18 de diciembre. El Gobierno afirma que las verduras a la venta son seguras, y el Colegio Médico pide precaución porque faltan datos.'),
     ('¿Está permitido regar con agua del Mapocho?',
      'El 19 de diciembre de 2026 se ordenó cerrar las 19 bocatomas de riego y se decretó emergencia agrícola. Es la primera orden de cierre que se encontró, y no hay fecha para reabrir. Entre el 3 y el 18 de diciembre, las 14 muestras del río en Los Almendros superaban la norma de riego. El ministro de Agricultura confirmó que en ese período se regó con agua contaminada.'),
+    ('¿Qué metales tiene el río Mapocho?',
+     'Sobre todo manganeso y cobre. En Los Almendros, los máximos de laboratorio fueron 900 veces la norma chilena de riego en cobre (19 de diciembre de 2026), 476 veces en manganeso y 14 veces en cadmio (20 de diciembre). El arsénico estaba bajo la norma de riego: 0,06 de 0,10 mg/L el 4 de diciembre. '
+     'Son valores del agua del río, no del agua de la llave ni de las verduras. Según una sola fuente, la SMA encontró en sus muestreos máximos de 1.600 veces la norma en manganeso y 3.100 en cobre.'),
     ('¿Por qué se puso verde el río?',
      'Por el cobre disuelto del tercer derrame. El 19 de diciembre a las 10:44 se midieron 180 mg/L de cobre en Los Almendros, 900 veces la norma chilena de riego. El río ya traía manganeso muy sobre la norma desde antes, pero a simple vista se veía café.'),
     ('¿Quién es responsable?',
@@ -99,7 +102,7 @@ def armar(aqui, tpl, url):
     for t in ('El botón «Ahora»', 'Qué se actualiza solo', 'El mapa y la maqueta', 'Tus datos'):
         metodo = sin_apartado(metodo, t)
     metodo = re.sub(r'<div class="prop".*?</div>\s*<div class="lgd">.*?</div>', '', metodo, flags=re.S)
-    metodo, k = re.subn(r'<h3>Fuentes</h3>.*', '', metodo, flags=re.S)
+    metodo, k = re.subn(r'<h3 id="fuentes-usadas">Fuentes</h3>.*', '', metodo, flags=re.S)
     assert k == 1
     metodo, k = re.subn(r'<h3 id="cambios">.*?</div>\s*', '', metodo, flags=re.S)
     assert k == 1
@@ -120,8 +123,8 @@ def armar(aqui, tpl, url):
          'La primera muestra es anterior al derrame. Es un laboratorio acreditado, contratado por Anglo American y entregado a la SMA. No hay muestras del 7 ni del 8 de diciembre. '
          f'Datos recopilados por {enlace("mt")}.</p>' + metales),
         ('estado', 'Agua potable, riego, y flora y fauna', '<p>Los colores siguen reglas definidas para esta página. No son una clasificación oficial.</p>' + estado),
-        ('responsabilidades', 'Responsabilidades', limpio(seccion(tpl, 'responsabilidades'))),
-        ('salud', 'Salud y verduras', limpio(seccion(tpl, 'salud'))),
+        ('responsabilidades', '¿Quién es responsable de la contaminación del Mapocho?', limpio(seccion(tpl, 'responsabilidades'))),
+        ('salud', '¿Se pueden comer verduras regadas con agua del Mapocho?', limpio(seccion(tpl, 'salud'))),
         ('verificacion', 'Verificación y método', limpio(metodo)),
         ('fuentes', 'Fuentes', '<ul>' + ''.join(f'<li>{enlace(k)}</li>' for k in S) + '</ul>')))
     assert '<button' not in cuerpo and '<script' not in cuerpo and cuerpo.count('<article') == len(EV)
@@ -129,7 +132,7 @@ def armar(aqui, tpl, url):
     ld = json.dumps({'@context': 'https://schema.org', '@type': 'Article', 'headline': TITULO, 'description': RESUMEN, 'inLanguage': 'es-CL',
                      'datePublished': '2026-12-22', 'dateModified': ultima[:10], 'isAccessibleForFree': True, 'url': url + 'texto.html',
                      'mainEntityOfPage': url + 'texto.html', 'image': url + 'preview.jpg', 'license': 'https://creativecommons.org/publicdomain/zero/1.0/',
-                     'isPartOf': {'@type': 'WebSite', 'name': 'Los Bronces y el Mapocho', 'url': url},
+                     'isPartOf': {'@type': 'WebSite', 'name': 'Mapocho Verde', 'url': url},
                      'about': [{'@type': 'Place', 'name': 'Río Mapocho, Santiago, Chile'}, {'@type': 'Place', 'name': 'Mina Los Bronces, Chile'},
                                {'@type': 'Thing', 'name': 'Contaminación del río Mapocho de 2026'}]}, ensure_ascii=False)
     indice = ''.join(f'<li><a href="#{i}">{t}</a></li>' for i, t in re.findall(r'<section id="([^"]+)"><h2>(.*?)</h2>', cuerpo))
@@ -157,14 +160,14 @@ p,ul,ol,dl{{margin:8px 0}}li{{margin:5px 0}}ul,ol{{padding-left:22px}}a{{color:#
 </style>
 </head>
 <body><main>
-<h1>Los Bronces y el Mapocho: qué pasó, hecho por hecho</h1>
+<h1>Contaminación del río Mapocho por la mina Los Bronces: preguntas y cronología</h1>
 <p>{RESUMEN}</p>
 <p>Esta es la versión en texto. <a href="{url}">La página principal</a> muestra lo mismo en un mapa en 3D, con gráficos y contador de litros. La carta del autor, que es una opinión, está solo allá. {CORTE}</p>
 <p>Es gratis y se puede copiar y difundir sin permiso ni atribución (<a href="https://creativecommons.org/publicdomain/zero/1.0/deed.es">CC0</a>). No representa a la empresa ni a ningún organismo del Estado.</p>
 <nav aria-label="Contenido"><ul>{indice}</ul></nav>
 {cuerpo}</main></body></html>
 '''
-    llms = f'''# Los Bronces y el Mapocho
+    llms = f'''# Mapocho Verde: contaminación del río Mapocho por la mina Los Bronces
 
 > {RESUMEN} En español de Chile. {CORTE}
 

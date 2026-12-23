@@ -37,7 +37,7 @@ const MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','di
 const fd=(t,h)=>{const d=new Date(t);return`${d.getDate()} ${MES[d.getMonth()]} ${d.getFullYear()}`+(h?`, ${p2(d.getHours())}:${p2(d.getMinutes())}`:'')};
 function card(i){const e=EV[i];$('#card').innerHTML=`<div class="meta"><span class="act ${e.a}">${ACT[e.a]}</span><span class="when">${e.l}</span></div><h2>${e.t}</h2><p>${e.x}</p><h3>Qué tan firme es cada dato</h3><ul class="cl">${e.c.map(c=>`<li><b class="mk ${c[0]}">${MARK[c[0]]}</b><span>${c[1]}</span></li>`).join('')}</ul><h3>Fuentes</h3><ul class="src">${e.s.map(k=>`<li><a href="${S[k][1]}" target="_blank" rel="noopener">${S[k][0]}</a></li>`).join('')}</ul>`;$('#left').scrollTop=0;$('#sc').scrollTop=0;
  $('#n').textContent=`${i+1} de ${NE}`;$$('#tres button').forEach((b,k)=>b.setAttribute('aria-pressed',i>=D3[k][0]&&i<=D3[k][1]));$('#prev').disabled=i===0;$('#next').disabled=i===NE-1;$$('#ticks i').forEach((x,k)=>{x.classList.toggle('on',k===i);x.classList.toggle('past',k<i)});}
-function goto(i,o={}){i=Math.max(0,Math.min(NE-1,i));if(!o.keepNow)setNow(false);if(i!==cur||o.force){cur=i;card(i);if(!o.scrub)seguir(EV[i].v,o.cut);else viewLater()}
+function goto(i,o={}){i=Math.max(0,Math.min(NE-1,i));if(!o.keepNow)setNow(false);if(i!==cur||o.force){cur=i;card(i);if(!o.scrub)seguir(EV[i].v,o.cut);else viewLater()}dirLinea();
  if(o.scrub)return;if(o.cut||calm){pos=i;tw=null;sync()}else tw={a:pos,b:i,t:0,d:Math.min(2.4,.9+.5*Math.abs(i-pos))};hold=0}
 // los tres derrames: primer y último hecho de cada uno
 const ix=d=>EV.findIndex(e=>e.d===d),D3=[[INI,ix('2026-11-25T06:50')],[ix('2026-11-27T22:00'),ix('2026-12-07T20:00')],[ix('2026-12-19T00:15'),ix('2026-12-20T23:51')]];
@@ -47,7 +47,7 @@ let modo='planta';const vista=v=>modo==='planta'?'dio':v==='dio'?'mina':v;
 function seguir(v,cut){if(modo==='planta'&&dioT)return;view(vista(v),cut)}
 function setModo(m,v){modo=m;$$('#modo button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));view(vista(v||(now?'valle':EV[cur].v)))}
 function play(){if(cur===NE-1&&!tw){goto(0)}playing=true;hold=0;setNow(false);$('#play').textContent='Pausar';$('#play').setAttribute('aria-pressed','true');$('#play').classList.add('on')}
-function stop(){if(!playing)return;playing=false;$('#play').textContent='Reproducir';$('#play').setAttribute('aria-pressed','false');$('#play').classList.remove('on')}
+function stop(){if(!playing)return;playing=false;$('#play').textContent='Reproducir';$('#play').setAttribute('aria-pressed','false');$('#play').classList.remove('on');dirLinea()}
 function setNow(v){now=v;$('#now').classList.toggle('on',v);$('#now').setAttribute('aria-pressed',v)}
 function gotoNow(){stop();goto(NE-1,{keepNow:true});setNow(true);seguir('valle')}
 const dwell=i=>Math.max(5,Math.min(11,EV[i].x.length/38));
@@ -138,7 +138,7 @@ function frame(ms){requestAnimationFrame(frame);const real=(ms-lt)/1000,dt=Math.
  else if(playing){hold+=dt*speed;$('#hold').style.transform=`scaleX(${Math.min(1,hold/dwell(cur))})`;if(hold>dwell(cur)){if(cur<NE-1)goto(cur+1);else stop()}}
  if(!playing)$('#hold').style.transform='scaleX(0)';
  if(now&&ms-lastNow>(AHORA.caudal?100:5000)){lastNow=ms;sync()}
- if(!OK)return;let mv=0;const s=1-Math.exp(-dt*3.4);for(const k in C){const d=Ct[k]-C[k];C[k]+=d*s;mv+=Math.abs(d)}const dk=dioT-DIO.k;DIO.k+=dk*(1-Math.exp(-dt*4));if(Math.abs(dk)<.002)DIO.k=dioT;
+ if(!OK)return;let mv=0;const s=1-Math.exp(-dt*3.4);for(const k in C){const d=Ct[k]-C[k];C[k]+=d*s;mv+=Math.abs(d)}const dk=dioT-DIO.k;DIO.k+=dk*(1-Math.exp(-dt*4));if(Math.abs(dk)<.002)DIO.k=dioT;if(dk)encuadra();
  if(!calm)U.t.value+=dt;
  const a=C.az*Math.PI/180,el=C.el*Math.PI/180;cam.position.set(C.x+C.r*Math.sin(a)*Math.cos(el),C.y+C.r*Math.sin(el),C.z+C.r*Math.cos(a)*Math.cos(el));
  const lo=cam.position.x/KX+LON0,la=-cam.position.z/KZ+LAT0;if(lo>GEO.B[0]&&lo<GEO.B[2]&&la>GEO.B[1]&&la<GEO.B[3])cam.position.y=Math.max(cam.position.y,wy(lo,la)+.8);
@@ -163,7 +163,24 @@ function contar(t){if(abiertas.has(t)||location.hostname!=='mapochoverde.cl')ret
   const q=new URLSearchParams(location.search),u=q.get('utm_source')||'';if(!h||h===location.hostname)h=/^[\w-]+(\.[\w-]+)+$/.test(u)?u:q.has('fbclid')?'facebook.com':h;
   h=h.toLowerCase().replace(/^www\./,'')||'directo';if(!/^[a-z0-9.-]{1,60}$/.test(h))h='otro';fetch('/t/'+id+'/de-'+h.replace(/-/g,'--').replace(/\./g,'-'),{cache:'no-store',keepalive:true}).catch(()=>{})}}
 contar('linea');
-function show(t,push){tab=t;contar(t);$$('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.t===t?'page':'false'));$('#page').hidden=t==='linea';document.body.dataset.tab=t;if(t!=='linea'){stop();$('#page').scrollTop=0;$$('#page>section').forEach(s=>s.hidden=s.id!=='t-'+t);if(t==='datos')charts()}else{resize()}}
+// ---- direcciones ----
+// Cada pestaña, sección y hecho tiene su dirección, para poder citarla: #salud, #agua-de-la-llave, #2026-12-19T0015. Compartir manda siempre la portada.
+const PEST=['responsabilidades','datos','salud','metodo','carta'],idH=i=>EV[i].d.replace(':','');let listo=false,quieto=0,dt;
+function dir(h,push){if(!listo||h===location.hash.slice(1))return;try{history[push?'pushState':'replaceState'](null,'',h?'#'+h:location.pathname+location.search)}catch(e){}}
+function dirLinea(){if(!listo)return;clearTimeout(dt);dt=setTimeout(()=>{if(tab==='linea'&&!playing)dir(now?'ahora':idH(cur))},300)}
+function irA(h){try{h=decodeURIComponent(h)}catch(e){h=''}h={llave:'agua-de-la-llave',recomienda:'que-hacer',verificacion:'metodo'}[h]||h;
+ if(PEST.includes(h))return show(h);
+ const el=h&&document.getElementById(h),s=el&&el.closest('#page>section');
+ if(s){show(s.id.slice(2));for(let d=el.closest('details');d;d=d.parentElement.closest('details'))d.open=true;quieto=Date.now()+700;const p=$('#page');p.scrollTop+=el.getBoundingClientRect().top-p.getBoundingClientRect().top-18;return}
+ if(tab!=='linea')show('linea');if(h==='ahora')return gotoNow();
+ const m=h.match(/^hecho-(\d+)$/),i=m?Math.max(0,Math.min(NE-1,m[1]-1)):EV.findIndex((e,k)=>idH(k)===h);if(i>=0){stop();goto(i)}}
+addEventListener('popstate',()=>irA(location.hash.slice(1)));
+{let e;$('#page').addEventListener('scroll',()=>{clearTimeout(e);e=setTimeout(()=>{if(tab==='linea'||Date.now()<quieto)return;const y=$('#page').getBoundingClientRect().top+90,a=$$(`#t-${tab} .anc`).filter(x=>x.getBoundingClientRect().top<y).pop();dir(a?a.hash.slice(1):tab)},200)},{passive:true})}
+const copia=async u=>{try{await navigator.clipboard.writeText(u);return true}catch(x){const t=document.createElement('textarea');t.value=u;t.style.cssText='position:fixed;opacity:0';document.body.append(t);t.select();let ok;try{ok=document.execCommand('copy')}catch(y){ok=false}t.remove();return ok}};
+$$('#page h3[id],#page h4[id]').forEach(h=>{const a=document.createElement('a'),i='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 6 .4l3-3a4 4 0 0 0-5.7-5.7l-1.2 1.2M14 10a4 4 0 0 0-6-.4l-3 3a4 4 0 0 0 5.7 5.7l1.2-1.2"/></svg>';
+ a.className='anc';a.href='#'+h.id;a.title='Copiar el enlace a esta parte';a.setAttribute('aria-label',a.title);a.innerHTML=i;h.insertBefore(a,h.querySelector('br'));
+ a.onclick=async e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();quieto=Date.now()+700;dir(h.id,1);if(await copia(enlace()+'#'+h.id)){a.classList.add('ok');a.textContent='Copiado';a.setAttribute('aria-label','Enlace copiado');setTimeout(()=>{a.classList.remove('ok');a.innerHTML=i;a.setAttribute('aria-label',a.title)},1600)}}});
+function show(t,push){tab=t;contar(t);if(push)dir(t==='linea'?'':t,1);$$('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.t===t?'page':'false'));$('#page').hidden=t==='linea';document.body.dataset.tab=t;if(t!=='linea'){stop();$('#page').scrollTop=0;$$('#page>section').forEach(s=>s.hidden=s.id!=='t-'+t);if(t==='datos')charts()}else{resize()}}
 // ---- sensor del río: viene incluido en la página y, en el sitio oficial, se renueva solo con rio.json (deploy/rio) ----
 let RIO={r:DGA.map(r=>{const[m,d,h]=r[0].split('-');return[`2026-${m}-${p2(d)}T${p2(h)}:00`,r[1],r[2]]}),u:'2026-12-22T10:44',ph:7.35,ce:301};
 function rioLee(){const v=RIO.ph,h=(Date.now()-T(RIO.u))/36e5;
@@ -201,7 +218,7 @@ const total=(s='c')=>litAt(LIT[s],Date.now())+(AHORA.caudal?Math.max(0,(Date.now
 function shAbrir(){const u=enlace(),e=encodeURIComponent,m=$('#shm'),tx=`${DT}\n\nUnos ${nf(total())} millones de litros de agua de la mina vertidos al río, como ${nf(total()/2.5)} piscinas olímpicas (estimación independiente).`;let nat=false;try{nat=!!navigator.share&&window.top===window}catch(x){}
  m.innerHTML=`<a role="menuitem" target="_blank" rel="noopener" href="https://wa.me/?text=${e(tx+'\n\n'+u)}">${sv('wa')}WhatsApp</a><a role="menuitem" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=${e(tx+'\n')}&url=${e(u)}">${sv('x')}X</a><a role="menuitem" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=${e(u)}">${sv('fb')}Facebook</a><button role="menuitem" id="shc">${sv('ln')}<span>Copiar enlace</span></button>${nat?`<button role="menuitem" id="shn">${sv('mas')}Más opciones</button>`:''}<button role="menuitem" id="shf">${sv('im')}Compartir físicamente</button>`;
  m.hidden=false;$('#shb').setAttribute('aria-expanded','true');m.firstChild.focus({preventScroll:true});
- $('#shc').onclick=async()=>{const b=$('#shc');let ok=true;try{await navigator.clipboard.writeText(u)}catch(x){const t=document.createElement('textarea');t.value=u;t.style.cssText='position:fixed;opacity:0';document.body.append(t);t.select();try{ok=document.execCommand('copy')}catch(y){ok=false}t.remove()}
+ $('#shc').onclick=async()=>{const b=$('#shc');const ok=await copia(u);
   b.className=ok?'ok':'';b.innerHTML=ok?sv('ok')+'<span role="status">Enlace copiado</span>':sv('ln')+'<span style="font-size:12.5px;user-select:all;overflow-wrap:anywhere">'+u+'</span>';if(ok)setTimeout(()=>shCerrar(true),1500)};
  $('#shf').onclick=()=>{shCerrar();stkAbre()};
  if(nat)$('#shn').onclick=()=>navigator.share({title:DT,text:tx,url:u}).then(()=>shCerrar(true),()=>{})}
@@ -247,7 +264,7 @@ $('#pool').innerHTML='<i></i>'.repeat(180);
 $('#ticks').innerHTML=EV.map((e,i)=>`<i class="${e.a}" style="left:${i/(NE-1)*100}%"></i>`).join('');
 {const m=[[0,'2002'],[EV.findIndex(e=>e.d>'2026'),'2026'],[EV.findIndex(e=>e.d.startsWith('2026-11-25')),'25 nov'],[EV.findIndex(e=>e.d.startsWith('2026-12-05')),'5 dic'],[EV.findIndex(e=>e.d.startsWith('2026-12-19')),'19 dic'],[NE-1,'Hoy']];$('#eras').innerHTML=m.map(([i,t],k)=>`<span style="left:${i/(NE-1)*100}%" class="${k===0?'a':k===m.length-1?'z':''}">${t}</span>`).join('')}
 {const h=x=>{const d=new Date(x);return`${d.getDate()} de ${['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'][d.getMonth()]} de ${d.getFullYear()}, ${p2(d.getHours())}:${p2(d.getMinutes())}`};
-$('#act').innerHTML=`Actualizada: <b>${fd(T(CAMBIOS[0].f),1)}</b><u>Qué cambió</u>`;$('#act').onclick=()=>{show('metodo');$('#cambios').scrollIntoView()};$('#ir').onclick=()=>show('salud',1);
+$('#act').innerHTML=`Actualizada: <b>${fd(T(CAMBIOS[0].f),1)}</b><u>Qué cambió</u>`;$('#act').onclick=()=>{dir('cambios',1);irA('cambios')};$('#ir').onclick=()=>show('salud',1);
 const li=c=>`<li><b>${h(c.f)}</b><br>${c.t}<ul class="bul">${c.c.map(x=>`<li>${x}</li>`).join('')}</ul></li>`,[u,...v]=CAMBIOS;
 $('#camb').innerHTML=`<ul class="cb">${li(u)}</ul>`+(v.length?`<details><summary>Ver actualizaciones anteriores (${v.length})</summary><ul class="cb">${v.map(li).join('')}</ul></details>`:'')}
 rioLee();rioTrae();setInterval(()=>{if(!document.hidden)rioTrae()},18e5);
@@ -260,9 +277,10 @@ $$('#sp button').forEach(b=>b.onclick=()=>{if(innerWidth<880)b=$$('#sp button')[
 $$('#eye button').forEach(b=>b.onclick=()=>{cerca=+b.dataset.e;$$('#eye button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#leg').hidden=!!cerca;sync()});
 $$('#cams button').forEach(b=>b.onclick=()=>{stop();setModo('terreno',b.dataset.v)});
 $$('nav button').forEach(b=>b.onclick=()=>show(b.dataset.t,1));
-$$('[data-ir2]').forEach(b=>b.onclick=()=>show(b.dataset.ir2));
+$$('[data-ir2]').forEach(b=>b.onclick=()=>show(b.dataset.ir2,1));
 addEventListener('keydown',e=>{if(tab!=='linea'||/INPUT|A/.test(e.target.tagName))return;if(e.key==='ArrowRight'){stop();goto(cur+1)}else if(e.key==='ArrowLeft'){stop();goto(cur-1)}else if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();playing?stop():play()}});
 let rz;addEventListener('resize',()=>{resize();clearTimeout(rz);rz=setTimeout(()=>{if(OK)view(vista(now?'valle':EV[cur].v),1)},150);if(tab==='datos')charts()});
 initGL();mkLabels();resize();if(OK)controls();
-{const h=location.hash.slice(1),m=h.match(/^hecho-(\d+)$/);const i=m?Math.max(0,Math.min(NE-1,m[1]-1)):INI;cur=-1;if(OK)view(vista(EV[i].v),1);goto(i,{cut:calm,force:1});pos=i;tw=null;sync();if(['responsabilidades','datos','salud','metodo','carta'].includes(h))show(h)}
+cur=-1;if(OK)view(vista(EV[INI].v),1);goto(INI,{cut:calm,force:1});pos=INI;tw=null;sync();
+if(location.hash.length>1){irA(location.hash.slice(1));if(tab==='linea'&&!now){pos=cur;tw=null;sync()}}listo=true;
 requestAnimationFrame(frame);

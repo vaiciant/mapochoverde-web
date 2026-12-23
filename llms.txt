@@ -1,6 +1,6 @@
-# Los Bronces y el Mapocho
+# Mapocho Verde: contaminación del río Mapocho por la mina Los Bronces
 
-> Qué pasó con los derrames de la mina Los Bronces en el río Mapocho en 2026: cronología, litros vertidos, metales medidos, agua potable, riego, efectos en la salud, responsabilidades y fuentes de cada dato. En español de Chile. Última actualización: 22 de diciembre de 2026, 20:16.
+> Respuestas con fuentes sobre los derrames de la mina Los Bronces al río Mapocho: litros, metales, agua de la llave, verduras, riego, responsables y cronología. En español de Chile. Última actualización: 22 de diciembre de 2026, 23:38.
 
 Página ciudadana e independiente, sin relación con la empresa ni con el Estado. Cada dato lleva una marca: verificado, solo lo dice la empresa, una sola fuente, cálculo de esta página o en disputa. Los litros son una estimación propia, no una cifra oficial. Todo lo propio está bajo CC0: se puede usar sin permiso y sin atribución.
 
@@ -35,6 +35,10 @@ Al 22 de diciembre de 2026 no se encontraron mediciones de metales en verduras y
 ### ¿Está permitido regar con agua del Mapocho?
 
 El 19 de diciembre de 2026 se ordenó cerrar las 19 bocatomas de riego y se decretó emergencia agrícola. Es la primera orden de cierre que se encontró, y no hay fecha para reabrir. Entre el 3 y el 18 de diciembre, las 14 muestras del río en Los Almendros superaban la norma de riego. El ministro de Agricultura confirmó que en ese período se regó con agua contaminada.
+
+### ¿Qué metales tiene el río Mapocho?
+
+Sobre todo manganeso y cobre. En Los Almendros, los máximos de laboratorio fueron 900 veces la norma chilena de riego en cobre (19 de diciembre de 2026), 476 veces en manganeso y 14 veces en cadmio (20 de diciembre). El arsénico estaba bajo la norma de riego: 0,06 de 0,10 mg/L el 4 de diciembre. Son valores del agua del río, no del agua de la llave ni de las verduras. Según una sola fuente, la SMA encontró en sus muestreos máximos de 1.600 veces la norma en manganeso y 3.100 en cobre.
 
 ### ¿Por qué se puso verde el río?
 

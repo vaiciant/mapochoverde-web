@@ -163,8 +163,10 @@ const VW={cuenca:[-70.86,-33.50,88,-28,34],mina:[-70.315,-33.168,23,-22,40],pc:[
 const C={x:0,y:0,z:0,r:60,az:0,el:35},Ct={...C};let dirty=9,dioT=0;
 const ajuste=()=>{const W=innerWidth>=880,h=cv.clientHeight,w=W?cv.clientWidth-LP-RP:cv.clientWidth,f=W?h-356:h-70;return Math.max(.92,.871*h/w,.565*h/f)};
 function view(v,cut){let o;if(v==='dio'){dioT=1;if(!OK)return;const p=DIO.g.position;o={x:p.x+.5,y:p.y+.9,z:p.z+.3,r:26*ajuste(),az:14,el:36}}else{dioT=0;const a=VW[v]||VW.cuenca;o={x:wx(a[0]),y:wy(a[0],a[1])*.8,z:wz(a[1]),r:a[2]*Math.max(1,Math.min(1.6,ajuste())),az:a[3],el:a[4]}}
- while(o.az-C.az>180)o.az-=360;while(o.az-C.az<-180)o.az+=360;Object.assign(Ct,o);if(cut||calm){Object.assign(C,Ct);DIO.k=dioT}dirty=9}
-function resize(){if(!OK)return;const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;const wide=innerWidth>=880;LP=innerWidth<=1180?310:400;RP=innerWidth<=1180?236:300;if(wide)cam.setViewOffset(w,h,-(LP-RP)/2,6,w,h);else cam.clearViewOffset();cam.updateProjectionMatrix();dirty=9}
+ while(o.az-C.az>180)o.az-=360;while(o.az-C.az<-180)o.az+=360;Object.assign(Ct,o);if(cut||calm){Object.assign(C,Ct);DIO.k=dioT;encuadra()}dirty=9}
+function resize(){if(!OK)return;const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;LP=innerWidth<=1180?310:400;RP=innerWidth<=1180?236:300;encuadra();dirty=9}
+// En la vista Planta, el modelo baja un poco para quedar al centro entre los botones de arriba y los de abajo.
+function encuadra(){const w=cv.clientWidth,h=cv.clientHeight;if(innerWidth>=880)cam.setViewOffset(w,h,-(LP-RP)/2,6-DIO.k*(h<900?40:26),w,h);else cam.clearViewOffset();cam.updateProjectionMatrix()}
 let LP=400,RP=300;
 function controls(){const P=new Map();let d0=0,m0=null;
  cv.addEventListener('contextmenu',e=>e.preventDefault());
