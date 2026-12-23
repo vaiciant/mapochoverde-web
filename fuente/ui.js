@@ -1,7 +1,7 @@
 // ===== PARA ACTUALIZAR: si vuelve a haber descarga, poner el caudal en litros por segundo y desde cuándo.
 // El botón «Ahora» suma en vivo desde esa hora.
 // Si no hay acuerdo sobre si paró, «disputa» reemplaza el mensaje. Vaciarla cuando se aclare.
-const AHORA={caudal:0,desde:'2026-12-20T23:51',dato:'2026-12-23T12:00',nota:'Dato de la empresa, compatible con el sensor de la DGA.',
+const AHORA={caudal:0,desde:'2026-12-20T23:51',dato:'2026-12-23T16:33',nota:'Dato de la empresa, compatible con el sensor de la DGA.',
 disputa:'<b>No está claro si se detuvo del todo.</b> El 23 de diciembre, el Gobierno dijo que la descarga era cero. Pero su portal dice que ese dato es de la empresa y que falta que la SMA lo verifique. El 21 en la mañana, la SMA había encontrado 10 litros por segundo de ácido, cuando la empresa decía que ya había parado.'};
 const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
 const T=d=>+new Date(d.length>10?d:d+'T00:00'),TS=EV.map(e=>T(e.d)),NE=EV.length;
@@ -94,7 +94,8 @@ rie:{t:'Riego',r:'Rojo: el agua supera más de 10 veces la norma de riego, o el 
 {d:'2026-12-19T18:00',n:2,o:[['Mapocho',0]],x:'El Gobierno ordena cerrar las 19 bocatomas y decreta emergencia agrícola. Es el primer cierre obligatorio encontrado, 24 días después del primer derrame. Entre el 3 y el 18, las 14 muestras del río superaban la norma de riego.',c:'v',s:['frut','radag','mt']},
 {d:'2026-12-21T12:00',n:2,o:[['Mapocho',0]],x:'Las 19 bocatomas siguen cerradas y no hay fecha para reabrir. Agricultores de El Monte denuncian daños en sus cultivos. El ministro de Agricultura dice que los análisis no han acreditado daño.',c:'d',s:['uchile','campos','wiki']},
 {d:'2026-12-22T17:00',n:2,o:[['Mapocho',0]],x:'Las 19 bocatomas siguen cerradas. El Gobierno evalúa reabrirlas, sin fecha, y dice que depende de la calidad del agua. También confirma que entre el 25 de noviembre y el 18 de diciembre se regó con agua contaminada.',c:'v',s:['camp','minrec','mang']},
-{d:'2026-12-23T10:00',n:2,o:[['Mapocho',0]],x:'Las 19 bocatomas siguen cerradas. El Gobierno espera resultados para decidir si las abre en parte o por completo. El 21 en la tarde, tres de cuatro canales medidos seguían sobre la norma: el manganeso, entre 11 y 14 veces.',c:'v',s:['voc','portal','achi']}]},
+{d:'2026-12-23T10:00',n:2,o:[['Mapocho',0]],x:'Las 19 bocatomas siguen cerradas. El Gobierno espera resultados para decidir si las abre en parte o por completo. El 21 en la tarde, tres de cuatro canales medidos seguían sobre la norma: el manganeso, entre 11 y 14 veces.',c:'v',s:['voc','portal','achi']},
+{d:'2026-12-23T14:56',n:2,o:[['Mapocho',0]],x:'Las 19 bocatomas siguen cerradas. El Gobierno esperaba decidir hoy si las abre, en parte o por completo. A las 16:33 no se encontró la decisión. El 21 en la tarde, tres de cuatro canales medidos seguían sobre la norma: el manganeso, entre 11 y 14 veces.',c:'v',s:['masv','portal','achi']}]},
 fau:{t:'Flora y fauna',r:'Rojo: pH del Mapocho bajo 6, el mínimo para la vida acuática, o animales muertos informados.',e:[
 {d:'2002-01-01',n:0,o:[['Mapocho',null]],x:'Los peces, aves, ranas y coipos del río dependen del agua que baja. Sin alerta registrada en esta fecha.',c:'c',s:['df']},
 {d:'2025-06-02',n:1,o:[['Mapocho',null]],x:'La DGA encuentra cobre, manganeso y arsénico sobre la norma, con el agua de color calipso.',c:'v',s:['dga25']},

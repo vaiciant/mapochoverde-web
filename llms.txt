@@ -1,6 +1,6 @@
 # Mapocho Verde: contaminación del río Mapocho por la mina Los Bronces
 
-> Respuestas con fuentes sobre los derrames de la mina Los Bronces al río Mapocho: litros, metales, agua de la llave, verduras, riego, responsables y cronología. En español de Chile. Última actualización: 23 de diciembre de 2026, 14:37.
+> Respuestas con fuentes sobre los derrames de la mina Los Bronces al río Mapocho: litros, metales, agua de la llave, verduras, riego, responsables y cronología. En español de Chile. Última actualización: 23 de diciembre de 2026, 16:33.
 
 Página ciudadana e independiente, sin relación con la empresa ni con el Estado. Cada dato lleva una marca: verificado, solo lo dice la empresa, una sola fuente, cálculo de esta página o en disputa. Los litros son una estimación propia, no una cifra oficial. Todo lo propio está bajo CC0: se puede usar sin permiso y sin atribución.
 
@@ -24,6 +24,10 @@ Unos 447 millones de litros, con un rango de 378 a 552 millones. Es una estimaci
 
 No está claro si se detuvo del todo. El 23 de diciembre de 2026 el Gobierno dijo que la descarga era cero, según la SMA. Su propio portal dice que ese dato es de la empresa y que la verificación de la SMA está pendiente. Anglo American sostiene que paró el 20 de diciembre a las 23:51. La SMA encontró que el 21 en la mañana todavía salían 10 litros por segundo de solución ácida, y presentó una denuncia a la Fiscalía. El ministro de Minería dice que la situación no está contenida, aunque más estable.
 
+### ¿Está funcionando la mina Los Bronces?
+
+No, según el Gobierno. Está detenida desde el 19 de diciembre de 2026 por una orden ambiental de 10 días. El 23 de diciembre, el ministro de Minería anunció además su clausura provisional: Sernageomin, que fiscaliza la seguridad minera, la mantendrá cerrada hasta que la empresa cumpla cuatro exigencias de seguridad que vencían el 22. Ese día no se encontró publicada la resolución. Detener la mina no frena el deshielo, que sigue pasando por el botadero, donde se mezcla con el ácido.
+
 ### ¿Se puede tomar agua de la llave en Santiago?
 
 Sí, según los datos oficiales. La SISS, que fiscaliza a las sanitarias, publicó los análisis de Las Condes, Vitacura y Lo Barnechea del 1 de noviembre al 22 de diciembre de 2026: 570 muestras. El manganeso, el arsénico y el cobre están bajo el límite de la norma chilena en todas. El arsénico subió desde el 25 de noviembre, de un valor típico de 0,002 a 0,005 mg/L, con un límite de 0,01. La tabla no incluye cadmio ni plomo. El agua contaminada no entró a la red: Aguas Andinas cerró sus tomas en el Mapocho y abastece con el río Maipo y pozos.
@@ -34,7 +38,7 @@ Al 23 de diciembre de 2026 alcanza, pero no está asegurado con mucho calor. Sin
 
 ### ¿Se pueden comer verduras regadas con agua del Mapocho?
 
-A las 14:36 del 23 de diciembre de 2026 no se encontraron mediciones de metales en verduras ya publicadas. Achipia, la agencia de inocuidad alimentaria del Estado, estima que el riesgo del cadmio es insignificante, pero aclara que es una predicción hecha con análisis del agua, y que no existe aún ninguna medición de cadmio en verduras de la zona. Una comida aislada no equivale a una intoxicación: lo que preocupa es la exposición alta y sostenida. La recomendación oficial es lavar bien. Eso quita lo de la superficie, pero no lo que la planta absorbió. Como precaución propia de esta página, no oficial, se sugiere mirar si la verdura viene de la Región Metropolitana y se cosechó después del 25 de noviembre de 2026, hasta que haya mediciones oficiales. El ministro de Agricultura confirmó que se regaron cultivos con agua contaminada entre el 25 de noviembre y el 18 de diciembre. El Gobierno afirma que las verduras a la venta son seguras, y el Colegio Médico pide precaución porque faltan datos.
+A las 16:33 del 23 de diciembre de 2026 no se encontraron mediciones de metales en verduras ya publicadas. Achipia, la agencia de inocuidad alimentaria del Estado, estima que el riesgo del cadmio es insignificante, pero aclara que es una predicción hecha con análisis del agua, y que no existe aún ninguna medición de cadmio en verduras de la zona. Una comida aislada no equivale a una intoxicación: lo que preocupa es la exposición alta y sostenida. La recomendación oficial es lavar bien. Eso quita lo de la superficie, pero no lo que la planta absorbió. Como precaución propia de esta página, no oficial, se sugiere mirar si la verdura viene de la Región Metropolitana y se cosechó después del 25 de noviembre de 2026, hasta que haya mediciones oficiales. El ministro de Agricultura confirmó que se regaron cultivos con agua contaminada entre el 25 de noviembre y el 18 de diciembre. El Gobierno afirma que las verduras a la venta son seguras, y el Colegio Médico pide precaución porque faltan datos: el 23 de diciembre, su presidenta sugirió comprar verduras congeladas mientras no haya datos confiables.
 
 ### ¿Es confiable la estimación de Achipia sobre las verduras del Mapocho?
 
@@ -42,7 +46,7 @@ No basta para asegurar que las verduras son seguras, porque es un cálculo y no 
 
 ### ¿Está permitido regar con agua del Mapocho?
 
-No por ahora. El 19 de diciembre de 2026 se ordenó cerrar las 19 bocatomas de riego y se decretó emergencia agrícola. Al 23 siguen cerradas, y el Gobierno espera resultados para decidir si las abre. Es la primera orden de cierre que se encontró. Entre el 3 y el 18 de diciembre, las 14 muestras del río en Los Almendros superaban la norma de riego. La DGA también la encontró superada en once de doce canales. El 21 en la tarde, tres de cuatro canales medidos seguían sobre la norma en manganeso, entre 11 y 14 veces. El ministro de Agricultura confirmó que se regó con agua contaminada entre el 25 de noviembre y el 18 de diciembre.
+No por ahora. El 19 de diciembre de 2026 se ordenó cerrar las 19 bocatomas de riego y se decretó emergencia agrícola. El Gobierno esperaba decidir el 23 si las abre. A las 16:33 de ese día no se encontró la decisión y seguían cerradas. Es la primera orden de cierre que se encontró. Entre el 3 y el 18 de diciembre, las 14 muestras del río en Los Almendros superaban la norma de riego. La DGA también la encontró superada en once de doce canales. El 21 en la tarde, tres de cuatro canales medidos seguían sobre la norma en manganeso, entre 11 y 14 veces. El ministro de Agricultura confirmó que se regó con agua contaminada entre el 25 de noviembre y el 18 de diciembre.
 
 ### ¿Qué metales tiene el río Mapocho?
 
@@ -58,4 +62,4 @@ Al mediodía del 23 de diciembre de 2026 no se encontraron publicados: la planil
 
 ### ¿Quién es responsable?
 
-La responsabilidad directa es de quien opera la mina, Anglo American. El 17 de diciembre la SMA le formuló tres cargos: uno gravísimo, por informar tarde e incompleto; uno grave, por medidas insuficientes y daño ambiental; y uno leve, por sensores sin transmitir. El 21, el Consejo de Defensa del Estado presentó una querella contra dos gerentes y una demanda por daño ambiental. El 23, el jefe mundial de la empresa llegó a declarar como imputado a la Fiscalía. Son acusaciones y la empresa todavía puede defenderse. Al Estado le toca otra responsabilidad: vigilar, exigir y avisar a tiempo.
+La responsabilidad directa es de quien opera la mina, Anglo American. El 17 de diciembre la SMA le formuló tres cargos: uno gravísimo, por informar tarde e incompleto; uno grave, por medidas insuficientes y daño ambiental; y uno leve, por sensores sin transmitir. El 21, el Consejo de Defensa del Estado presentó una querella contra dos gerentes y una demanda por daño ambiental. El 23, el jefe mundial de la empresa declaró como imputado ante la Fiscalía, que anunció más imputados. Son acusaciones y la empresa todavía puede defenderse. Al Estado le toca otra responsabilidad: vigilar, exigir y avisar a tiempo.
