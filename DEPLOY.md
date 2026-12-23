@@ -63,6 +63,7 @@ Solo se entregan la página, su versión en texto (`texto.html` y `llms.txt`), l
 `/v/<pestaña>` responde vacío (204): es el aviso de qué pestaña se abrió, para contarlas en el registro de nginx.
 `/t/<visita>/<segundos>` es igual, y avisa al salir cuánto rato se miró cada una.
 `/t/<visita>/de-<sitio>` avisa al entrar desde qué sitio se llegó, solo su nombre (`de-reddit-com`).
+Compartir y el QR usan una marca en el enlace (`/?de=wa`, `x`, `fb`, `copia`, `cel`, `qr`), que llega como `de-marca-wa`.
 
 ## 5. El certificado
 

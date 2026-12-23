@@ -365,7 +365,7 @@ body:not([data-tab=linea]) #sh{right:18px;left:auto;top:auto;bottom:64px;align-i
 <h3 id="no-encontrado">Lo que no se encontró</h3>
 <ul class="bul"><li>Multas ambientales entre 2002 y 2013. La SMA partió a fines de 2012 y los archivos anteriores no aparecieron en la búsqueda. No significa que no existan.</li><li>Mediciones de metales aguas abajo de Quinta Normal, en el Maipo o en el humedal.</li><li>Una comprobación independiente de si la descarga paró del todo. La empresa dice que sí y la SMA dice que no.</li></ul>
 <h3 id="tus-datos">Tus datos</h3>
-<p>El sitio no usa cookies ni rastreadores de terceros. El tráfico pasa por Cloudflare, que lo protege de ataques. El servidor anota la dirección IP, desde qué sitio llegaste (solo su nombre, como reddit.com), las pestañas que se abren y cuánto rato se miran, por seguridad y para saber qué interesa más. No se guarda nada en tu navegador. Se borra, a más tardar, a los 6 meses.</p>
+<p>El sitio no usa cookies ni rastreadores de terceros. El tráfico pasa por Cloudflare, que lo protege de ataques. El servidor anota la dirección IP, desde qué sitio, botón de compartir o sticker llegaste (solo su nombre, como reddit.com), las pestañas que se abren y cuánto rato se miran, por seguridad y para saber qué interesa más. No se guarda nada en tu navegador. Se borra, a más tardar, a los 6 meses.</p>
 <h3 id="uso-libre">Uso libre</h3>
 <p>Esta página es gratis. Los textos, cálculos, gráficos, el código y el diseño propios se pueden copiar, adaptar y difundir <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.es" target="_blank" rel="noopener">sin pedir permiso y sin atribución (CC0)</a>.</p>
 <p>Lo que es de otros mantiene sus condiciones: la imagen satelital y los ríos piden conservar los créditos que están al final, y las notas de prensa enlazadas son de cada medio.</p>
@@ -896,8 +896,11 @@ function contar(t){if(abiertas.has(t)||location.hostname!=='mapochoverde.cl')ret
  const sale=()=>{const k=Object.keys(seg);if(!k.length||location.hostname!=='mapochoverde.cl')return;const x=k.map(t=>t+seg[t]).join('-');k.forEach(t=>delete seg[t]);fetch('/t/'+id+'/'+x,{cache:'no-store',keepalive:true}).catch(()=>{})};
  document.addEventListener('visibilitychange',()=>document.hidden?sale():vivo());addEventListener('pagehide',sale);
  // Desde qué sitio se llegó: solo su nombre (reddit.com), nunca la dirección completa. Va como /t/<visita>/de-reddit-com: punto = -, guion = --.
+ // Los enlaces de Compartir y el QR traen una marca (?de=wa, ?de=qr), igual para todos. Se lee y se borra de la dirección, para que no se arrastre al copiarla.
+ const q=new URLSearchParams(location.search),marca=/^(wa|x|fb|copia|cel|qr)$/.test(q.get('de')||'')?'marca.'+q.get('de'):'';
+ if(q.has('de')){const r=new URLSearchParams(q);r.delete('de');try{history.replaceState(null,'',location.pathname+(String(r)?'?'+r:'')+location.hash)}catch(e){}}
  if(location.hostname==='mapochoverde.cl'){let h='';try{h=new URL(document.referrer).hostname}catch{}
-  const q=new URLSearchParams(location.search),u=q.get('utm_source')||'';if(!h||h===location.hostname)h=/^[\w-]+(\.[\w-]+)+$/.test(u)?u:q.has('fbclid')?'facebook.com':h;
+  const u=q.get('utm_source')||'';if(marca)h=marca;else if(!h||h===location.hostname)h=/^[\w-]+(\.[\w-]+)+$/.test(u)?u:q.has('fbclid')?'facebook.com':h;
   h=h.toLowerCase().replace(/^www\./,'')||'directo';if(!/^[a-z0-9.-]{1,60}$/.test(h))h='otro';fetch('/t/'+id+'/de-'+h.replace(/-/g,'--').replace(/\./g,'-'),{cache:'no-store',keepalive:true}).catch(()=>{})}}
 contar('linea');
 // ---- direcciones ----
@@ -952,19 +955,20 @@ const sv=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${SI[k]}</svg>`;
 function shCerrar(f){$('#shm').hidden=true;$('#shb').setAttribute('aria-expanded','false');if(f)$('#shb').focus()}
 // total vertido hasta ahora, en millones de litros. Lo usan el mensaje de compartir y el sticker
 const total=(s='c')=>litAt(LIT[s],Date.now())+(AHORA.caudal?Math.max(0,(Date.now()-T(AHORA.desde))/1000*AHORA.caudal/1e6):0);
-function shAbrir(){const u=enlace(),e=encodeURIComponent,m=$('#shm'),tx=`${DT}\n\nUnos ${nf(total())} millones de litros de agua de la mina vertidos al río, como ${nf(total()/2.5)} piscinas olímpicas (estimación independiente).`;let nat=false;try{nat=!!navigator.share&&window.top===window}catch(x){}
- m.innerHTML=`<a role="menuitem" target="_blank" rel="noopener" href="https://wa.me/?text=${e(tx+'\n\n'+u)}">${sv('wa')}WhatsApp</a><a role="menuitem" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=${e(tx+'\n')}&url=${e(u)}">${sv('x')}X</a><a role="menuitem" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=${e(u)}">${sv('fb')}Facebook</a><button role="menuitem" id="shc">${sv('ln')}<span>Copiar enlace</span></button>${nat?`<button role="menuitem" id="shn">${sv('mas')}Más opciones</button>`:''}<button role="menuitem" id="shf">${sv('im')}Compartir físicamente</button>`;
+const conMarca=k=>{const u=enlace();return u+(u.includes('?')?'&':'?')+'de='+k};
+function shAbrir(){const u=conMarca('copia'),e=encodeURIComponent,m=$('#shm'),tx=`${DT}\n\nUnos ${nf(total())} millones de litros de agua de la mina vertidos al río, como ${nf(total()/2.5)} piscinas olímpicas (estimación independiente).`;let nat=false;try{nat=!!navigator.share&&window.top===window}catch(x){}
+ m.innerHTML=`<a role="menuitem" target="_blank" rel="noopener" href="https://wa.me/?text=${e(tx+'\n\n'+conMarca('wa'))}">${sv('wa')}WhatsApp</a><a role="menuitem" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=${e(tx+'\n')}&url=${e(conMarca('x'))}">${sv('x')}X</a><a role="menuitem" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=${e(conMarca('fb'))}">${sv('fb')}Facebook</a><button role="menuitem" id="shc">${sv('ln')}<span>Copiar enlace</span></button>${nat?`<button role="menuitem" id="shn">${sv('mas')}Más opciones</button>`:''}<button role="menuitem" id="shf">${sv('im')}Compartir físicamente</button>`;
  m.hidden=false;$('#shb').setAttribute('aria-expanded','true');m.firstChild.focus({preventScroll:true});
  $('#shc').onclick=async()=>{const b=$('#shc');const ok=await copia(u);
   b.className=ok?'ok':'';b.innerHTML=ok?sv('ok')+'<span role="status">Enlace copiado</span>':sv('ln')+'<span style="font-size:12.5px;user-select:all;overflow-wrap:anywhere">'+u+'</span>';if(ok)setTimeout(()=>shCerrar(true),1500)};
  $('#shf').onclick=()=>{shCerrar();stkAbre()};
- if(nat)$('#shn').onclick=()=>navigator.share({title:DT,text:tx,url:u}).then(()=>shCerrar(true),()=>{})}
+ if(nat)$('#shn').onclick=()=>navigator.share({title:DT,text:tx,url:conMarca('cel')}).then(()=>shCerrar(true),()=>{})}
 $('#shb').onclick=()=>$('#shm').hidden?shAbrir():shCerrar();$('#dif').onclick=()=>{if($('#shm').hidden)shAbrir()};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#shm').hidden)shCerrar(true)});
 addEventListener('pointerdown',e=>{if(!$('#shm').hidden&&!e.target.closest('#sh,#dif'))shCerrar()},true);
 // ---- compartir físicamente: 10 stickers de 8,8 x 5 cm en una hoja carta o A4 ----
-// QR de https://mapochoverde.cl/ (versión 3, corrección Q): 29 filas de 29 módulos, cada una en 8 cifras hexadecimales.
-const QR='1fd7547f105b48411758a65d175cf55d1758365d104bdb411fd5557f00116e000d65c45f0d9646c9035128231699dee216ec996000a311e1166598a71a09e3a00b64034b033a2bc3146bcf870f2aed521a5c0bf0001bdb131fdac757104add13175bf5fb1746b5901755f63d10595a6a1fc7b993'.match(/.{8}/g).map(h=>parseInt(h,16));
+// QR de https://mapochoverde.cl/?de=qr (versión 3, corrección Q): 29 filas de 29 módulos, cada una en 8 cifras hexadecimales.
+const QR='1fcfc17f1047b641175f895d1748855d1756ec5d105372411fd5557f00021c0009531bb4131ab87f0d45549506b28dab034d8b291136d45703d4791105972de91760990210be407501fc213104b6ff1a1f5759fb0015f7151fcc635110488b1a175e27f2174b1c261740db8b105acb231fc3abda'.match(/.{8}/g).map(h=>parseInt(h,16));
 let stkBN=false;
 function stkDibuja(cv,k,bn){cv.width=880*k;cv.height=500*k;const g=cv.getContext('2d'),tinta=bn?'#000':'#10211a',CO="'Barlow Condensed','Arial Narrow',sans-serif",BA="Barlow,'Segoe UI',sans-serif";
  const L=total(),n=Math.round(L),p=Math.round(L/2.5);
