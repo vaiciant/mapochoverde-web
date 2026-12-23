@@ -1,5 +1,5 @@
 """Arma ../index.html y su versión en texto a partir de esta carpeta.  Uso: python fuente/armar.py  (necesita Node)"""
-import json, pathlib, shutil
+import hashlib, json, pathlib, shutil
 
 import texto as version_texto
 
@@ -25,6 +25,12 @@ MLITROS = json.loads(leer('datos/litros.json'))['c'][-1] / 100  # el mismo total
 for donde, texto, frase in (('tpl.html', tpl, '¿Los {} millones son el caudal del río?'), ('texto.py', leer('texto.py'), 'Unos {} millones de litros, con un rango')):
     assert frase.format(f'{MLITROS:.0f}') in texto, f'El total ahora es {MLITROS:.0f} millones: revisar los textos de {donde}'
 html = html.replace('/*MLITROS*/', f'{MLITROS:.0f}').replace('/*PISCINAS*/', f'{MLITROS / 2.5:.0f}')
+
+# La imagen de la vista previa se hace aparte (preview.py) y también lleva el total. Su dirección cambia con el contenido,
+# porque Facebook, WhatsApp y otros guardan la imagen por dirección.
+assert json.loads(leer('logo/preview.json'))['total'] == round(MLITROS), 'La vista previa quedó con otro total: correr fuente/preview.py'
+VERSION = hashlib.sha256((AQUI / 'logo/preview.jpg').read_bytes()).hexdigest()[:8]
+html, plano = (t.replace(f'{URL}preview.jpg', f'{URL}preview.jpg?v={VERSION}') for t in (html, plano))
 
 
 def escribir(nombre, texto):
