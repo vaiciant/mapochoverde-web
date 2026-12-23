@@ -1,6 +1,6 @@
 # Mapocho Verde: contaminación del río Mapocho por la mina Los Bronces
 
-> Respuestas con fuentes sobre los derrames de la mina Los Bronces al río Mapocho: litros, metales, agua de la llave, verduras, riego, responsables y cronología. En español de Chile. Última actualización: 23 de diciembre de 2026, 12:04.
+> Respuestas con fuentes sobre los derrames de la mina Los Bronces al río Mapocho: litros, metales, agua de la llave, verduras, riego, responsables y cronología. En español de Chile. Última actualización: 23 de diciembre de 2026, 14:37.
 
 Página ciudadana e independiente, sin relación con la empresa ni con el Estado. Cada dato lleva una marca: verificado, solo lo dice la empresa, una sola fuente, cálculo de esta página o en disputa. Los litros son una estimación propia, no una cifra oficial. Todo lo propio está bajo CC0: se puede usar sin permiso y sin atribución.
 
@@ -34,7 +34,11 @@ Al 23 de diciembre de 2026 alcanza, pero no está asegurado con mucho calor. Sin
 
 ### ¿Se pueden comer verduras regadas con agua del Mapocho?
 
-Al mediodía del 23 de diciembre de 2026 no se encontraron mediciones de metales en verduras ya publicadas. Achipia, la agencia de inocuidad alimentaria del Estado, estima que el riesgo del cadmio es insignificante, pero aclara que es una predicción hecha con análisis del agua, y que no existe aún ninguna medición de cadmio en verduras de la zona. Una comida aislada no equivale a una intoxicación: lo que preocupa es la exposición alta y sostenida. La recomendación oficial es lavar bien. Eso quita lo de la superficie, pero no lo que la planta absorbió. Como precaución propia de esta página, no oficial, se sugiere mirar si la verdura viene de la Región Metropolitana y se cosechó después del 25 de noviembre de 2026, hasta que haya mediciones oficiales. El ministro de Agricultura confirmó que se regaron cultivos con agua contaminada entre el 25 de noviembre y el 18 de diciembre. El Gobierno afirma que las verduras a la venta son seguras, y el Colegio Médico pide precaución porque faltan datos.
+A las 14:36 del 23 de diciembre de 2026 no se encontraron mediciones de metales en verduras ya publicadas. Achipia, la agencia de inocuidad alimentaria del Estado, estima que el riesgo del cadmio es insignificante, pero aclara que es una predicción hecha con análisis del agua, y que no existe aún ninguna medición de cadmio en verduras de la zona. Una comida aislada no equivale a una intoxicación: lo que preocupa es la exposición alta y sostenida. La recomendación oficial es lavar bien. Eso quita lo de la superficie, pero no lo que la planta absorbió. Como precaución propia de esta página, no oficial, se sugiere mirar si la verdura viene de la Región Metropolitana y se cosechó después del 25 de noviembre de 2026, hasta que haya mediciones oficiales. El ministro de Agricultura confirmó que se regaron cultivos con agua contaminada entre el 25 de noviembre y el 18 de diciembre. El Gobierno afirma que las verduras a la venta son seguras, y el Colegio Médico pide precaución porque faltan datos.
+
+### ¿Es confiable la estimación de Achipia sobre las verduras del Mapocho?
+
+No basta para asegurar que las verduras son seguras, porque es un cálculo y no una medición. La minuta N° 12, del 22 de diciembre de 2026, mide el agua de los canales. El paso del cadmio al suelo, a la verdura y a la persona sale de un modelo con datos de otros países. Solo calcula el cadmio, no conoce la acidez de los suelos regados, y sus rangos acertaron 78,7% de las veces en vez de 90% al compararlos con el agua de los canales. «Insignificante» se refiere a lo que agregaría el derrame, no a todo el cadmio que come una persona. La misma agencia pide leerlo como una predicción y medir verduras con prioridad. El resultado puede ser correcto: falta comprobarlo. No significa que las verduras sean peligrosas.
 
 ### ¿Está permitido regar con agua del Mapocho?
 
