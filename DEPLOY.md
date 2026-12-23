@@ -61,6 +61,7 @@ sudo nginx -t && sudo systemctl reload nginx
 Solo se entregan la página, su versión en texto (`texto.html` y `llms.txt`), los íconos, la imagen de vista previa,
 `robots.txt` y `sitemap.xml`. El resto da 404.
 `/v/<pestaña>` responde vacío (204): es el aviso de qué pestaña se abrió, para contarlas en el registro de nginx.
+`/t/<visita>/<segundos>` es igual, y avisa al salir cuánto rato se miró cada una.
 
 ## 5. El certificado
 

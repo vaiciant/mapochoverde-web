@@ -150,6 +150,13 @@ let tab='linea';
 const abiertas=new Set(['linea']);
 // Cuenta cuántas personas abren cada pestaña: una vez por visita, sin cookies ni terceros, y solo en el sitio oficial.
 function contar(t){if(abiertas.has(t)||location.hostname!=='mapochoverde.cl')return;abiertas.add(t);fetch('/v/'+t,{cache:'no-store',keepalive:true}).catch(()=>{})}
+// Cuánto rato se mira cada pestaña: segundos a la vista y con actividad en el último minuto (o con la línea de tiempo andando).
+// Se avisa una vez al salir. El número al azar vive solo en esta carga de la página: no se guarda en el navegador ni sirve para reconocer a nadie después.
+{const seg={},id=[...crypto.getRandomValues(new Uint8Array(4))].map(x=>x.toString(16).padStart(2,'0')).join('');let ult=Date.now();
+ const vivo=()=>{ult=Date.now()};['pointerdown','pointermove','keydown','wheel','touchmove','scroll'].forEach(e=>addEventListener(e,vivo,{capture:true,passive:true}));
+ setInterval(()=>{if(!document.hidden&&(playing||Date.now()-ult<6e4))seg[tab]=(seg[tab]||0)+1},1000);
+ const sale=()=>{const k=Object.keys(seg);if(!k.length||location.hostname!=='mapochoverde.cl')return;const x=k.map(t=>t+seg[t]).join('-');k.forEach(t=>delete seg[t]);fetch('/t/'+id+'/'+x,{cache:'no-store',keepalive:true}).catch(()=>{})};
+ document.addEventListener('visibilitychange',()=>document.hidden?sale():vivo());addEventListener('pagehide',sale)}
 function show(t,push){tab=t;contar(t);$$('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.t===t?'page':'false'));$('#page').hidden=t==='linea';document.body.dataset.tab=t;if(t!=='linea'){stop();$('#page').scrollTop=0;$$('#page>section').forEach(s=>s.hidden=s.id!=='t-'+t);if(t==='datos')charts()}else{resize()}}
 // ---- sensor del río: viene incluido en la página y, en el sitio oficial, se renueva solo con rio.json (deploy/rio) ----
 let RIO={r:DGA.map(r=>{const[m,d,h]=r[0].split('-');return[`2026-${m}-${p2(d)}T${p2(h)}:00`,r[1],r[2]]}),u:'2026-12-22T10:44',ph:7.35,ce:301};
