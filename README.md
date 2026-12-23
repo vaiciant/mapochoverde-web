@@ -21,6 +21,7 @@ python fuente/armar.py
 | `fuente/texto.py` | Versión en texto (`texto.html` y `llms.txt`) para buscadores, IA y lectores de pantalla. Las preguntas del comienzo se escriben ahí |
 | `fuente/datos/` | Relieve, ríos, mediciones y serie de litros |
 | `fuente/calculo/litros.py` | Cálculo de los litros vertidos |
+| `fuente/calculo/llave.py` | Pasa la tabla de agua potable de la SISS a `datos/llave.json` |
 
 Si se informa una nueva descarga, se cambia `AHORA` al inicio de `fuente/ui.js` (caudal y hora) y el botón «Ahora» sigue sumando en vivo.
 
