@@ -62,6 +62,7 @@ Solo se entregan la página, su versión en texto (`texto.html` y `llms.txt`), l
 `robots.txt` y `sitemap.xml`. El resto da 404.
 `/v/<pestaña>` responde vacío (204): es el aviso de qué pestaña se abrió, para contarlas en el registro de nginx.
 `/t/<visita>/<segundos>` es igual, y avisa al salir cuánto rato se miró cada una.
+`/t/<visita>/de-<sitio>` avisa al entrar desde qué sitio se llegó, solo su nombre (`de-reddit-com`).
 
 ## 5. El certificado
 

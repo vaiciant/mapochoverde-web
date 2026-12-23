@@ -157,7 +157,11 @@ function contar(t){if(abiertas.has(t)||location.hostname!=='mapochoverde.cl')ret
  const vivo=()=>{ult=Date.now()};['pointerdown','pointermove','keydown','wheel','touchmove','scroll'].forEach(e=>addEventListener(e,vivo,{capture:true,passive:true}));
  setInterval(()=>{if(!document.hidden&&(playing||Date.now()-ult<6e4))seg[tab]=(seg[tab]||0)+1},1000);
  const sale=()=>{const k=Object.keys(seg);if(!k.length||location.hostname!=='mapochoverde.cl')return;const x=k.map(t=>t+seg[t]).join('-');k.forEach(t=>delete seg[t]);fetch('/t/'+id+'/'+x,{cache:'no-store',keepalive:true}).catch(()=>{})};
- document.addEventListener('visibilitychange',()=>document.hidden?sale():vivo());addEventListener('pagehide',sale)}
+ document.addEventListener('visibilitychange',()=>document.hidden?sale():vivo());addEventListener('pagehide',sale);
+ // Desde qué sitio se llegó: solo su nombre (reddit.com), nunca la dirección completa. Va como /t/<visita>/de-reddit-com: punto = -, guion = --.
+ if(location.hostname==='mapochoverde.cl'){let h='';try{h=new URL(document.referrer).hostname}catch{}
+  const q=new URLSearchParams(location.search),u=q.get('utm_source')||'';if(!h||h===location.hostname)h=/^[\w-]+(\.[\w-]+)+$/.test(u)?u:q.has('fbclid')?'facebook.com':h;
+  h=h.toLowerCase().replace(/^www\./,'')||'directo';if(!/^[a-z0-9.-]{1,60}$/.test(h))h='otro';fetch('/t/'+id+'/de-'+h.replace(/-/g,'--').replace(/\./g,'-'),{cache:'no-store',keepalive:true}).catch(()=>{})}}
 contar('linea');
 function show(t,push){tab=t;contar(t);$$('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.t===t?'page':'false'));$('#page').hidden=t==='linea';document.body.dataset.tab=t;if(t!=='linea'){stop();$('#page').scrollTop=0;$$('#page>section').forEach(s=>s.hidden=s.id!=='t-'+t);if(t==='datos')charts()}else{resize()}}
 // ---- sensor del río: viene incluido en la página y, en el sitio oficial, se renueva solo con rio.json (deploy/rio) ----

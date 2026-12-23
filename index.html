@@ -360,7 +360,7 @@ body:not([data-tab=linea]) #sh{right:18px;left:auto;top:auto;bottom:64px;align-i
 <h3>Lo que no se encontró</h3>
 <ul class="bul"><li>Multas ambientales entre 2002 y 2013. La SMA partió a fines de 2012 y los archivos anteriores no aparecieron en la búsqueda. No significa que no existan.</li><li>Mediciones de metales aguas abajo de Quinta Normal, en el Maipo o en el humedal.</li><li>Una comprobación independiente de si la descarga paró del todo. La empresa dice que sí y la SMA dice que no.</li></ul>
 <h3>Tus datos</h3>
-<p>El sitio no usa cookies ni rastreadores de terceros. El tráfico pasa por Cloudflare, que lo protege de ataques. El servidor anota la dirección IP, las pestañas que se abren y cuánto rato se miran, por seguridad y para saber qué interesa más. No se guarda nada en tu navegador. Se borra, a más tardar, a los 6 meses.</p>
+<p>El sitio no usa cookies ni rastreadores de terceros. El tráfico pasa por Cloudflare, que lo protege de ataques. El servidor anota la dirección IP, desde qué sitio llegaste (solo su nombre, como reddit.com), las pestañas que se abren y cuánto rato se miran, por seguridad y para saber qué interesa más. No se guarda nada en tu navegador. Se borra, a más tardar, a los 6 meses.</p>
 <h3>Uso libre</h3>
 <p>Esta página es gratis. Los textos, cálculos, gráficos, el código y el diseño propios se pueden copiar, adaptar y difundir <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.es" target="_blank" rel="noopener">sin pedir permiso y sin atribución (CC0)</a>.</p>
 <p>Lo que es de otros mantiene sus condiciones: la imagen satelital y los ríos piden conservar los créditos que están al final, y las notas de prensa enlazadas son de cada medio.</p>
@@ -886,7 +886,11 @@ function contar(t){if(abiertas.has(t)||location.hostname!=='mapochoverde.cl')ret
  const vivo=()=>{ult=Date.now()};['pointerdown','pointermove','keydown','wheel','touchmove','scroll'].forEach(e=>addEventListener(e,vivo,{capture:true,passive:true}));
  setInterval(()=>{if(!document.hidden&&(playing||Date.now()-ult<6e4))seg[tab]=(seg[tab]||0)+1},1000);
  const sale=()=>{const k=Object.keys(seg);if(!k.length||location.hostname!=='mapochoverde.cl')return;const x=k.map(t=>t+seg[t]).join('-');k.forEach(t=>delete seg[t]);fetch('/t/'+id+'/'+x,{cache:'no-store',keepalive:true}).catch(()=>{})};
- document.addEventListener('visibilitychange',()=>document.hidden?sale():vivo());addEventListener('pagehide',sale)}
+ document.addEventListener('visibilitychange',()=>document.hidden?sale():vivo());addEventListener('pagehide',sale);
+ // Desde qué sitio se llegó: solo su nombre (reddit.com), nunca la dirección completa. Va como /t/<visita>/de-reddit-com: punto = -, guion = --.
+ if(location.hostname==='mapochoverde.cl'){let h='';try{h=new URL(document.referrer).hostname}catch{}
+  const q=new URLSearchParams(location.search),u=q.get('utm_source')||'';if(!h||h===location.hostname)h=/^[\w-]+(\.[\w-]+)+$/.test(u)?u:q.has('fbclid')?'facebook.com':h;
+  h=h.toLowerCase().replace(/^www\./,'')||'directo';if(!/^[a-z0-9.-]{1,60}$/.test(h))h='otro';fetch('/t/'+id+'/de-'+h.replace(/-/g,'--').replace(/\./g,'-'),{cache:'no-store',keepalive:true}).catch(()=>{})}}
 contar('linea');
 function show(t,push){tab=t;contar(t);$$('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.t===t?'page':'false'));$('#page').hidden=t==='linea';document.body.dataset.tab=t;if(t!=='linea'){stop();$('#page').scrollTop=0;$$('#page>section').forEach(s=>s.hidden=s.id!=='t-'+t);if(t==='datos')charts()}else{resize()}}
 // ---- sensor del río: viene incluido en la página y, en el sitio oficial, se renueva solo con rio.json (deploy/rio) ----
