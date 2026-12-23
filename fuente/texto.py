@@ -21,15 +21,18 @@ PREGUNTAS = [
      'El 22, el ministro de Minería dijo que la gran filtración se detuvo y que sigue saliendo agua neutralizada, en mucha menor cantidad. Ese día el sensor de la DGA mostró pH y conductividad normales en Los Almendros, pero ese sensor no mide metales.'),
     ('¿Se puede tomar agua de la llave en Santiago?',
      'Sí, según los datos oficiales. Un informe del Ministerio de Salud con 556 muestras, del 1 de noviembre al 21 de diciembre de 2026, indica que cumple la norma chilena en arsénico, cobre, manganeso, cloro y turbiedad. No incluye cadmio, plomo ni hierro. La SISS, que fiscaliza a las sanitarias, confirma que el agua contaminada no entró a la red. Aguas Andinas cerró sus tomas en el Mapocho y abasteció con el río Maipo y pozos. El Gobierno no descarta restringir el suministro en alguna comuna si hay un peak de calor, y dice que avisaría antes.'),
+    ('¿Puede faltar agua potable en Santiago?',
+     'Al 22 de diciembre de 2026 alcanza, pero no está asegurado con mucho calor. Aguas Andinas dice que puede producir 4.160 litros por segundo para Las Condes, Vitacura y Lo Barnechea sin usar el Mapocho, y que esas comunas consumen entre 3.000 y 3.200. En enero de los últimos dos años hubo días en que el consumo superó esa capacidad. La empresa dice que hoy no hace falta comprar ni guardar agua. El Gobierno no descarta restricciones en alguna comuna y dice que avisaría antes.'),
     ('¿Se pueden comer verduras regadas con agua del Mapocho?',
      'Al 22 de diciembre de 2026 no se encontraron mediciones de metales en verduras ya publicadas. Los primeros resultados se esperaban para el 23 de diciembre. Los valores altos conocidos son del agua del río. '
      'Una comida aislada no equivale a una intoxicación: lo que preocupa es la exposición alta y sostenida. La recomendación oficial es lavar bien. Eso quita lo de la superficie, pero no lo que la planta absorbió. '
      'Como precaución propia de esta página, no oficial, se sugiere mirar si la verdura viene de la Región Metropolitana y se cosechó después del 25 de noviembre de 2026, hasta que haya mediciones oficiales. El ministro de Agricultura confirmó que se regaron cultivos con agua contaminada entre el 25 de noviembre y el 18 de diciembre. El Gobierno afirma que las verduras a la venta son seguras, y el Colegio Médico pide precaución porque faltan datos.'),
     ('¿Está permitido regar con agua del Mapocho?',
-     'El 19 de diciembre de 2026 se ordenó cerrar las 19 bocatomas de riego y se decretó emergencia agrícola. Es la primera orden de cierre que se encontró, y no hay fecha para reabrir. Entre el 3 y el 18 de diciembre, las 14 muestras del río en Los Almendros superaban la norma de riego. El ministro de Agricultura confirmó que en ese período se regó con agua contaminada.'),
+     'El 19 de diciembre de 2026 se ordenó cerrar las 19 bocatomas de riego y se decretó emergencia agrícola. Es la primera orden de cierre que se encontró, y no hay fecha para reabrir. Entre el 3 y el 18 de diciembre, las 14 muestras del río en Los Almendros superaban la norma de riego. La DGA también la encontró superada en once de doce canales de riego. El ministro de Agricultura confirmó que en ese período se regó con agua contaminada.'),
     ('¿Qué metales tiene el río Mapocho?',
      'Sobre todo manganeso y cobre. En Los Almendros, los máximos de laboratorio fueron 900 veces la norma chilena de riego en cobre (19 de diciembre de 2026), 476 veces en manganeso y 14 veces en cadmio (20 de diciembre). El arsénico estaba bajo la norma de riego: 0,06 de 0,10 mg/L el 4 de diciembre. '
-     'Son valores del agua del río, no del agua de la llave ni de las verduras. Según una sola fuente, la SMA encontró en sus muestreos máximos de 1.600 veces la norma en manganeso y 3.100 en cobre.'),
+     'En los canales de riego, la DGA midió doce el 7 y el 9 de diciembre: once superaban la norma en manganeso, hasta 30 veces, y diez en cobre. No detectó cadmio en ellos. '
+     'Son valores del agua del río y de los canales, no del agua de la llave ni de las verduras. Según una sola fuente, la SMA encontró en sus muestreos máximos de 1.600 veces la norma en manganeso y 3.100 en cobre.'),
     ('¿Por qué se puso verde el río?',
      'Por el cobre disuelto del tercer derrame. El 19 de diciembre a las 10:44 se midieron 180 mg/L de cobre en Los Almendros, 900 veces la norma chilena de riego. El río ya traía manganeso muy sobre la norma desde antes, pero a simple vista se veía café.'),
     ('¿Quién es responsable?',
@@ -98,6 +101,13 @@ def armar(aqui, tpl, url):
     metales = ('<table><tr><th>Fecha (2026)</th><th>Manganeso total (mg/L)</th><th>Veces la norma de riego</th><th>Cobre total (mg/L)</th><th>Veces la norma de riego</th></tr>'
                + ''.join(f'<tr><td style="white-space:nowrap">{f}</td><td>{num(m, 2)}</td><td>{num(m / .2)}</td><td>{num(c, 2)}</td><td>{num(c / .2)}</td></tr>' for f, m, c in filas) + '</table>')
 
+    dl = json.loads((aqui / 'datos/dga_lab.json').read_text(encoding='utf-8'))['m']
+    valor = lambda v: '–' if v is None else 'menos de ' + v[1:].replace('.', ',') if isinstance(v, str) else num(v, 3 if v < 1 else 2)
+    veces = lambda v: num(v / .2, 1) if isinstance(v, float) else '–' if v is None else 'bajo la norma'
+    dga = ''.join(f'<h4>{titulo}</h4><table><tr><th>Lugar</th><th>Fecha (2026)</th><th>Manganeso total (mg/L)</th><th>Veces la norma de riego</th><th>Cobre total (mg/L)</th><th>Veces la norma de riego</th></tr>'
+                  + ''.join(f'<tr><td>{m["p"]}</td><td>{int(m["t"][8:10])}-{int(m["t"][5:7])}, {m["t"][11:]}</td><td>{valor(m["mn"])}</td><td>{veces(m["mn"])}</td><td>{valor(m["cu"])}</td><td>{veces(m["cu"])}</td></tr>'
+                            for m in dl if m['p'].startswith('Canal ') == canal) + '</table>' for titulo, canal in (('En los canales de riego', True), ('En el río y sus esteros', False)))
+
     metodo = seccion(tpl, 'metodo')
     for t in ('El botón «Ahora»', 'Qué se actualiza solo', 'El mapa y la maqueta', 'Tus datos'):
         metodo = sin_apartado(metodo, t)
@@ -121,7 +131,8 @@ def armar(aqui, tpl, url):
         ('metales', 'Metales medidos en el río',
          '<p>Río Mapocho en Los Almendros, una muestra por día. La norma chilena de riego admite 0,2 mg/L de manganeso y 0,2 mg/L de cobre. '
          'La primera muestra es anterior al derrame. Es un laboratorio acreditado, contratado por Anglo American y entregado a la SMA. No hay muestras del 7 ni del 8 de diciembre. '
-         f'Datos recopilados por {enlace("mt")}.</p>' + metales),
+         f'Datos recopilados por {enlace("mt")}.</p>' + metales
+         + f'<h3 id="laboratorio-dga">Análisis de la DGA</h3><p>La Dirección General de Aguas analiza el agua en su propio laboratorio, que no depende de la empresa. No se encontraron mediciones de estos canales de antes del derrame, y el informe no dice en qué comuna se tomó cada muestra. Es agua de riego, no de la llave ni de las verduras. El estero Yerba Loca y el río Molina no reciben agua de la mina. El Yerba Loca también supera la norma, sobre todo en cobre: una parte de los metales viene de la cordillera. La última muestra del río publicada por la DGA es del 10 de diciembre, antes del tercer derrame. Fuente: {enlace("dgalab")}.</p><div id="canales-de-riego" class="tw">' + dga + '</div>'),
         ('estado', 'Agua potable, riego, y flora y fauna', '<p>Los colores siguen reglas definidas para esta página. No son una clasificación oficial.</p>' + estado),
         ('responsabilidades', '¿Quién es responsable de la contaminación del Mapocho?', limpio(seccion(tpl, 'responsabilidades'))),
         ('salud', '¿Se pueden comer verduras regadas con agua del Mapocho?', limpio(seccion(tpl, 'salud'))),

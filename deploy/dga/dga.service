@@ -1,0 +1,22 @@
+[Unit]
+Description=Baja los analisis del laboratorio de la DGA
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=rio
+ExecStart=/usr/bin/python3 -I /usr/local/bin/dga
+StateDirectory=rio
+UMask=0022
+TimeoutStartSec=90
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+CapabilityBoundingSet=

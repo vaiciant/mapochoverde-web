@@ -1,6 +1,6 @@
 # Mapocho Verde: contaminación del río Mapocho por la mina Los Bronces
 
-> Respuestas con fuentes sobre los derrames de la mina Los Bronces al río Mapocho: litros, metales, agua de la llave, verduras, riego, responsables y cronología. En español de Chile. Última actualización: 22 de diciembre de 2026, 23:38.
+> Respuestas con fuentes sobre los derrames de la mina Los Bronces al río Mapocho: litros, metales, agua de la llave, verduras, riego, responsables y cronología. En español de Chile. Última actualización: 23 de diciembre de 2026, 00:59.
 
 Página ciudadana e independiente, sin relación con la empresa ni con el Estado. Cada dato lleva una marca: verificado, solo lo dice la empresa, una sola fuente, cálculo de esta página o en disputa. Los litros son una estimación propia, no una cifra oficial. Todo lo propio está bajo CC0: se puede usar sin permiso y sin atribución.
 
@@ -28,17 +28,21 @@ Está en disputa. Anglo American dice que la descarga se detuvo el 20 de diciemb
 
 Sí, según los datos oficiales. Un informe del Ministerio de Salud con 556 muestras, del 1 de noviembre al 21 de diciembre de 2026, indica que cumple la norma chilena en arsénico, cobre, manganeso, cloro y turbiedad. No incluye cadmio, plomo ni hierro. La SISS, que fiscaliza a las sanitarias, confirma que el agua contaminada no entró a la red. Aguas Andinas cerró sus tomas en el Mapocho y abasteció con el río Maipo y pozos. El Gobierno no descarta restringir el suministro en alguna comuna si hay un peak de calor, y dice que avisaría antes.
 
+### ¿Puede faltar agua potable en Santiago?
+
+Al 22 de diciembre de 2026 alcanza, pero no está asegurado con mucho calor. Aguas Andinas dice que puede producir 4.160 litros por segundo para Las Condes, Vitacura y Lo Barnechea sin usar el Mapocho, y que esas comunas consumen entre 3.000 y 3.200. En enero de los últimos dos años hubo días en que el consumo superó esa capacidad. La empresa dice que hoy no hace falta comprar ni guardar agua. El Gobierno no descarta restricciones en alguna comuna y dice que avisaría antes.
+
 ### ¿Se pueden comer verduras regadas con agua del Mapocho?
 
 Al 22 de diciembre de 2026 no se encontraron mediciones de metales en verduras ya publicadas. Los primeros resultados se esperaban para el 23 de diciembre. Los valores altos conocidos son del agua del río. Una comida aislada no equivale a una intoxicación: lo que preocupa es la exposición alta y sostenida. La recomendación oficial es lavar bien. Eso quita lo de la superficie, pero no lo que la planta absorbió. Como precaución propia de esta página, no oficial, se sugiere mirar si la verdura viene de la Región Metropolitana y se cosechó después del 25 de noviembre de 2026, hasta que haya mediciones oficiales. El ministro de Agricultura confirmó que se regaron cultivos con agua contaminada entre el 25 de noviembre y el 18 de diciembre. El Gobierno afirma que las verduras a la venta son seguras, y el Colegio Médico pide precaución porque faltan datos.
 
 ### ¿Está permitido regar con agua del Mapocho?
 
-El 19 de diciembre de 2026 se ordenó cerrar las 19 bocatomas de riego y se decretó emergencia agrícola. Es la primera orden de cierre que se encontró, y no hay fecha para reabrir. Entre el 3 y el 18 de diciembre, las 14 muestras del río en Los Almendros superaban la norma de riego. El ministro de Agricultura confirmó que en ese período se regó con agua contaminada.
+El 19 de diciembre de 2026 se ordenó cerrar las 19 bocatomas de riego y se decretó emergencia agrícola. Es la primera orden de cierre que se encontró, y no hay fecha para reabrir. Entre el 3 y el 18 de diciembre, las 14 muestras del río en Los Almendros superaban la norma de riego. La DGA también la encontró superada en once de doce canales de riego. El ministro de Agricultura confirmó que en ese período se regó con agua contaminada.
 
 ### ¿Qué metales tiene el río Mapocho?
 
-Sobre todo manganeso y cobre. En Los Almendros, los máximos de laboratorio fueron 900 veces la norma chilena de riego en cobre (19 de diciembre de 2026), 476 veces en manganeso y 14 veces en cadmio (20 de diciembre). El arsénico estaba bajo la norma de riego: 0,06 de 0,10 mg/L el 4 de diciembre. Son valores del agua del río, no del agua de la llave ni de las verduras. Según una sola fuente, la SMA encontró en sus muestreos máximos de 1.600 veces la norma en manganeso y 3.100 en cobre.
+Sobre todo manganeso y cobre. En Los Almendros, los máximos de laboratorio fueron 900 veces la norma chilena de riego en cobre (19 de diciembre de 2026), 476 veces en manganeso y 14 veces en cadmio (20 de diciembre). El arsénico estaba bajo la norma de riego: 0,06 de 0,10 mg/L el 4 de diciembre. En los canales de riego, la DGA midió doce el 7 y el 9 de diciembre: once superaban la norma en manganeso, hasta 30 veces, y diez en cobre. No detectó cadmio en ellos. Son valores del agua del río y de los canales, no del agua de la llave ni de las verduras. Según una sola fuente, la SMA encontró en sus muestreos máximos de 1.600 veces la norma en manganeso y 3.100 en cobre.
 
 ### ¿Por qué se puso verde el río?
 

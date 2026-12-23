@@ -101,6 +101,22 @@ sudo systemctl start rio && journalctl -u rio -n 3 --no-pager
 El programa se instala como copia de `root`, a propósito: así un cambio en este repositorio no ejecuta nada en el servidor.
 Si cambia `rio.py`, se repite el tercer comando.
 
+### Los análisis del laboratorio de la DGA
+
+Cada una hora, `dga.timer` revisa los informes que publica la DGA y deja los del derrame en `/var/lib/rio/dga.json`. Usa el
+mismo usuario `rio`. Si algo viene raro o falta un informe que ya estaba, queda el último archivo bueno.
+
+```bash
+cd /srv/mapochoverde/mapochoverde-web/deploy/dga
+sudo install -m 755 dga.py /usr/local/bin/dga
+sudo install -m 644 dga.service dga.timer /etc/systemd/system/
+sudo systemctl daemon-reload && sudo systemctl enable --now dga.timer
+sudo systemctl start dga && journalctl -u dga -n 3 --no-pager
+```
+
+nginx lo entrega en `/dga.json` (está en `deploy/nginx/mapochoverde.conf`). Para renovar la copia incluida en la página:
+`DGA_SALIDA=fuente/datos/dga_lab.json python deploy/dga/dga.py`, y volver a armar.
+
 ## 8. Cloudflare: copia de la página y protección
 
 Con la nube naranja y SSL en «Full (strict)»:

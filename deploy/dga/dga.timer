@@ -1,0 +1,11 @@
+[Unit]
+Description=Revisa los analisis de la DGA cada una hora
+
+[Timer]
+OnBootSec=4min
+OnCalendar=*:20
+RandomizedDelaySec=300
+Persistent=yes
+
+[Install]
+WantedBy=timers.target
