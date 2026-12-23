@@ -38,7 +38,7 @@ y 443 también tienen que estar abiertos en el panel del proveedor.
 
 ## 2. DNS
 
-En Cloudflare, dos registros A al VPS, con la nube gris (solo DNS): `mapochoverde.cl` y `www`.
+En Cloudflare, dos registros A al VPS, con la nube gris (solo DNS) hasta tener el certificado, y después naranja: `mapochoverde.cl` y `www`.
 
 ## 3. La página
 
@@ -99,7 +99,22 @@ sudo systemctl start rio && journalctl -u rio -n 3 --no-pager
 El programa se instala como copia de `root`, a propósito: así un cambio en este repositorio no ejecuta nada en el servidor.
 Si cambia `rio.py`, se repite el tercer comando.
 
-## 8. Probar
+## 8. Cloudflare: copia de la página y protección
+
+Con la nube naranja y SSL en «Full (strict)»:
+
+- **Cache Rule** para `http.host eq "mapochoverde.cl" and http.request.uri.path eq "/"`: «Eligible for cache», Edge TTL
+  «Use cache-control header if present, bypass cache if not», Browser TTL «Respect origin». Always Online, apagado.
+  El tiempo de la copia lo manda nginx en `Cloudflare-CDN-Cache-Control`: 1 minuto, y hasta un día si el servidor se cae.
+- **Transform Rule** (reescribir URL) para la ruta `/` con consulta: deja la consulta vacía. Sin esto, `/?x=1`, `/?x=2`… se
+  saltan la copia.
+- **Rate limiting** para la ruta `/`.
+- **Firewall del VPS**: los puertos 80 y 443 solo aceptan las direcciones de Cloudflare
+  (https://www.cloudflare.com/ips/). Así nadie se salta lo anterior yendo directo a la IP.
+
+Como las visitas casi no llegan al servidor, la página avisa cada una con `/v/linea`.
+
+## 9. Probar
 
 ```bash
 curl -sI https://mapochoverde.cl | head -1              # HTTP/1.1 200 OK
