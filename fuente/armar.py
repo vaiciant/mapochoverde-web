@@ -13,7 +13,7 @@ plano, llms, HOY = version_texto.armar(AQUI, tpl, URL)  # HOY: la última actual
 for clave, ruta in (('FONTS', 'libs/barlow.css'), ('THREE', 'libs/three.min.js'), ('GEO', 'datos/geo.json'),
                     ('LIT', 'datos/litros.json'), ('LAB', 'datos/lab.json'), ('DGA', 'datos/dga.json'),
                     ('DATA', 'data.js'), ('SCENE', 'scene.js'), ('UI', 'ui.js'), ('DGALAB', 'datos/dga_lab.json'),
-                    ('CANALES', 'datos/canales.json'), ('LLAVE', 'datos/llave.json')):
+                    ('CANALES', 'datos/canales.json'), ('LLAVE', 'datos/llave.json'), ('SANENR', 'datos/san_enrique.json')):
     texto = leer(ruta)
     assert '</script' not in texto, ruta
     marca = f'/*{clave}*/'

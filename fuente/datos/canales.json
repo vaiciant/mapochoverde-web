@@ -5,4 +5,8 @@
 {"p":"Canal Las Mercedes","t":"2026-12-21T17:20","mn":2.495,"cu":1.46,"cd":0.00303},
 {"p":"Canal Esperanza Bajo","t":"2026-12-21T18:20","mn":2.879,"cu":0.281,"cd":0.00259},
 {"p":"Canal Lo Aguirre","t":"2026-12-21T20:15","mn":2.183,"cu":2.295,"cd":0.00311},
-{"p":"Canal Mallarauco","t":"2026-12-21T19:15","mn":0.104,"cu":0.0187,"cd":0.0001}]
+{"p":"Canal Mallarauco","t":"2026-12-21T19:15","mn":0.104,"cu":0.0187,"cd":0.0001},
+{"p":"Canal Esperanza Bajo","t":"2026-12-22T17:40","mn":3.26,"cu":0.17},
+{"p":"Canal Las Mercedes","t":"2026-12-23T17:25","mn":0.35,"cu":0.32},
+{"p":"Canal Mallarauco","t":"2026-12-23T18:20","mn":0.07,"cu":0.01},
+{"p":"Canal Lo Aguirre","t":"2026-12-23T19:40","mn":0.39,"cu":0.34}]
