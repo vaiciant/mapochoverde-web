@@ -1,7 +1,7 @@
 // ===== PARA ACTUALIZAR: si vuelve a haber descarga, poner el caudal en litros por segundo y desde cuándo.
 // El botón «Ahora» suma en vivo desde esa hora.
 // Si no hay acuerdo sobre si paró, «disputa» reemplaza el mensaje. Vaciarla cuando se aclare.
-const AHORA={caudal:0,desde:'2026-12-20T23:51',dato:'2026-12-25T13:02',nota:'Dato de la empresa, compatible con el sensor de la DGA.',
+const AHORA={caudal:0,desde:'2026-12-20T23:51',dato:'2026-12-25T13:49',nota:'Dato de la empresa, compatible con el sensor de la DGA.',
 disputa:'<b>Sin descargas nuevas al 25 de diciembre, según el Gobierno.</b> Siguen escurriendo restos de líquido acumulado, y los de un dique tocan el río. La empresa decía que todo había parado el 20.'};
 const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
 const T=d=>+new Date(d.length>10?d:d+'T00:00'),TS=EV.map(e=>T(e.d)),NE=EV.length;
@@ -103,7 +103,7 @@ rie:{t:'Riego',r:'Rojo: el agua supera más de 10 veces la norma de riego, o el 
 {d:'2026-12-25T10:00',n:2,o:[['Mapocho',.05]],x:'Solo está abierta la bocatoma de Mallarauco. El Gobierno dice que los resultados todavía no permiten abrir las otras 18, y que las evaluará durante el fin de semana. En los últimos datos publicados, del 23, Las Mercedes y Lo Aguirre seguían sobre la norma. Hay 36 productores que deben eliminar lechugas regadas por surcos con el Mapocho.',c:'v',s:['gob25','voc25','portal','lech36']}]},
 fau:{t:'Flora y fauna',r:'Rojo: pH del Mapocho bajo 6, el mínimo para la vida acuática, o animales muertos informados.',e:[
 {d:'2002-01-01',n:0,o:[['Mapocho',null]],x:'Los peces, aves, ranas y coipos del río dependen del agua que baja. Sin alerta registrada en esta fecha.',c:'c',s:['df']},
-{d:'2025-06-02',n:1,o:[['Mapocho',null]],x:'La DGA encuentra cobre, manganeso y arsénico sobre la norma, con el agua de color calipso.',c:'v',s:['dga25']},
+{d:'2025-06-02',n:1,o:[['Mapocho',null]],x:'La DGA encuentra cobre y manganeso sobre la norma de riego, con el agua de color calipso.',c:'v',s:['dga25']},
 {d:'2025-12-31',n:0,o:[['Mapocho',null]],x:'El Mapocho es declarado humedal urbano: 647 hectáreas en trece comunas.',c:'v',s:['df','wiki']},
 {d:'2026-11-25T03:40',n:2,o:[['Mapocho',null]],x:'Entra solución con pH entre 2 y 3 al río San Francisco. La vida acuática necesita entre 6 y 9.',c:'v',s:['fdc','df']},
 {d:'2026-11-26T00:00',n:1,o:[['Mapocho',null]],x:'Pasa el golpe de ácido. Quedan metales sobre lo habitual. No hay un recuento público de daños.',c:'c',s:['df','mt']},

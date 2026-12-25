@@ -1,6 +1,6 @@
 # Mapocho Verde: contaminación del río Mapocho por la mina Los Bronces
 
-> Respuestas con fuentes sobre los derrames de la mina Los Bronces al río Mapocho: litros, metales, agua de la llave, verduras, riego, responsables y cronología. En español de Chile. Última actualización: 25 de diciembre de 2026, 13:02.
+> Respuestas con fuentes sobre los derrames de la mina Los Bronces al río Mapocho: litros, metales, agua de la llave, verduras, riego, responsables y cronología. En español de Chile. Última actualización: 25 de diciembre de 2026, 13:49.
 
 Página ciudadana e independiente, sin relación con la empresa ni con el Estado. Cada dato lleva una marca: verificado, solo lo dice la empresa, una sola fuente, cálculo de esta página o en disputa. Los litros son una estimación propia, no una cifra oficial. Todo lo propio está bajo CC0: se puede usar sin permiso y sin atribución.
 
@@ -71,6 +71,10 @@ A las 14:07 del 24 de diciembre de 2026 no se encontraron publicados: la planill
 ### ¿Es cierto lo que informó el Gobierno el 25 de diciembre?
 
 De nueve afirmaciones que se revisaron, dos calzan con otros datos: que el Mapocho aporta cerca del 20% del agua en la desembocadura del Maipo y que el manganeso bajó 98% desde el máximo. Tres calzan en parte: que no hay descargas nuevas, que entra menos deshielo y que el Maipo está en su rango histórico. Una no calza: que las piscinas de ácido están al 75% en promedio, porque su propia lámina muestra 46% y 96%. Tres no se pueden comprobar, porque no se encontró el respaldo publicado: que el Maipo cumple la norma de riego, que no hay daño en la flora ni la fauna, y que las verduras regadas con pozo no tienen problema. No poder comprobarlas no significa que sean falsas.
+
+### ¿Ya se había contaminado el Mapocho en 2025?
+
+Hubo una alerta. Una denuncia informó agua calipso en Lo Barnechea entre el 16 de abril y el 4 de mayo de 2025. El 2 de junio, la DGA midió en el río San Francisco 2,62 mg/L de manganeso, 13 veces la norma de riego, y presumió una posible responsabilidad del tranque Pérez Caldera, de Anglo American. No encontró por dónde cayó, cerró su caso y lo mandó a la SMA, que no ha formulado cargos. La empresa dijo no haber tenido incidentes. No se sabe cuántos litros fueron y con los datos publicados no se puede calcular: no hay muestras de los días en que se denunció. El cobre más alto, 6,48 mg/L, estaba en el estero Yerba Loca, que no recibe agua de la mina, y no en el río Molina como dice el texto del informe: en su tabla, en el Molina no se detectó.
 
 ### ¿Quién es responsable?
 

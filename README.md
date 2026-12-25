@@ -22,6 +22,7 @@ python fuente/armar.py
 | `fuente/datos/` | Relieve, ríos, mediciones y serie de litros |
 | `fuente/calculo/litros.py` | Cálculo de los litros vertidos |
 | `fuente/calculo/llave.py` | Pasa la tabla de agua potable de la SISS a `datos/llave.json` |
+| `fuente/calculo/mezcla2025.py` | De dónde venían los metales del Mapocho el 2 de junio de 2025 |
 
 Si se informa una nueva descarga, se cambia `AHORA` al inicio de `fuente/ui.js` (caudal y hora) y el botón «Ahora» sigue sumando en vivo.
 
