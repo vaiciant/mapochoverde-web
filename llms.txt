@@ -1,13 +1,13 @@
 # Mapocho Verde: contaminación del río Mapocho por la mina Los Bronces
 
-> Respuestas con fuentes sobre los derrames de la mina Los Bronces al río Mapocho: litros, metales, agua de la llave, verduras, riego, responsables y cronología. En español de Chile. Última actualización: 24 de diciembre de 2026, 14:07.
+> Respuestas con fuentes sobre los derrames de la mina Los Bronces al río Mapocho: litros, metales, agua de la llave, verduras, riego, responsables y cronología. En español de Chile. Última actualización: 25 de diciembre de 2026, 02:20.
 
 Página ciudadana e independiente, sin relación con la empresa ni con el Estado. Cada dato lleva una marca: verificado, solo lo dice la empresa, una sola fuente, cálculo de esta página o en disputa. Los litros son una estimación propia, no una cifra oficial. Todo lo propio está bajo CC0: se puede usar sin permiso y sin atribución.
 
 ## Contenido
 
 - [Versión completa en texto](https://mapochoverde.cl/texto.html): cronología desde 2002, mediciones, responsabilidades, salud, método y todas las fuentes. No necesita JavaScript.
-- [Página principal en 3D](https://mapochoverde.cl/): lo mismo en un mapa interactivo. Pesa cerca de 3,6 MB y necesita JavaScript.
+- [Página principal en 3D](https://mapochoverde.cl/): lo mismo en un mapa interactivo. Pesa cerca de 3,7 MB y necesita JavaScript.
 - [Código y datos](https://github.com/vaiciant/mapochoverde-web): incluye el cálculo de los litros.
 
 ## Lo principal
@@ -26,7 +26,7 @@ No, al 24 de diciembre de 2026, según la SMA, que ese día no encontró descarg
 
 ### ¿Está funcionando la mina Los Bronces?
 
-No, según el Gobierno. Está detenida desde el 19 de diciembre de 2026 por una orden ambiental de 10 días. El 23 de diciembre, el ministro de Minería anunció además su clausura provisional: Sernageomin, que fiscaliza la seguridad minera, la mantendrá cerrada hasta que la empresa cumpla cuatro exigencias de seguridad que vencían el 22. El 24, la empresa dijo que acata la medida y que dura 15 días hábiles, un plazo que puede cambiar. Detener la mina no frena el deshielo, que sigue pasando por el botadero, donde se mezcla con el ácido.
+No, según el Gobierno. Está detenida desde el 19 de diciembre de 2026 por una orden ambiental de 10 días. El 23 de diciembre, el ministro de Minería anunció además su clausura provisional: Sernageomin, que fiscaliza la seguridad minera, la mantendrá cerrada hasta que la empresa cumpla cuatro exigencias de seguridad que vencían el 22. El 24, la empresa dijo que acata la medida y que dura 15 días hábiles, un plazo que puede cambiar. El Tribunal Ambiental le prohibió además descargar al río el ácido de dos de sus piscinas. Detener la mina no frena el deshielo, que sigue pasando por el botadero, donde se mezcla con el ácido.
 
 ### ¿Se puede tomar agua de la llave en Santiago?
 
@@ -38,7 +38,7 @@ Al 24 de diciembre de 2026 alcanza, pero no está asegurado con mucho calor. Sin
 
 ### ¿Se pueden comer verduras regadas con agua del Mapocho?
 
-Lechugas regadas por surcos con el Mapocho, no: el 24 de diciembre de 2026 el Gobierno pidió no venderlas, porque una de 12 muestras de suelo y hortalizas, una lechuga, tenía cobre sobre lo esperado. Según el Gobierno, el resto de las muestras cumple el reglamento de alimentos, las demás verduras a la venta son seguras y el riesgo de esa lechuga es insignificante. No publicó las cifras, y no se sabe si el cobre viene del riego. Las muestras son del 11 de diciembre, así que no muestran el efecto del derrame del 19. Una comida aislada no equivale a una intoxicación: lo que preocupa es la exposición alta y sostenida. La recomendación oficial es lavar bien. Eso quita lo de la superficie, pero no lo que la planta absorbió. Como precaución propia de esta página, no oficial, se sugiere mirar si la verdura viene de la Región Metropolitana y se cosechó después del 25 de noviembre de 2026, hasta que se publiquen las mediciones completas. El ministro de Agricultura confirmó que se regaron cultivos con agua contaminada entre el 25 de noviembre y el 18 de diciembre. El Colegio Médico pide precaución porque faltan datos: el 23 de diciembre, su presidenta sugirió comprar verduras congeladas.
+Lechugas regadas por surcos con el Mapocho, no: el 24 de diciembre de 2026 el Gobierno pidió no venderlas, porque una de 12 muestras de suelo y hortalizas, una lechuga, tenía cobre sobre lo esperado. Según el Gobierno, el resto de las muestras cumple el reglamento de alimentos, las demás verduras a la venta son seguras y el riesgo de esa lechuga es insignificante. La muestra se tomó en un cultivo, según la ministra de Salud. El Gobierno no publicó las cifras ni en cuál, y no se sabe si el cobre viene del riego. Las muestras son del 11 de diciembre, así que no muestran el efecto del derrame del 19. Una comida aislada no equivale a una intoxicación: lo que preocupa es la exposición alta y sostenida. La recomendación oficial es lavar bien. Eso quita lo de la superficie, pero no lo que la planta absorbió. Como precaución propia de esta página, no oficial, se sugiere mirar si la verdura viene de la Región Metropolitana y se cosechó después del 25 de noviembre de 2026, hasta que se publiquen las mediciones completas. El ministro de Agricultura confirmó que se regaron cultivos con agua contaminada entre el 25 de noviembre y el 18 de diciembre. El Colegio Médico pide precaución porque faltan datos: el 23 de diciembre, su presidenta sugirió comprar verduras congeladas.
 
 ### ¿Qué lechugas se pueden comprar en Santiago?
 
@@ -56,14 +56,18 @@ Solo desde una de las 19 bocatomas. El 19 de diciembre de 2026 se ordenó cerrar
 
 Sobre todo manganeso y cobre. En Los Almendros, los máximos de laboratorio fueron 900 veces la norma chilena de riego en cobre (19 de diciembre de 2026), 476 veces en manganeso y 14 veces en cadmio (20 de diciembre). El arsénico estaba bajo la norma de riego: 0,06 de 0,10 mg/L el 4 de diciembre. En los canales de riego, la DGA midió doce el 7 y el 9 de diciembre: once superaban la norma en manganeso, hasta 30 veces, y diez en cobre. No detectó cadmio en ellos. Después del tercer derrame, el cadmio pasó el límite en el canal Las Mercedes el 20 de diciembre, y el 21 ya no. Son valores del agua del río y de los canales, no del agua de la llave ni de las verduras. Según una sola fuente, la SMA encontró en sus muestreos máximos de 1.600 veces la norma en manganeso y 3.100 en cobre.
 
+### ¿Llegó la contaminación al río Maipo y a San Antonio?
+
+No está probado, pero hay manganeso sobre la norma de riego. Dos laboratorios universitarios, de la PUCV y la UPLA, analizaron agua del 20 de diciembre de 2026 en la provincia de San Antonio. En tres puntos del río Maipo, el manganeso estaba entre 0,509 y 1,080 mg/L, con una norma de riego de 0,2. En un pozo de agua potable rural de Cuncumén, antes del tratamiento, midieron 0,403 y 1,004. Son resultados preliminares, los dos laboratorios difieren en las cifras y el informe pide más muestras para saber el origen. No es el agua de la llave: la Seremi de Salud informó que la potable de la zona no muestra deterioro en lo que evaluó el 20 y el 21. Al 25 de diciembre a las 02:00 no se encontraron análisis de la DGA en el Maipo, aunque medir la calidad de los ríos y publicarla es una de sus funciones por ley. El Gobierno anunció resultados de riego para la próxima semana.
+
 ### ¿Por qué se puso verde el río?
 
 Por el cobre disuelto del tercer derrame. El 19 de diciembre a las 10:44 se midieron 180 mg/L de cobre en Los Almendros, 900 veces la norma chilena de riego. El río ya traía manganeso muy sobre la norma desde antes, pero a simple vista se veía café.
 
 ### ¿Qué datos no ha publicado el Gobierno sobre el Mapocho?
 
-A las 14:07 del 24 de diciembre de 2026 no se encontraron publicados: la planilla con 1.739 registros de los canales que usa Achipia; el informe y las cifras de las 12 muestras de suelo y hortalizas; los análisis de la DGA posteriores al 17 de diciembre; el manganeso de cada hora en la bocatoma San Enrique; el pH de las bocatomas de riego; los reportes del SAG sobre animales; ni el muestreo en once puntos del río que la Seremi de Salud exigió a la empresa. No haberlos encontrado no prueba que se oculten: parte puede estar en camino. Los del agua potable sí están publicados.
+A las 14:07 del 24 de diciembre de 2026 no se encontraron publicados: la planilla con 1.739 registros de los canales que usa Achipia; el informe y las cifras de las 12 muestras de suelo y hortalizas; los análisis de la DGA posteriores al 17 de diciembre; el manganeso de cada hora en la bocatoma San Enrique; el pH de las bocatomas de riego; los reportes del SAG sobre animales; ni el muestreo en once puntos del río que la Seremi de Salud exigió a la empresa. Al 25 de diciembre a las 02:00 tampoco se encontraron análisis oficiales del río Maipo por este derrame. No haberlos encontrado no prueba que se oculten: parte puede estar en camino. Los del agua potable sí están publicados.
 
 ### ¿Quién es responsable?
 
-La responsabilidad directa es de quien opera la mina, Anglo American. El 17 de diciembre la SMA le formuló tres cargos: uno gravísimo, por informar tarde e incompleto; uno grave, por medidas insuficientes y daño ambiental; y uno leve, por sensores sin transmitir. El 21, el Consejo de Defensa del Estado presentó una querella contra dos gerentes y una demanda por daño ambiental. El 23, el jefe mundial de la empresa declaró como imputado ante la Fiscalía, que anunció más imputados. El 24, el Gobierno anunció otra querella, por Ley de Seguridad del Estado. La empresa se comprometió a compensar los daños que le sean atribuibles y niega que haya culpa o dolo. Son acusaciones y la empresa todavía puede defenderse. Al Estado le toca otra responsabilidad: vigilar, exigir y avisar a tiempo.
+La responsabilidad directa es de quien opera la mina, Anglo American. El 17 de diciembre la SMA le formuló tres cargos: uno gravísimo, por informar tarde e incompleto; uno grave, por medidas insuficientes y daño ambiental; y uno leve, por sensores sin transmitir. El 21, el Consejo de Defensa del Estado presentó una querella contra dos gerentes y una demanda por daño ambiental. El 23, el jefe mundial de la empresa declaró como imputado ante la Fiscalía, que anunció más imputados. El 24, el Gobierno anunció otra querella, por Ley de Seguridad del Estado, y el Tribunal Ambiental ordenó nuevas medidas a la empresa, sin decidir todavía si es responsable del daño. La empresa se comprometió a compensar los daños que le sean atribuibles y niega que haya culpa o dolo. Son acusaciones y la empresa todavía puede defenderse. Al Estado le toca otra responsabilidad: vigilar, exigir y avisar a tiempo.

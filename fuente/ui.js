@@ -1,7 +1,7 @@
 // ===== PARA ACTUALIZAR: si vuelve a haber descarga, poner el caudal en litros por segundo y desde cuándo.
 // El botón «Ahora» suma en vivo desde esa hora.
 // Si no hay acuerdo sobre si paró, «disputa» reemplaza el mensaje. Vaciarla cuando se aclare.
-const AHORA={caudal:0,desde:'2026-12-20T23:51',dato:'2026-12-24T14:07',nota:'Dato de la empresa, compatible con el sensor de la DGA.',
+const AHORA={caudal:0,desde:'2026-12-20T23:51',dato:'2026-12-25T02:20',nota:'Dato de la empresa, compatible con el sensor de la DGA.',
 disputa:'<b>Sin descargas al 24 de diciembre, según la SMA.</b> El día antes había encontrado descargas menores de líquido remanente, que la empresa controló. La empresa decía que todo había parado el 20.'};
 const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
 const T=d=>+new Date(d.length>10?d:d+'T00:00'),TS=EV.map(e=>T(e.d)),NE=EV.length;
@@ -264,6 +264,9 @@ function chart(id,o){const el=$(id),W=Math.max(300,el.clientWidth),H=o.h||230,m=
  o.series.forEach(r=>{if(!r.dots)s+=`<path d="M${r.d.map(p=>x(p[0]).toFixed(1)+','+y(p[1]).toFixed(1)).join('L')}" fill="none" stroke="${r.c}" stroke-width="2" stroke-linejoin="round"/>`;else r.d.forEach(p=>s+=`<line x1="${x(p[0])}" x2="${x(p[0])}" y1="${H-m.b}" y2="${y(p[1])}" stroke="${r.c}" stroke-width="2" opacity=".55"/><circle cx="${x(p[0])}" cy="${y(p[1])}" r="4.5" fill="${r.c}" stroke="#1b1713" stroke-width="2"/>`);if(r.n&&r.end){const p=r.d[r.d.length-1];s+=`<text class="en" x="${x(p[0])-6}" y="${y(p[1])+(r.dy||-8)}" text-anchor="end">${r.end}</text>`}});
  s+=`<line class="ch" y1="${m.t}" y2="${H-m.b}" x1="-9" x2="-9"/></svg><div class="tip" hidden></div>`;el.innerHTML=s;const tp=el.querySelector('.tip'),ch=el.querySelector('.ch');
  el.onpointermove=el.onpointerdown=e=>{const b=el.getBoundingClientRect(),t=o.x0+(e.clientX-b.left-m.l)/(W-m.l-m.r)*(o.x1-o.x0),near=o.series[0].d.reduce((a,p)=>Math.abs(p[0]-t)<Math.abs(a[0]-t)?p:a),X=x(near[0]);ch.setAttribute('x1',X);ch.setAttribute('x2',X);tp.hidden=false;tp.innerHTML=o.tip(near[0]);const w=tp.offsetWidth;tp.style.left=Math.max(0,Math.min(W-w,X+(X>W/2?-w-10:10)))+'px'};el.onpointerleave=()=>{tp.hidden=true;ch.setAttribute('x1',-9);ch.setAttribute('x2',-9)}}
+// Río Maipo en San Antonio, 20 de diciembre (informe preliminar PUCV-UPLA): el valor más alto y el más bajo entre los dos laboratorios.
+{const f='2026-12-20T12:00',m=[{p:'Río, el más alto',t:f,mn:1.08,cu:.764},{p:'Río, el más bajo',t:f,mn:.509,cu:.098},{p:'Pozo, el más alto',t:f,mn:1.004,cu:'<0.05'},{p:'Pozo, el más bajo',t:f,mn:.403,cu:.038}],b=k=>dlBarras(m,k,1.08).replace(/ data-tip="[^"]*"/g,'');
+ $('#gmai').innerHTML=`<div class="two"><div><h4>Manganeso</h4>${b('mn')}</div><div><h4>Cobre</h4>${b('cu')}</div></div>`}
 const SE=/*SANENR*/;
 $('#tse').innerHTML='<tr><th>Día</th><th>Máximo, mg/L</th><th>Veces la norma de riego</th></tr>'+SE.map(p=>`<tr><td>${fd(T(p[0]))}</td><td>${nf(p[1],p[1]<1?2:1)}</td><td>${nf(p[1]/.2)}</td></tr>`).join('');
 function charts(){dlRio();chart('#g5',{alt:'Manganeso máximo de cada día en la bocatoma San Enrique',x0:T('2026-11-24T12:00'),x1:T('2026-12-24T18:00'),log:1,y0:.1,y1:100,yt:[.1,1,10,100],ref:[.6,'Para producir agua potable: 0,6'],series:[{c:'#1fa394',d:SE.map(p=>[T(p[0]),p[1]])}],tip:t=>{const v=SE.find(p=>T(p[0])===t)[1];return`<b>${fd(t)}</b><br>Máximo: ${nf(v,v<1?2:1)} mg/L<br>${nf(v/.2)} veces la norma de riego`}});const h=i=>L0+i*36e5,c1='#1fa394',c2='#d9743f',ix=LIT.c.map((_,i)=>i).filter(i=>i%3===0||i===LIT.c.length-1);
