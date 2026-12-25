@@ -63,7 +63,7 @@ const fs=require('fs'),vm=require('vm'),l=f=>fs.readFileSync(f,'utf8');
 const ui=l('ui.js'),i=ui.indexOf('const EST={'),j=ui.indexOf('\nconst EK=',i);
 if(i<0||j<0)throw Error('no se encontró el semáforo en ui.js');
 const c=vm.createContext({});
-vm.runInContext(l('data.js')+';'+ui.slice(i,j)+';globalThis.r=JSON.stringify({S,MARK,ACT,EV,EST,CAMBIOS})',c);
+vm.runInContext(l('data.js')+';'+ui.slice(i,j)+';globalThis.r=JSON.stringify({S,MARK,ACT,EV:HECHOS,EST,CAMBIOS})',c);
 process.stdout.write(c.r);"""
     r = subprocess.run(['node', '-e', guion], cwd=aqui, capture_output=True, check=True)
     return json.loads(r.stdout.decode('utf-8'))
@@ -74,6 +74,21 @@ def seccion(tpl, id):
     return t[t.index('>') + 1:t.index('</section>')]
 
 
+def desplegar(t):
+    """La página pliega el detalle. Aquí va todo a la vista: se quitan esos <details> y se conserva el título cuando dice algo."""
+    sale, pila, i = [], [], 0
+    for m in re.finditer(r'<details(?: class="(mas|q|actor)")?>(?:<summary>(.*?)</summary>)?|</details>', t, flags=re.S):
+        sale.append(t[i:m.start()])
+        i = m.end()
+        if m[0] == '</details>':
+            sale.append({'q': '', 'actor': '', 'mas': ''}.get(pila.pop(), '</details>'))
+        else:
+            pila.append(m[1])
+            sale.append({'mas': '', 'q': (m[2] or '') + ' ', 'actor': f'<p>{m[2]}</p>'}.get(m[1], m[0]))
+    assert not pila
+    return ''.join(sale) + t[i:]
+
+
 def sin_apartado(t, titulo):
     """Quita un apartado que solo tiene sentido en la página en 3D."""
     n, k = re.subn(r'<h3(?: id="[^"]*")?>' + re.escape(titulo) + r'</h3>.*?(?=<h3)', '', t, flags=re.S)
@@ -82,6 +97,7 @@ def sin_apartado(t, titulo):
 
 
 def armar(aqui, tpl, url):
+    tpl = desplegar(tpl)
     d = datos(aqui)
     S, EV = d['S'], d['EV']
     MESES = 'enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split()

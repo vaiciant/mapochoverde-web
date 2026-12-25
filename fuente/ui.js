@@ -1,7 +1,7 @@
 // ===== PARA ACTUALIZAR: si vuelve a haber descarga, poner el caudal en litros por segundo y desde cuándo.
 // El botón «Ahora» suma en vivo desde esa hora.
 // Si no hay acuerdo sobre si paró, «disputa» reemplaza el mensaje. Vaciarla cuando se aclare.
-const AHORA={caudal:0,desde:'2026-12-20T23:51',dato:'2026-12-25T12:27',nota:'Dato de la empresa, compatible con el sensor de la DGA.',
+const AHORA={caudal:0,desde:'2026-12-20T23:51',dato:'2026-12-25T13:02',nota:'Dato de la empresa, compatible con el sensor de la DGA.',
 disputa:'<b>Sin descargas nuevas al 25 de diciembre, según el Gobierno.</b> Siguen escurriendo restos de líquido acumulado, y los de un dique tocan el río. La empresa decía que todo había parado el 20.'};
 const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
 const T=d=>+new Date(d.length>10?d:d+'T00:00'),TS=EV.map(e=>T(e.d)),NE=EV.length;
@@ -35,12 +35,13 @@ const SNOW=[['2002-01-01',4.25],['2025-12-31',4.3],['2026-03-31',4.9],['2026-05-
 // ---- panel del hecho ----
 const MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'],p2=n=>String(n).padStart(2,'0');
 const fd=(t,h)=>{const d=new Date(t);return`${d.getDate()} ${MES[d.getMonth()]} ${d.getFullYear()}`+(h?`, ${p2(d.getHours())}:${p2(d.getMinutes())}`:'')};
-function card(i){const e=EV[i];$('#card').innerHTML=`<div class="meta"><span class="act ${e.a}">${ACT[e.a]}</span><span class="when">${e.l}</span></div><h2>${e.t}</h2><p>${e.x}</p><h3>Qué tan firme es cada dato</h3><ul class="cl">${e.c.map(c=>`<li><b class="mk ${c[0]}">${MARK[c[0]]}</b><span>${c[1]}</span></li>`).join('')}</ul><h3>Fuentes</h3><ul class="src">${e.s.map(k=>`<li><a href="${S[k][1]}" target="_blank" rel="noopener">${S[k][0]}</a></li>`).join('')}</ul>`;$('#left').scrollTop=0;$('#sc').scrollTop=0;
+const firme=e=>`<ul class="cl">${e.c.map(c=>`<li><b class="mk ${c[0]}">${MARK[c[0]]}</b><span>${c[1]}</span></li>`).join('')}</ul><h3>Fuentes</h3><ul class="src">${e.s.map(k=>`<li><a href="${S[k][1]}" target="_blank" rel="noopener">${S[k][0]}</a></li>`).join('')}</ul>`;
+function card(i){const e=EV[i];$('#card').innerHTML=`<div class="meta"><span class="act ${e.a}">${ACT[e.a]}</span><span class="when">${e.l}</span></div><h2>${e.t}</h2><p>${e.x}</p>${e.h?`<h3>${e.h.length} hechos de este día</h3>${e.h.map(k=>`<details class="hh"><summary>${k.t}</summary><p>${k.x}</p>${firme(k)}</details>`).join('')}`:'<h3>Qué tan firme es cada dato</h3>'+firme(e)}`;$('#left').scrollTop=0;$('#sc').scrollTop=0;
  $('#n').textContent=`${i+1} de ${NE}`;$$('#tres button').forEach((b,k)=>b.setAttribute('aria-pressed',i>=D3[k][0]&&i<=D3[k][1]));$('#prev').disabled=i===0;$('#next').disabled=i===NE-1;$$('#ticks i').forEach((x,k)=>{x.classList.toggle('on',k===i);x.classList.toggle('past',k<i)});}
 function goto(i,o={}){i=Math.max(0,Math.min(NE-1,i));if(!o.keepNow)setNow(false);if(i!==cur||o.force){cur=i;card(i);if(!o.scrub)seguir(EV[i].v,o.cut);else viewLater()}dirLinea();
  if(o.scrub)return;if(o.cut||calm){pos=i;tw=null;sync()}else tw={a:pos,b:i,t:0,d:Math.min(2.4,.9+.5*Math.abs(i-pos))};hold=0}
 // los tres derrames: primer y último hecho de cada uno
-const ix=d=>EV.findIndex(e=>e.d===d),D3=[[INI,ix('2026-11-25T06:50')],[ix('2026-11-27T22:00'),ix('2026-12-07T20:00')],[ix('2026-12-19T00:15'),ix('2026-12-20T23:51')]];
+const ix=d=>EV.findIndex(e=>e.d===d||e.h&&e.h.some(k=>k.d===d)),D3=[[INI,ix('2026-11-25T06:50')],[ix('2026-11-27T22:00'),ix('2026-12-07T20:00')],[ix('2026-12-19T00:15'),ix('2026-12-20T23:51')]];
 let vl;function viewLater(){clearTimeout(vl);vl=setTimeout(()=>seguir(EV[cur].v),220)}
 // planta o terreno: la vista elegida se mantiene al avanzar por los hechos
 let modo='planta';const vista=v=>modo==='planta'?'dio':v==='dio'?'mina':v;
@@ -182,11 +183,13 @@ function dirLinea(){if(!listo)return;clearTimeout(dt);dt=setTimeout(()=>{if(tab=
 function irA(h){try{h=decodeURIComponent(h)}catch(e){h=''}h={llave:'agua-de-la-llave',recomienda:'que-hacer',verificacion:'metodo'}[h]||h;
  if(PEST.includes(h))return show(h);
  const el=h&&document.getElementById(h),s=el&&el.closest('#page>section');
- if(s){show(s.id.slice(2));for(let d=el.closest('details');d;d=d.parentElement.closest('details'))d.open=true;quieto=Date.now()+700;const p=$('#page');p.scrollTop+=el.getBoundingClientRect().top-p.getBoundingClientRect().top-18;return}
+ if(s){show(s.id.slice(2));for(let d=el.closest('details');d;d=d.parentElement.closest('details'))d.open=true;const ac=el.closest('.who')&&el.closest('.who').querySelector('.actor');if(ac)ac.open=true;quieto=Date.now()+700;const p=$('#page');p.scrollTop+=el.getBoundingClientRect().top-p.getBoundingClientRect().top-18;return}
  if(tab!=='linea')show('linea');if(h==='ahora')return gotoNow();
- const m=h.match(/^hecho-(\d+)$/),i=m?Math.max(0,Math.min(NE-1,m[1]-1)):EV.findIndex((e,k)=>idH(k)===h);if(i>=0){stop();goto(i)}}
+ const m=h.match(/^hecho-(\d+)$/),i=m?Math.max(0,Math.min(NE-1,m[1]-1)):EV.findIndex((e,k)=>idH(k)===h||e.h&&e.h.some(x=>x.d.replace(':','')===h));if(i>=0){stop();goto(i);
+  // un hecho que quedó dentro de un día: se abre ahí mismo
+  const k=EV[i].h?EV[i].h.findIndex(x=>x.d.replace(':','')===h):-1,el=k>=0&&idH(i)!==h&&$$('#card .hh')[k];if(el){el.open=true;el.scrollIntoView({block:'nearest'})}}}
 addEventListener('popstate',()=>irA(location.hash.slice(1)));
-{let e;$('#page').addEventListener('scroll',()=>{clearTimeout(e);e=setTimeout(()=>{if(tab==='linea'||Date.now()<quieto)return;const y=$('#page').getBoundingClientRect().top+90,a=$$(`#t-${tab} .anc`).filter(x=>x.getBoundingClientRect().top<y).pop();dir(a?a.hash.slice(1):tab)},200)},{passive:true})}
+{let e;$('#page').addEventListener('scroll',()=>{clearTimeout(e);e=setTimeout(()=>{if(tab==='linea'||Date.now()<quieto)return;const y=$('#page').getBoundingClientRect().top+90,a=$$(`#t-${tab} .anc`).filter(x=>!x.closest('details:not([open])')&&x.getBoundingClientRect().top<y).pop();dir(a?a.hash.slice(1):tab)},200)},{passive:true})}
 const copia=async u=>{try{await navigator.clipboard.writeText(u);return true}catch(x){const t=document.createElement('textarea');t.value=u;t.style.cssText='position:fixed;opacity:0';document.body.append(t);t.select();let ok;try{ok=document.execCommand('copy')}catch(y){ok=false}t.remove();return ok}};
 $$('#page h3[id],#page h4[id]').forEach(h=>{const a=document.createElement('a'),i='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 6 .4l3-3a4 4 0 0 0-5.7-5.7l-1.2 1.2M14 10a4 4 0 0 0-6-.4l-3 3a4 4 0 0 0 5.7 5.7l1.2-1.2"/></svg>';
  a.className='anc';a.href='#'+h.id;a.title='Copiar el enlace a esta parte';a.setAttribute('aria-label',a.title);a.innerHTML=i;h.insertBefore(a,h.querySelector('br'));
