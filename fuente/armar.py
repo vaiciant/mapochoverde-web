@@ -45,7 +45,7 @@ escribir('robots.txt', '# Buscadores y asistentes de IA: pueden leer, citar y us
          f'User-agent: *\nContent-Signal: search=yes, ai-input=yes, ai-train=yes\nAllow: /\n\nSitemap: {URL}sitemap.xml\n')
 escribir('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
          + ''.join(f'<url><loc>{URL}{p}</loc><lastmod>{HOY}</lastmod></url>' for p in ('', 'texto.html')) + '</urlset>\n')
-# Lo que lee el programa que manda las notificaciones: fecha y título de la última actualización del registro.
+# Lo que lee el programa que manda las notificaciones, junto con el commit: la última entrada del registro.
 escribir('avisos.json', json.dumps(version_texto.ultima_novedad(AQUI), ensure_ascii=False) + '\n')
 for f in ('sw.js', 'manifest.webmanifest'):
     escribir(f, leer(f))

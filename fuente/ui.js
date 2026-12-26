@@ -351,7 +351,7 @@ $('#camb').innerHTML=`<ul class="cb">${li(u)}</ul>`+(v.length?`<details><summary
 {const g=v=>{try{return v?localStorage.setItem('aviso',v):localStorage.getItem('aviso')}catch(x){}};if(!g())setTimeout(()=>{$('#avi').hidden=false},4000);$('#avx').onclick=()=>{$('#avi').hidden=true;g('1')}}
 // Notificaciones, solo para quien las pide. Nada se instala ni se pregunta antes de tocar el botón. El envío lo hace el servidor.
 // AVISOS: 'prueba' las muestra solo a quien entra con ?avisos=prueba; 'todos', a todo el mundo.
-{const AVISOS='prueba',Q=new URLSearchParams(location.search).get('avisos')==='prueba';
+{const AVISOS='todos',Q=new URLSearchParams(location.search).get('avisos')==='prueba';
 if(AVISOS==='todos'||Q){const hay='serviceWorker'in navigator&&'PushManager'in window&&'Notification'in window,manzana=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1);
  let si=false;const di=(b,t)=>{$('#avt').innerHTML=`<b>${b}</b>${t}`;$('#avi').hidden=false;$$('.avd').forEach(e=>{e.textContent=b+'. '+t})};
  const pinta=v=>{si=v;$$('.avb').forEach(b=>{b.textContent=v?'Desactivar':'Avisarme';b.hidden=false});const c=$('#cam'),t=v?'Desactivar las notificaciones':'Recibir una notificación cuando se actualice';c.classList.toggle('si',v);c.title=t;c.setAttribute('aria-label',t);c.hidden=false};
@@ -362,7 +362,7 @@ if(AVISOS==='todos'||Q){const hay='serviceWorker'in navigator&&'PushManager'in w
   if(await Notification.requestPermission()!=='granted')return di('No se activaron','El navegador tiene bloqueadas las notificaciones de esta página. Se cambia en su configuración.');
   let s;try{const{k}=await(await fetch('/avisos/llave')).json();await navigator.serviceWorker.register('/sw.js');const r=await navigator.serviceWorker.ready;s=await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:k});await manda('alta',{...s.toJSON(),prueba:Q})}
   catch(x){if(s)s.unsubscribe().catch(()=>{});return di('No se pudo activar','Intenta de nuevo más tarde.')}
-  pinta(true);di('Listo, te avisaremos','Solo cuando haya cambios importantes, dos veces al día como máximo.')};
+  pinta(true);di('Listo, te avisaremos','Cada vez que se actualice la página, dos veces al día como máximo.')};
  const quita=async()=>{const s=await sus();if(s){await s.unsubscribe();await manda('baja',{endpoint:s.endpoint}).catch(()=>{})}pinta(false);di('Notificaciones desactivadas','Puedes volver a activarlas cuando quieras.')};
  const toca=async()=>{const B=[...$$('.avb'),$('#cam')];B.forEach(b=>b.disabled=true);try{await(si?quita():activa())}catch(x){di('Algo falló','Intenta de nuevo más tarde.')}B.forEach(b=>b.disabled=false)};
  [...$$('.avb'),$('#cam')].forEach(b=>b.onclick=toca);$$('.avv').forEach(e=>{e.hidden=false});pinta(false);if(hay&&Notification.permission==='granted')sus().then(s=>{if(s){pinta(true);return manda('alta',{...s.toJSON(),prueba:Q})}}).catch(()=>{})}}
