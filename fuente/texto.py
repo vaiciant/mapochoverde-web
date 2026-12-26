@@ -103,6 +103,11 @@ def sin_apartado(t, titulo):
     return n
 
 
+def ultima_novedad(aqui):
+    c = datos(aqui)['CAMBIOS'][0]
+    return {'f': c['f'], 't': c['t']}
+
+
 def armar(aqui, tpl, url):
     tpl = desplegar(tpl)
     d = datos(aqui)

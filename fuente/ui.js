@@ -171,7 +171,7 @@ function contar(t){if(abiertas.has(t)||location.hostname!=='mapochoverde.cl')ret
  document.addEventListener('visibilitychange',()=>document.hidden?sale():vivo());addEventListener('pagehide',sale);
  // Desde qué sitio se llegó: solo su nombre (reddit.com), nunca la dirección completa. Va como /t/<visita>/de-reddit-com: punto = -, guion = --.
  // Los enlaces de Compartir y el QR traen una marca (?de=wa, ?de=qr), igual para todos. Se lee y se borra de la dirección, para que no se arrastre al copiarla.
- const q=new URLSearchParams(location.search),marca=/^(wa|x|fb|copia|cel|qr)$/.test(q.get('de')||'')?'marca.'+q.get('de'):'';
+ const q=new URLSearchParams(location.search),marca=/^(wa|x|fb|copia|cel|qr|aviso|inicio)$/.test(q.get('de')||'')?'marca.'+q.get('de'):'';
  if(q.has('de')){const r=new URLSearchParams(q);r.delete('de');try{history.replaceState(null,'',location.pathname+(String(r)?'?'+r:'')+location.hash)}catch(e){}}
  if(location.hostname==='mapochoverde.cl'){let h='';try{h=new URL(document.referrer).hostname}catch{}
   const u=q.get('utm_source')||'';if(marca)h=marca;else if(!h||h===location.hostname)h=/^[\w-]+(\.[\w-]+)+$/.test(u)?u:q.has('fbclid')?'facebook.com':h;
@@ -349,6 +349,23 @@ const li=c=>`<li><b>${h(c.f)}</b><br>${c.t}<ul class="bul">${c.c.map(x=>`<li>${x
 $('#camb').innerHTML=`<ul class="cb">${li(u)}</ul>`+(v.length?`<details><summary>Ver actualizaciones anteriores (${v.length})</summary><ul class="cb">${v.map(li).join('')}</ul></details>`:'')}
 // Aviso de cuándo se actualiza: aparece a los pocos segundos. Si se cierra, el navegador lo recuerda y no vuelve a salir.
 {const g=v=>{try{return v?localStorage.setItem('aviso',v):localStorage.getItem('aviso')}catch(x){}};if(!g())setTimeout(()=>{$('#avi').hidden=false},4000);$('#avx').onclick=()=>{$('#avi').hidden=true;g('1')}}
+// Notificaciones, solo para quien las pide. Nada se instala ni se pregunta antes de tocar el botón. El envío lo hace el servidor.
+// AVISOS: 'prueba' las muestra solo a quien entra con ?avisos=prueba; 'todos', a todo el mundo.
+{const AVISOS='prueba',Q=new URLSearchParams(location.search).get('avisos')==='prueba';
+if(AVISOS==='todos'||Q){const hay='serviceWorker'in navigator&&'PushManager'in window&&'Notification'in window,manzana=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1);
+ let si=false;const di=(b,t)=>{$('#avt').innerHTML=`<b>${b}</b>${t}`;$('#avi').hidden=false;$$('.avd').forEach(e=>{e.textContent=b+'. '+t})};
+ const pinta=v=>{si=v;$$('.avb').forEach(b=>{b.textContent=v?'Desactivar':'Avisarme';b.hidden=false});const c=$('#cam'),t=v?'Desactivar las notificaciones':'Recibir una notificación cuando se actualice';c.classList.toggle('si',v);c.title=t;c.setAttribute('aria-label',t);c.hidden=false};
+ const manda=(r,s)=>fetch('/avisos/'+r,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(s)}).then(r=>{if(!r.ok)throw 0});
+ const sus=async()=>{const r=await navigator.serviceWorker.getRegistration('/');return r&&r.pushManager.getSubscription()};
+ const activa=async()=>{
+  if(!hay)return manzana&&!navigator.standalone?di('En iPhone hay un paso antes','En Safari, toca Compartir y «Agregar a inicio». Abre la página desde ese ícono y toca Avisarme.'):di('Este navegador no permite avisos','Abre mapochoverde.cl en Chrome, Firefox o Safari.');
+  if(await Notification.requestPermission()!=='granted')return di('No se activaron','El navegador tiene bloqueadas las notificaciones de esta página. Se cambia en su configuración.');
+  let s;try{const{k}=await(await fetch('/avisos/llave')).json();await navigator.serviceWorker.register('/sw.js');const r=await navigator.serviceWorker.ready;s=await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:k});await manda('alta',{...s.toJSON(),prueba:Q})}
+  catch(x){if(s)s.unsubscribe().catch(()=>{});return di('No se pudo activar','Intenta de nuevo más tarde.')}
+  pinta(true);di('Listo, te avisaremos','Solo cuando haya cambios importantes, dos veces al día como máximo.')};
+ const quita=async()=>{const s=await sus();if(s){await s.unsubscribe();await manda('baja',{endpoint:s.endpoint}).catch(()=>{})}pinta(false);di('Notificaciones desactivadas','Puedes volver a activarlas cuando quieras.')};
+ const toca=async()=>{const B=[...$$('.avb'),$('#cam')];B.forEach(b=>b.disabled=true);try{await(si?quita():activa())}catch(x){di('Algo falló','Intenta de nuevo más tarde.')}B.forEach(b=>b.disabled=false)};
+ [...$$('.avb'),$('#cam')].forEach(b=>b.onclick=toca);$$('.avv').forEach(e=>{e.hidden=false});pinta(false);if(hay&&Notification.permission==='granted')sus().then(s=>{if(s){pinta(true);return manda('alta',{...s.toJSON(),prueba:Q})}}).catch(()=>{})}}
 rioLee();rioTrae();dlLee();dlTrae();setInterval(()=>{if(!document.hidden){rioTrae();dlTrae()}},18e5);
 $('#srcs').innerHTML=Object.values(S).map(s=>`<li><a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a></li>`).join('');
 $('#rng').max=NE-1;$('#rng').oninput=e=>{stop();setNow(false);tw=null;pos=+e.target.value;const i=Math.round(pos);if(i!==cur)goto(i,{scrub:1});sync()};
