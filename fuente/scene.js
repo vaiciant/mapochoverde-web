@@ -123,7 +123,7 @@ function diorama(){
  L('cl',3,ky+.85,-.55,'Clarificador',s=>s.cl<.5?'roto: el agua tratada se va al río':'separa el lodo del agua tratada');
  DIO.emb=box(3.4,-2.6,1.3,.8,.35,'#9c8f7d');DIO.emb.lv(.75);L('em',3.4,DIO.emb.y+.65,-2.6,'Embalse Los Bronces',()=>'recibe el agua tratada para reusarla');
  // tranque
- const ty=gy(4.35,1);DIO.pc=box(4.35,1,1.3,1.25,.6,'#a08e76');L('pc',4.35,DIO.pc.y+.9,1,'Tranque Pérez Caldera',s=>s.pc>.9?'a un metro de rebalsar':s.pc>.3?'recibe ácido sin tratar':'depósito antiguo de relaves');
+ const ty=gy(4.35,1);DIO.pc=box(4.35,1,1.3,1.25,.6,'#a08e76');L('pc',4.35,DIO.pc.y+.9,1,'Tranque Pérez Caldera',s=>Math.abs(s.pc-.87)<.005?'87% lleno, según el Gobierno':s.pc>.9?'a un metro de rebalsar':s.pc>.3?'recibe ácido sin tratar':'depósito antiguo de relaves');
  L('rio',2.2,.5,2.45,'Río San Francisco',s=>/[hijk]/.test(s.f)?'recibe la descarga y la lleva al Mapocho':'baja hacia el Mapocho');
  // río
  const rc=[];for(let i=0;i<=24;i++){const x=-5.4+10.8*i/24,z=2.35+.22*Math.sin(x*.9);rc.push(V3(x,gy(x,z)+.05,z))}
