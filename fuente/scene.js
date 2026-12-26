@@ -107,7 +107,7 @@ function diorama(){
  DIO.p2=box(-1.15,-1.75,1.15,.85,.5,'#cfc4b2');DIO.p3=box(-1.15,-.55,1.15,.85,.5,'#cfc4b2');
  L('p2',-1.15,DIO.p2.y+.75,-1.75,'Piscina N.º 2',s=>Math.round(s.p2*100)+'% llena (normal 50%)');L('p3',-1.15,DIO.p3.y+.72,-.55,'Piscina N.º 3',s=>Math.round(s.p3*100)+'% llena (normal: vacía)');
  const py=gy(-2,.85)+.3,ghost=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(1.1,.45,.8)),new THREE.LineDashedMaterial({color:'#ffd9c0',dashSize:.09,gapSize:.07}));ghost.computeLineDistances();add(ghost,-2.15,py,.85);DIO.ghost=ghost;DIO.p1=box(-2.15,.85,1.1,.8,.45,'#cfc4b2');
- L('p1',-2.15,py+.5,.85,'Piscina N.º 1',s=>s.p1>.5?'en uso':'sepultada en 2014, reemplazo no acreditado');
+ L('p1',-2.15,py+.5,.85,'Piscina N.º 1',s=>s.p1>.5?'una de las tres exigidas':'tapada por el botadero, reemplazo no acreditado');
  // muro cortafuga
  const cx=.35,cz=.75,cy=gy(cx,cz);const wall=add(new THREE.Mesh(new THREE.BoxGeometry(.2,1.5,1.5),M('#d8cdbb')),cx+.62,cy-.02,cz);DIO.cut=box(cx,cz,1.15,1.4,.62,'#b9ac98');DIO.wallTop=DIO.cut.y+.62;
  wall.position.y=DIO.wallTop-.75+.03;L('cu',cx+.4,DIO.wallTop+.32,cz,'Muro cortafuga (Cut Off)',s=>s.cu>1?'rebalsando hacia el río':s.cu>.7?'casi lleno':'última barrera antes del río');

@@ -1,7 +1,7 @@
 // ===== PARA ACTUALIZAR: si vuelve a haber descarga, poner el caudal en litros por segundo y desde cuándo.
 // El botón «Ahora» suma en vivo desde esa hora.
 // Si no hay acuerdo sobre si paró, «disputa» reemplaza el mensaje. Vaciarla cuando se aclare.
-const AHORA={caudal:0,desde:'2026-12-20T23:51',dato:'2026-12-25T22:32',nota:'Dato de la empresa, compatible con el sensor de la DGA.',
+const AHORA={caudal:0,desde:'2026-12-20T23:51',dato:'2026-12-25T23:20',nota:'Dato de la empresa, compatible con el sensor de la DGA.',
 disputa:'<b>Sin descargas nuevas al 25 de diciembre, según el Gobierno.</b> Siguen escurriendo restos de líquido acumulado, y los de un dique tocan el río. La empresa decía que todo había parado el 20.'};
 const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
 const T=d=>+new Date(d.length>10?d:d+'T00:00'),TS=EV.map(e=>T(e.d)),NE=EV.length;
@@ -347,6 +347,8 @@ $('#ticks').innerHTML=EV.map((e,i)=>`<i class="${e.a}" style="left:${i/(NE-1)*10
 $('#act').innerHTML=`Actualizada: <b>${fd(T(CAMBIOS[0].f),1)}</b><u>Qué cambió</u>`;$('#act').onclick=()=>{dir('cambios',1);irA('cambios')};$('#ir').onclick=()=>show('salud',1);
 const li=c=>`<li><b>${h(c.f)}</b><br>${c.t}<ul class="bul">${c.c.map(x=>`<li>${x}</li>`).join('')}</ul></li>`,[u,...v]=CAMBIOS;
 $('#camb').innerHTML=`<ul class="cb">${li(u)}</ul>`+(v.length?`<details><summary>Ver actualizaciones anteriores (${v.length})</summary><ul class="cb">${v.map(li).join('')}</ul></details>`:'')}
+// Aviso de cuándo se actualiza: aparece a los pocos segundos. Si se cierra, el navegador lo recuerda y no vuelve a salir.
+{const g=v=>{try{return v?localStorage.setItem('aviso',v):localStorage.getItem('aviso')}catch(x){}};if(!g())setTimeout(()=>{$('#avi').hidden=false},4000);$('#avx').onclick=()=>{$('#avi').hidden=true;g('1')}}
 rioLee();rioTrae();dlLee();dlTrae();setInterval(()=>{if(!document.hidden){rioTrae();dlTrae()}},18e5);
 $('#srcs').innerHTML=Object.values(S).map(s=>`<li><a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a></li>`).join('');
 $('#rng').max=NE-1;$('#rng').oninput=e=>{stop();setNow(false);tw=null;pos=+e.target.value;const i=Math.round(pos);if(i!==cur)goto(i,{scrub:1});sync()};
