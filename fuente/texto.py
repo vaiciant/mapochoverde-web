@@ -1,7 +1,7 @@
 """Versión en texto de la página, para buscadores, asistentes de IA, lectores de pantalla y conexiones lentas.
 La usa armar.py. Sale de los mismos datos que la página en 3D: aquí solo se escriben las preguntas del comienzo.
 Necesita Node, para leer data.js y ui.js."""
-import json, re, subprocess
+import datetime, json, re, subprocess
 
 TITULO = 'Contaminación del río Mapocho 2026: preguntas y cronología'
 RESUMEN = ('Respuestas con fuentes sobre los derrames de la mina Los Bronces al río Mapocho: litros, metales, agua de la llave, verduras, riego, '
@@ -70,7 +70,7 @@ const fs=require('fs'),vm=require('vm'),l=f=>fs.readFileSync(f,'utf8');
 const ui=l('ui.js'),i=ui.indexOf('const EST={'),j=ui.indexOf('\nconst EK=',i);
 if(i<0||j<0)throw Error('no se encontró el semáforo en ui.js');
 const c=vm.createContext({});
-vm.runInContext(l('data.js')+';'+ui.slice(i,j)+';globalThis.r=JSON.stringify({S,MARK,ACT,EV:HECHOS,EST,CAMBIOS})',c);
+vm.runInContext(l('data.js')+';'+ui.slice(i,j)+';globalThis.r=JSON.stringify({S,MARK,ACT,EV:HECHOS,EST,CAMBIOS,GOB,GTIPO,GDIAS,GORD,G19,GDIJO})',c);
 process.stdout.write(c.r);"""
     r = subprocess.run(['node', '-e', guion], cwd=aqui, capture_output=True, check=True)
     return json.loads(r.stdout.decode('utf-8'))
@@ -182,6 +182,25 @@ def armar(aqui, tpl, url):
         metodo = metodo.replace(a, b)
     limpio = lambda t: re.sub(r' (?:target="_blank"|rel="noopener"|style="[^"]*")', '', baja(t))
 
+    # Lo que hizo el Gobierno: en la página son gráficos; aquí, una tabla con los plazos y la lista.
+    corto = lambda f: f'{int(f[8:10])} de {MESES[int(f[5:7]) - 1]}'
+    pasaron = lambda f: (datetime.date.fromisoformat(f) - datetime.date(2026, 11, 25)).days
+    lista = ''.join(f'<h4 id="gob-{f[5:]}">{corto(f)}, día {pasaron(f)}</h4><ul>' + ''.join(f'<li><b>{d["GTIPO"][x["k"]]}.</b> ' + (f'({d["MARK"][x["m"]]}) ' if x.get('m') else '') + x['t'] + ' Fuentes: ' + ', '.join(map(enlace, x['s'])) + '.</li>'
+                                                                                                    for x in d['GOB'] if x['d'] == f) + '</ul>' for f in dict.fromkeys(x['d'] for x in d['GOB']))
+    gobierno = seccion(tpl, 'gobierno')
+    ul = lambda f: '<ul>' + ''.join(f'<li>{x}</li>' for x in f) + '</ul>'
+    for a, b in (('<div id="ggr"><div><div id="gg"></div>\n<div id="g19"></div></div>\n<div id="gp" role="status"></div></div>\n',
+                  '<h3 id="gob-ordenes">Qué pasó con la descarga después de cada orden</h3>' + ul(f'<b>{corto(x[0])}.</b> {x[2]}' for x in d['GORD'])
+                  + '<h3 id="gob-riego">El riego</h3><p>Fueron 24 días sin que se encontrara una orden de cierre. El manganeso pasó la norma de riego en todos los días con datos, en <a href="#manganeso-san-enrique">la bocatoma San Enrique</a>: nunca bajó de 3 veces.</p>'
+                  + '<h3 id="gob-19">Las medidas del 19 de diciembre y desde cuándo existía el dato</h3>' + ul(f'<b>{x[1]}: {24 - pasaron(x[0])} días antes.</b> {x[3]}' for x in d['G19'])),
+                 ('<div id="gdj"></div>', '<table><tr><th>Cuándo</th><th>Dijo</th><th>Midió o informó</th></tr>' + ''.join(f'<tr><td>{x[1]}</td><td>{x[2]}</td><td>{x[3]}</td></tr>' for x in d['GDIJO']) + '</table>'),
+                 ('<div id="gdias"></div>', '<table><tr><th>Medida</th><th>Días</th></tr>' + ''.join(f'<tr><td>{t}</td><td>{pasaron(f)}</td></tr>' for f, t, *_ in d['GDIAS']) + '</table>'),
+                 ('<div id="glin"></div>', lista),
+                 (' <i class="kq"></i> Cambió lo que pasaba en el río o en el riego. <i class="kq ok"></i> Inspeccionar, informar o acusar.', '')):
+        assert gobierno.count(a) == 1, a
+        gobierno = gobierno.replace(a, b)
+    gobierno = limpio(re.sub(r'<summary id="([^"]+)">(.*?)</summary>', r'<h3 id="\1">\2</h3>', gobierno))
+
     # Los gráficos y la tabla semanal se dibujan en la página. Aquí queda la tabla de máximos.
     def sin_graficos(t):
         t, a = re.subn(r'<div class="two">.*?</div></div></div>\s*<p[^>]*>Cada punto es una muestra.*?</p>', '', t, flags=re.S)
@@ -200,6 +219,7 @@ def armar(aqui, tpl, url):
          + f'<h3 id="laboratorio-dga">Análisis de la DGA</h3><p>La Dirección General de Aguas analiza el agua en su propio laboratorio, que no depende de la empresa. No se encontraron mediciones de estos canales de antes del derrame, y el informe no dice en qué comuna se tomó cada muestra. Es agua de riego, no de la llave ni de las verduras. El estero Yerba Loca y el río Molina no reciben agua de la mina. El Yerba Loca también supera la norma, sobre todo en cobre: una parte de los metales viene de la cordillera. La última muestra del río publicada por la DGA es del {ultima_dga} de diciembre, antes del tercer derrame. Fuente: {enlace("dgalab")}.</p><div id="canales-de-riego" class="tw">' + dga + '</div>' + limpio(maipo)),
         ('estado', 'Agua potable, riego, y flora y fauna', '<p>Los colores siguen reglas definidas para esta página. No son una clasificación oficial.</p>' + estado),
         ('responsabilidades', '¿Quién es responsable de la contaminación del Mapocho?', limpio(seccion(tpl, 'responsabilidades'))),
+        ('gobierno', '¿Qué hizo el Gobierno, día por día?', gobierno),
         ('salud', '¿Se pueden comer verduras regadas con agua del Mapocho?', sin_graficos(limpio(seccion(tpl, 'salud')))),
         ('pendientes', 'Datos que faltan y versiones que no calzan', limpio(pendientes)),
         ('verificacion', 'Verificación y método', limpio(metodo)),

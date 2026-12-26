@@ -181,6 +181,16 @@ maigo:['Radio Festival: qué midió el Gobierno en la Región de Valparaíso (24
 aguas:['BCN: Código de Aguas, artículo 299','https://www.bcn.cl/leychile/navegar?idNorma=5605'],
 ocd:['Observatorio Ciudadano Río Mapocho: mapa de reportes','https://ocdmapocho.cl/mapa.php'],
 qpc:['Qué puedo comprar: alimento por alimento (no oficial)','https://quepuedocomprar.cl/'],
+chv2:['Chilevisión: la primera orden de la SMA (2-12)','https://www.chilevision.cl/noticias/nacional/citaron-a-ejecutivos-a-declarar-smc-ordeno-a-anglo-american-reducir-de-inmediato-las-descargas-a-rio-san-francisco/'],
+dpr5:['Radio Agricultura: la Delegación descarta un racionamiento (5-12)','https://www.radioagricultura.cl/noticias/nacional/delegacion-presidencial-descarta-racionamiento-de-agua-potable-en-santiago_20261205/'],
+cnn8:['CNN Chile: el delegado informa «cero descarga» (8-12)','https://www.cnnchile.com/pais/contingencia-en-los-bronces-delegado-codina-afirma-que-no-existe-riesgo-inminente-de-racionamiento-de-agua-potable-en-la-region-metropolitana/'],
+toaud:['El Mostrador: la reunión del 30 de noviembre (22-12)','https://www.elmostrador.cl/noticias/pais/2026/12/22/ministra-toledo-recibio-a-anglo-american-tras-segundo-derrame-acta-no-menciona-emergencia/'],
+inno:['Portal Innova: las medidas del 19 de diciembre','https://portalinnova.cl/nueva-descarga-de-los-bronces-mantiene-en-desarrollo-la-contingencia-hidrica-del-rio-mapocho-cierran-19-bocatomas-de-riego/'],
+ltmas:['La Tercera: el ministro de Minería en la mina (21-12)','https://www.latercera.com/nacional/noticia/autoridades-aumentan-presion-sobre-los-bronces-por-contaminacion-del-rio-mapocho/'],
+mma3:['Meganoticias: tres medidas de Medio Ambiente (21-12)','https://www.meganoticias.cl/nacional/539193-ministerio-medio-ambiente-anuncia-tres-medidas-impacto-descargas-los-bronces-rio-mapocho-21-12-2026.html'],
+tolde:['La Tercera: la ministra dice que no llegaron tarde (23-12)','https://www.latercera.com/politica/noticia/toledo-defiende-gestion-ante-crisis-ambiental-de-los-bronces-se-alega-que-el-gobierno-llego-tarde-eso-no-es-cierto/'],
+noatr:['BioBioChile: el Gobierno niega un atraso (21-12)','https://www.biobiochile.cl/noticias/nacional/chile/2026/12/21/aqui-no-hay-ningun-atraso-gobierno-niega-haber-reaccionado-tarde-en-crisis-ambiental-de-los-bronces.shtml'],
+ltvoc:['La Tercera: por qué Minería quedó como vocería única (22-12)','https://www.latercera.com/politica/noticia/contaminacion-mapocho-las-tensiones-internas-del-gobierno-por-el-manejo-de-la-crisis/'],
 h24:['24 Horas: cronología y otra suma de litros (24-12)','https://www.24horas.cl/actualidad/nacional/cronologia-de-un-desastre-ambiental']
 };
 const MARK={v:'Verificado',e:'Solo lo dice la empresa',u:'Una sola fuente',c:'Cálculo de esta página',d:'En disputa'};
@@ -274,8 +284,70 @@ const DIAS=[
 ];
 const EV=HECHOS.reduce((r,e)=>{const g=DIAS.find(g=>e.d>=g.de&&e.d<=g.a);if(!g)return r.push(e),r;let p=r[r.length-1];if(!p||p.g!==g)r.push(p={g,d:g.a,l:g.l,a:g.q,v:g.v,t:g.t,x:g.x,h:[]});p.h.push(e);if(e.o)p.o=e.o;return r},[]);
 
+// ===== Lo que hizo el Gobierno, día por día. k: rec recibe un aviso, fis fiscaliza o mide, ord ordena, inf informa, jus acusa. m: marca, si no está verificado.
+// Cuenta a los ministerios y servicios que dependen del Presidente, y al Consejo de Defensa del Estado. No a la Fiscalía, los tribunales, el Congreso ni los gobernadores.
+const GTIPO={rec:'Recibe un aviso',fis:'Fiscaliza o mide',ord:'Ordena o restringe',inf:'Informa',jus:'Acusa o va a tribunales'};
+const GOB=[
+{d:'2026-11-25',k:'rec',t:'La SMA recibe el aviso de la empresa a las 18:16, casi 16 horas después de la falla.',s:['fdc']},
+{d:'2026-11-26',k:'fis',t:'La SMA inspecciona la mina. Encuentra las piscinas al 90% y un canal obstruido desde hacía una semana.',s:['fdc']},
+{d:'2026-11-29',k:'rec',t:'La empresa reporta a la SMA el segundo derrame 45 horas después. No dice que se rompió un estanque.',s:['fdc']},
+{d:'2026-11-30',k:'fis',t:'Sernageomin encuentra las piscinas en 90,5% y 94,4%. Dejó escrito que se enteró del derrame «por medios de prensa».',s:['dcsern30','bb19']},
+{d:'2026-11-30',k:'inf',t:'La ministra del Medio Ambiente recibe a la empresa por la fundición Chagres. El acta de la reunión no menciona la emergencia.',s:['toaud']},
+{d:'2026-12-01',k:'fis',t:'La SMA comprueba que salen unos 150 litros por segundo al río. Hasta ese día también inspeccionaron la DGA y la Seremi de Salud.',s:['chv2']},
+{d:'2026-12-02',k:'ord',t:'Primera orden de la SMA: bajar de inmediato la descarga y medir el río todos los días. Cita a declarar a tres ejecutivos.',s:['chv2','fdc']},
+{d:'2026-12-03',k:'fis',t:'La SMA toma declaraciones. Una ejecutiva reconoce que el estanque estaba roto.',s:['fdc']},
+{d:'2026-12-05',k:'inf',t:'La Delegación Presidencial descarta un racionamiento. Dice que el agua de la llave no tiene problemas y que Sernageomin inspecciona la mina a diario.',s:['dpr5']},
+{d:'2026-12-07',k:'fis',t:'La DGA toma muestras en canales de riego. Con las del 9, once de doce pasan la norma en manganeso. Los informes son del 11 y del 16.',s:['dgalab']},
+{d:'2026-12-07',k:'inf',t:'La Delegación informa que «no existen riesgos significativos para el riego de cultivos».',s:['cnnr']},
+{d:'2026-12-07',k:'ord',t:'Segunda orden de la SMA, que manda los antecedentes a la Fiscalía. La descarga grande para esa noche.',s:['fdc','df']},
+{d:'2026-12-08',k:'inf',t:'El delegado presidencial informa que hay «cero descarga» y descarta un riesgo inminente de racionamiento.',s:['cnn8']},
+{d:'2026-12-10',k:'fis',t:'La Seremi de Agricultura toma las primeras muestras de verduras: doce, entre el 10 y el 11.',s:['ac13']},
+{d:'2026-12-11',k:'fis',t:'La SMA encuentra en terreno un rebalse que la empresa no había informado.',s:['fdc']},
+{d:'2026-12-16',k:'inf',t:'El vocero de Gobierno y la ministra del Medio Ambiente responden por el caso. Las primeras vocerías de ministros que se encontraron son del 15 y el 16.',s:['bbcr','df']},
+{d:'2026-12-17',k:'jus',t:'La SMA formula tres cargos contra la empresa, uno de ellos gravísimo, después de siete inspecciones.',s:['sma']},
+{d:'2026-12-18',k:'ord',t:'Sernageomin advierte por escrito el riesgo de un vertimiento al río y da plazo hasta el 22. El tercer derrame fue al día siguiente.',s:['bb19']},
+{d:'2026-12-19',k:'ord',t:'Con el río verde, la SMA pide detener la mina por 30 días. El Tribunal Ambiental autoriza 10.',s:['clinic19']},
+{d:'2026-12-19',k:'ord',t:'Alerta sanitaria, emergencia agrícola y cierre de las 19 bocatomas de riego. No se encontró una orden de cierre anterior.',s:['inno','frut']},
+{d:'2026-12-19',k:'inf',t:'Las autoridades hablan tras reunir al comité de emergencia. El superintendente del Medio Ambiente dice que el vertimiento no está controlado.',s:['inno']},
+{d:'2026-12-20',k:'fis',t:'El ministro de Minería va a la mina y dice que ve «poco avance».',s:['ltmas']},
+{d:'2026-12-21',k:'inf',t:'El Presidente habla en público del caso por primera vez. Anuncia una fuerza de tarea y pide evaluar acciones judiciales.',s:['kast','bbcr']},
+{d:'2026-12-21',k:'inf',t:'El ministro de Minería queda como único vocero. Dice que «la emergencia no está contenida».',s:['ltvoc','mas']},
+{d:'2026-12-21',k:'fis',t:'La SMA encuentra que todavía salen 10 litros por segundo. La empresa sostiene que todo paró el día anterior.',s:['mosma','insiste'],m:'d'},
+{d:'2026-12-21',k:'ord',t:'Medio Ambiente anuncia un plan de monitoreo de tres meses y pide evaluar el daño en la flora y la fauna.',s:['mma3']},
+{d:'2026-12-21',k:'jus',t:'El Consejo de Defensa del Estado presenta una querella y una demanda por daño ambiental. La SMA hace su tercera denuncia a la Fiscalía.',s:['bbcde','ltsma']},
+{d:'2026-12-22',k:'inf',t:'Salud publica 556 muestras del agua de la llave: cumplen la norma.',s:['minsal']},
+{d:'2026-12-22',k:'inf',t:'El ministro de Agricultura confirma que se regaron cultivos con agua contaminada entre el 25 de noviembre y el 18 de diciembre.',s:['camp']},
+{d:'2026-12-22',k:'inf',t:'Achipia estima un riesgo insignificante en las verduras. Es un cálculo: todavía no publicaba mediciones.',s:['achi']},
+{d:'2026-12-23',k:'inf',t:'Parten la vocería diaria con varios ministerios y un portal con datos.',s:['voc','portal']},
+{d:'2026-12-23',k:'ord',t:'El Gobierno anuncia que Sernageomin clausura la mina, porque la empresa no cumplió las exigencias que vencían el 22.',s:['claus']},
+{d:'2026-12-24',k:'inf',t:'Primer resultado de verduras: de 12 muestras, una lechuga tenía cobre sobre lo esperado. Las cifras aparecen esa tarde.',s:['gob24','ac13']},
+{d:'2026-12-24',k:'ord',t:'Pide no vender lechugas regadas por surcos con el Mapocho y reabre la primera bocatoma, la de Mallarauco.',s:['gob24']},
+{d:'2026-12-25',k:'inf',t:'En la mañana dice que el río Maipo cumple la norma de riego. En la tarde, la DGA reconoce que las muestras del 20 la superan.',s:['maigob','dgamai'],m:'d'},
+{d:'2026-12-25',k:'jus',t:'Presenta una querella por la Ley de Seguridad del Estado contra dos ejecutivos y quienes resulten responsables.',s:['lse25']},
+{d:'2026-12-25',k:'inf',t:'En la mañana informa que la empresa entregó 4 de los 16 proyectos que le exige. En la tarde, el ministro de Minería dice que van 8 de 17.',s:['gob25','ceo25']},
+{d:'2026-12-25',k:'ord',t:'Ordena abrir las 18 bocatomas que seguían cerradas. No se encontraron publicadas las cifras que lo respaldan.',s:['boc25','bocbb']}
+];
+// Primera vez de cada medida, para contar los días desde el primer derrame.
+const GDIAS=[['2026-11-26','La SMA inspecciona la mina'],['2026-11-30','Sernageomin llega a la mina'],['2026-12-02','Primera orden de bajar la descarga'],['2026-12-07','Segunda orden, y para la descarga grande',1],['2026-12-10','Primeras muestras de verduras'],['2026-12-15','Primeras vocerías de ministros'],['2026-12-17','Cargos contra la empresa'],['2026-12-19','Se cierra el riego y se detiene la mina',1],['2026-12-21','Habla el Presidente'],['2026-12-23','Portal con datos y vocería diaria'],['2026-12-24','Primer resultado de verduras']];
+// Las medidas del 19 de diciembre y desde cuándo existía el dato: [día, medida, en corto, qué se sabía]
+const G19=[['2026-12-01','Decretar la alerta sanitaria','Alerta sanitaria','El 1, seis de las ocho plantas de agua potable que usan el Mapocho se detuvieron por el manganeso. La Seremi de Salud ya había inspeccionado la mina.'],
+['2026-12-02','Detener la mina','Detener la mina','El 2, la SMA ordenó bajar la descarga, y subió. Para detener la faena necesita permiso del Tribunal Ambiental: lo pidió y lo obtuvo el mismo 19.'],
+['2026-12-11','Cerrar el riego y decretar la emergencia agrícola','Riego','El 11, la DGA firmó su informe con las muestras del 7. Los cinco canales que midió tenían entre 10 y 30 veces la norma de manganeso. <a href="#canales-de-riego">Ver los datos</a>']];
+// Las órdenes que se marcan en el gráfico: [día, en corto, qué pasó después]
+const GORD=[['2026-12-02','1.ª orden','<b>Después, la descarga subió:</b> de 15 a 50 millones de litros por día. La empresa la aumentó para vaciar un estanque roto.'],
+['2026-12-07','2.ª orden','<b>Después, bajó.</b> Ya venía cayendo, y esa noche paró la descarga grande.'],
+['2026-12-18','Aviso','<b>Al día siguiente fue el tercer derrame.</b>'],
+['2026-12-19','Río verde','<b>Las medidas fuertes se toman el día en que el río cambia de color.</b> La descarga siguió un día más: la grande paró el 20 en la noche.']];
+// Lo que dijo el Gobierno y lo que se medía: [día, cuándo, dijo, midió o informó]
+const GDIJO=[['2026-12-07','7 dic','«No existen riesgos significativos para el riego de cultivos». <a href="https://www.cnnchile.com/pais/manganeso-en-el-rio-mapocho-gobierno-advierte-que-el-riesgo-aun-persiste-pero-descarta-peligro-para-riego/" target="_blank" rel="noopener">Delegación Presidencial</a>','Ese mismo día, la DGA tomó muestras en cinco canales de riego. Todos pasaban la norma en manganeso: <b>entre 10 y 30 veces</b>. El informe salió el 11. <a href="#canales-de-riego">Ver los datos</a>'],
+['2026-12-22','22 dic','Todas las verduras a la venta son seguras. <a href="https://www.theclinic.cl/2026/12/24/dos-dias-despues-de-asegurar-que-todas-las-hortalizas-son-seguras-ministra-de-salud-llama-a-no-comercializar-lechugas-de-la-cuenca-del-rio" target="_blank" rel="noopener">Ministra de Salud</a>','Los primeros análisis le llegaron <b>al día siguiente</b>. El 24 pidió no vender ciertas lechugas. <a href="#resultados-verduras">Ver los datos</a>'],
+['2026-12-23','23 dic','La descarga es cero, según la SMA. <a href="https://www.youtube.com/watch?v=eG4Xxhixa9o" target="_blank" rel="noopener">Vocería</a>','Al día siguiente, el propio Gobierno informó que <b>ese 23 la SMA encontró descargas menores</b>. <a href="https://www.gob.cl/noticias/los-bronces-gobierno-presenta-querella-contra-anglo-american-y-o/" target="_blank" rel="noopener">Comunicado</a>'],
+['2026-12-25','25 dic, mañana','El río Maipo cumple la norma de riego. <a href="https://www.cnnchile.com/pais/gobierno-tras-informe-por-altas-concentraciones-de-manganeso-en-el-rio-maipo-los-rangos-estan-cumpliendo-la-norma-de-riego/" target="_blank" rel="noopener">Subsecretario de Agricultura</a>','Esa tarde, la DGA reconoció que las muestras del 20 <b>la superan</b> en manganeso y cobre. <a href="https://www.biobiochile.cl/noticias/nacional/region-de-valparaiso/2026/12/25/dga-por-mediciones-en-rio-maipo-estan-dentro-de-rango-historico-y-no-prueban-relacion-con-los-bronces.shtml" target="_blank" rel="noopener">DGA</a>'],
+['2026-12-25','25 dic, noche','El agua de las bocatomas es «absolutamente segura para el riego». <a href="https://www.youtube.com/watch?v=GW4E5XCt4gk" target="_blank" rel="noopener">Ministra de Salud</a>','Las cifras de ese día no se encontraron. En las últimas publicadas, del 23, dos canales pasaban la norma <b>hasta 2 veces</b>. <a href="#canales-21-dic">Ver los datos</a>']];
+
 // ===== Registro de actualizaciones. La primera es la vigente: agregar arriba una nueva cada vez que cambien los datos.
 const CAMBIOS=[
+{f:'2026-12-26T03:46',t:'Nueva página: qué hizo el Gobierno, día por día',c:['Un gráfico junta los litros que cayeron cada día, las órdenes del Gobierno y el riego desde el 25 de noviembre. Al tocar un día se ve qué hizo, qué dijo y qué se medía.','También muestra las medidas del 19 de diciembre y desde cuándo existía el dato de cada una.','Se agrega lo que responde el Gobierno a quienes dicen que llegó tarde.','El menú es más corto en los teléfonos: Responsabilidades, Verificación y la Carta quedan en «Más».']},
 {f:'2026-12-26T00:53',t:'El Estado se contradice sobre el río Maipo',c:['La DGA reconoce que las muestras del 20 de diciembre superan la norma de riego en manganeso y cobre. Esa mañana, el Gobierno había dicho que el río la cumplía. Está en la línea de tiempo y en Datos.','Corrección: la página decía que una piscina de la mina quedó tapada en 2014. Ese año se autorizó taparla, y no se sabe cuándo ocurrió. La empresa tiene hasta el 18 de enero para explicar por qué falta.','Se agregan los análisis que dice tener la Municipalidad de Talagante, con manganeso y cobre elevados. No se encontraron las cifras.','Nuevos enlaces a dos sitios no oficiales: quepuedocomprar.cl, para ver qué comprar alimento por alimento, y el mapa del Observatorio Ciudadano Río Mapocho, con lo que reporta la gente.']},
 {f:'2026-12-25T22:32',t:'Los otros metales del río',c:['Datos suma una tabla con ocho metales: la norma de riego, lo más alto que se midió en el Mapocho y la fecha del último dato publicado.','Siete pasaron la norma: cobre, manganeso, cadmio, hierro, cobalto, aluminio y zinc. A diario se publica solo el manganeso.','El mercurio aparece como suspendido en todos los análisis de la DGA por este derrame.']},
 {f:'2026-12-25T22:11',t:'Se abren todas las bocatomas de riego',c:['El Gobierno ordena abrir las 18 bocatomas que seguían cerradas. No se encontraron publicados los resultados que lo respaldan. Riego pasa de rojo a amarillo en el semáforo.','Las lechugas regadas por surcos con el Mapocho siguen sin poder venderse.','Se agrega la querella que presentó el Gobierno por la Ley de Seguridad del Estado.','El manganeso en la bocatoma San Enrique baja a 0,601 mg/L a las 19:00. Para producir agua potable debe mantenerse bajo 0,6.']},
