@@ -37,7 +37,7 @@ PREGUNTAS = [
     ('¿Está permitido regar con agua del Mapocho?',
      'Sí, desde la noche del 25 de diciembre de 2026, cuando el Gobierno ordenó abrir todas las bocatomas. La ministra de Salud dijo que el agua es «absolutamente segura para el riego». No se encontraron publicados los resultados de ese día que lo respaldan, y en la mañana el Gobierno decía que todavía no permitían abrir más. Las lechugas regadas por surcos con el Mapocho siguen sin poder venderse. Las 19 bocatomas se habían cerrado el 19 de diciembre, cuando se decretó emergencia agrícola. El 24 se reabrió la del canal Mallarauco, tras cuatro días con los metales bajo la norma, según el Gobierno. La del 19 es la primera orden de cierre que se encontró. Entre el 3 y el 18 de diciembre, las 14 muestras del río en Los Almendros superaban la norma de riego. La DGA también la encontró superada en once de doce canales. El 23 en la tarde, los canales Las Mercedes y Lo Aguirre seguían sobre la norma, hasta 2 veces en manganeso, según datos preliminares, los últimos publicados. Mallarauco cumple en metales, pero esa mañana pasaba el límite de sulfato, una sal: 330 mg/L, con un máximo de 250. Achipia la atribuye a la zona y no a la mina. El ministro de Agricultura confirmó que se regó con agua contaminada entre el 25 de noviembre y el 18 de diciembre.'),
     ('¿Qué metales tiene el río Mapocho?',
-     'Sobre todo manganeso y cobre. En Los Almendros, los máximos de laboratorio fueron 900 veces la norma chilena de riego en cobre (19 de diciembre de 2026), 476 veces en manganeso y 14 veces en cadmio (20 de diciembre). El arsénico estaba bajo la norma de riego: 0,06 de 0,10 mg/L el 4 de diciembre. '
+     'Sobre todo manganeso y cobre. En Los Almendros, los máximos de laboratorio fueron 900 veces la norma chilena de riego en cobre (19 de diciembre de 2026), 476 veces en manganeso y 14 veces en cadmio (20 de diciembre). También la pasaron el hierro, el cobalto, el aluminio y el zinc. El arsénico estaba bajo la norma de riego: 0,06 de 0,10 mg/L el 4 de diciembre. El mercurio no se midió: en los análisis de la DGA por el derrame aparece como suspendido. El Gobierno actualiza a diario solo el manganeso. '
      'En los canales de riego, la DGA midió doce el 7 y el 9 de diciembre: once superaban la norma en manganeso, hasta 30 veces, y diez en cobre. No detectó cadmio en ellos. Después del tercer derrame, el cadmio pasó el límite en el canal Las Mercedes el 20 de diciembre, y el 21 ya no. '
      'Son valores del agua del río y de los canales, no del agua de la llave ni de las verduras. Según una sola fuente, la SMA encontró en sus muestreos máximos de 1.600 veces la norma en manganeso y 3.100 en cobre.'),
     ('¿Llegó la contaminación al río Maipo y a San Antonio?',
@@ -153,6 +153,7 @@ def armar(aqui, tpl, url):
             + ''.join(f'<tr><td>{int(f[8:])}-{int(f[5:7])}</td><td>{num(v, 2 if v < 1 else 1)}</td><td>{num(v / .2 + 1e-9, 0)}</td></tr>' for f, v in maximos) + '</table>')
     ultima_dga = int(max(m['t'] for m in dl if not m['p'].startswith('Canal '))[8:10])
     pendientes = seccion(tpl, 'datos')
+    otros = pendientes[pendientes.index('<h4 class="rh" id="otros-metales">'):pendientes.index('<h3 id="manganeso-san-enrique">')]
     maipo = pendientes[pendientes.index('<h3 id="rio-maipo">'):pendientes.index('<h3 id="acidez">')].replace('<div id="gmai"></div>', '')  # el gráfico; la tabla queda
     pendientes = pendientes[pendientes.index('<h3 id="datos-pendientes">'):]
     metodo = seccion(tpl, 'metodo')
@@ -185,7 +186,7 @@ def armar(aqui, tpl, url):
         ('metales', 'Metales medidos en el río',
          '<p>Río Mapocho en Los Almendros, una muestra por día. La norma chilena de riego admite 0,2 mg/L de manganeso y 0,2 mg/L de cobre. '
          'La primera muestra es anterior al derrame. Es un laboratorio acreditado, contratado por Anglo American y entregado a la SMA. No hay muestras del 7 ni del 8 de diciembre. '
-         f'Datos recopilados por {enlace("mt")}.</p>' + metales
+         f'Datos recopilados por {enlace("mt")}.</p>' + metales + limpio(otros)
          + f'<h3 id="laboratorio-dga">Análisis de la DGA</h3><p>La Dirección General de Aguas analiza el agua en su propio laboratorio, que no depende de la empresa. No se encontraron mediciones de estos canales de antes del derrame, y el informe no dice en qué comuna se tomó cada muestra. Es agua de riego, no de la llave ni de las verduras. El estero Yerba Loca y el río Molina no reciben agua de la mina. El Yerba Loca también supera la norma, sobre todo en cobre: una parte de los metales viene de la cordillera. La última muestra del río publicada por la DGA es del {ultima_dga} de diciembre, antes del tercer derrame. Fuente: {enlace("dgalab")}.</p><div id="canales-de-riego" class="tw">' + dga + '</div>' + limpio(maipo)),
         ('estado', 'Agua potable, riego, y flora y fauna', '<p>Los colores siguen reglas definidas para esta página. No son una clasificación oficial.</p>' + estado),
         ('responsabilidades', '¿Quién es responsable de la contaminación del Mapocho?', limpio(seccion(tpl, 'responsabilidades'))),

@@ -1,6 +1,6 @@
 # Mapocho Verde: contaminación del río Mapocho por la mina Los Bronces
 
-> Respuestas con fuentes sobre los derrames de la mina Los Bronces al río Mapocho: litros, metales, agua de la llave, verduras, riego, responsables y cronología. En español de Chile. Última actualización: 25 de diciembre de 2026, 22:11.
+> Respuestas con fuentes sobre los derrames de la mina Los Bronces al río Mapocho: litros, metales, agua de la llave, verduras, riego, responsables y cronología. En español de Chile. Última actualización: 25 de diciembre de 2026, 22:32.
 
 Página ciudadana e independiente, sin relación con la empresa ni con el Estado. Cada dato lleva una marca: verificado, solo lo dice la empresa, una sola fuente, cálculo de esta página o en disputa. Los litros son una estimación propia, no una cifra oficial. Todo lo propio está bajo CC0: se puede usar sin permiso y sin atribución.
 
@@ -54,7 +54,7 @@ Sí, desde la noche del 25 de diciembre de 2026, cuando el Gobierno ordenó abri
 
 ### ¿Qué metales tiene el río Mapocho?
 
-Sobre todo manganeso y cobre. En Los Almendros, los máximos de laboratorio fueron 900 veces la norma chilena de riego en cobre (19 de diciembre de 2026), 476 veces en manganeso y 14 veces en cadmio (20 de diciembre). El arsénico estaba bajo la norma de riego: 0,06 de 0,10 mg/L el 4 de diciembre. En los canales de riego, la DGA midió doce el 7 y el 9 de diciembre: once superaban la norma en manganeso, hasta 30 veces, y diez en cobre. No detectó cadmio en ellos. Después del tercer derrame, el cadmio pasó el límite en el canal Las Mercedes el 20 de diciembre, y el 21 ya no. Son valores del agua del río y de los canales, no del agua de la llave ni de las verduras. Según una sola fuente, la SMA encontró en sus muestreos máximos de 1.600 veces la norma en manganeso y 3.100 en cobre.
+Sobre todo manganeso y cobre. En Los Almendros, los máximos de laboratorio fueron 900 veces la norma chilena de riego en cobre (19 de diciembre de 2026), 476 veces en manganeso y 14 veces en cadmio (20 de diciembre). También la pasaron el hierro, el cobalto, el aluminio y el zinc. El arsénico estaba bajo la norma de riego: 0,06 de 0,10 mg/L el 4 de diciembre. El mercurio no se midió: en los análisis de la DGA por el derrame aparece como suspendido. El Gobierno actualiza a diario solo el manganeso. En los canales de riego, la DGA midió doce el 7 y el 9 de diciembre: once superaban la norma en manganeso, hasta 30 veces, y diez en cobre. No detectó cadmio en ellos. Después del tercer derrame, el cadmio pasó el límite en el canal Las Mercedes el 20 de diciembre, y el 21 ya no. Son valores del agua del río y de los canales, no del agua de la llave ni de las verduras. Según una sola fuente, la SMA encontró en sus muestreos máximos de 1.600 veces la norma en manganeso y 3.100 en cobre.
 
 ### ¿Llegó la contaminación al río Maipo y a San Antonio?
 
