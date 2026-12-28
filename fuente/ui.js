@@ -1,8 +1,8 @@
 // ===== PARA ACTUALIZAR: si vuelve a haber descarga, poner el caudal en litros por segundo y desde cuándo.
 // El botón «Ahora» suma en vivo desde esa hora.
 // Si no hay acuerdo sobre si paró, «disputa» reemplaza el mensaje. Vaciarla cuando se aclare.
-const AHORA={caudal:0,desde:'2026-12-20T23:51',dato:'2026-12-27T13:32',nota:'Dato de la empresa, compatible con el sensor de la DGA.',
-disputa:'<b>Sin descargas nuevas al 27 de diciembre, según el Gobierno.</b> El sensor del río no muestra agua ácida. El 26 quedaba un vertimiento menor de restos acumulados.'};
+const AHORA={caudal:0,desde:'2026-12-20T23:51',dato:'2026-12-27T23:15',nota:'Dato de la empresa, compatible con el sensor de la DGA.',
+disputa:'<b>Sin descargas nuevas al 27 de diciembre, según el Gobierno.</b> El sensor del río no muestra agua ácida. El tranque Pérez Caldera empezó a vaciarse, y sigue al 87%.'};
 const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
 const T=d=>+new Date(d.length>10?d:d+'T00:00'),TS=EV.map(e=>T(e.d)),NE=EV.length;
 const nf=(v,d=0)=>v.toLocaleString('es-CL',{minimumFractionDigits:d,maximumFractionDigits:d});
@@ -108,7 +108,8 @@ rie:{t:'Riego',r:'Rojo: el agua supera más de 10 veces la norma de riego, o el 
 {d:'2026-12-25T10:00',n:2,o:[['Mapocho',.05]],x:'Solo está abierta la bocatoma de Mallarauco. El Gobierno dice que los resultados todavía no permiten abrir las otras 18, y que las evaluará durante el fin de semana. En los últimos datos publicados, del 23, Las Mercedes y Lo Aguirre seguían sobre la norma. Hay 36 productores que deben eliminar lechugas regadas por surcos con el Mapocho.',c:'v',s:['gob25','voc25','portal','lech36']},
 {d:'2026-12-25T21:00',n:1,o:[['Mapocho',1]],x:'El Gobierno ordena abrir todas las bocatomas y dice que el agua es segura para el riego. No se encontraron publicados los resultados que lo respaldan. En los últimos que hay, del 23, dos canales pasaban la norma hasta 2 veces. Las lechugas regadas por surcos con el Mapocho siguen sin poder venderse.',c:'v',s:['boc25','bocbb','boclt','portal']},
 {d:'2026-12-26T10:29',n:1,o:[['Mapocho',1]],x:'Todas las bocatomas están abiertas. El Gobierno dice que los metales están en los rangos históricos del río, y reconoce que lo habitual es que traiga más cobre que la norma de riego. Las cifras no se encontraron publicadas. En las últimas, del 23, dos canales pasaban la norma hasta 2 veces. Las lechugas se pueden volver a vender, salvo las de un predio.',c:'v',s:['adn26','minsal26','gob26','portal']},
-{d:'2026-12-27T10:58',n:1,o:[['Mapocho',1]],x:'Todas las bocatomas están abiertas. La ministra de Salud reconoce que el agua pasa la norma de riego más de dos veces, en la mediana, y dice que es lo que el río ha traído siempre. No se encontraron las cifras de cada bocatoma. Las lechugas se pueden vender, salvo las de un predio.',c:'v',s:['cho27','gob27','minsal26']}]},
+{d:'2026-12-27T10:58',n:1,o:[['Mapocho',1]],x:'Todas las bocatomas están abiertas. La ministra de Salud dice que por años se ha regado con agua que pasa la norma, y que ahora está igual o mejor. Las lechugas se pueden vender, salvo las de un predio.',c:'v',s:['cho27','gob27','minsal26']},
+{d:'2026-12-27T23:05',n:1,o:[['Mapocho',1]],x:'Todas las bocatomas están abiertas. Según Achipia, el agua pasa la norma de riego 1,3 veces en manganeso y 1,2 en cobre, en la mediana. Los demás metales cumplen. Estima insignificante el riesgo de comer lo que se riega. Las lechugas se pueden vender, salvo las de un predio.',c:'v',s:['ac15','minsal26']}]},
 fau:{t:'Flora y fauna',r:'Rojo: pH del Mapocho bajo 6, el mínimo para la vida acuática, o animales muertos informados.',e:[
 {d:'2002-01-01',n:0,o:[['Mapocho',null]],x:'Los peces, aves, ranas y coipos del río dependen del agua que baja. Sin alerta registrada en esta fecha.',c:'c',s:['df']},
 {d:'2025-06-02',n:1,o:[['Mapocho',null]],x:'La DGA encuentra cobre y manganeso sobre la norma de riego, con el agua de color calipso.',c:'v',s:['dga25']},
