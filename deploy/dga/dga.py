@@ -18,8 +18,11 @@ METALES = {'Manganeso (Mn)': ('mn', 5000), 'Cobre (Cu)': ('cu', 10000), 'Cadmio 
            'Plomo (Pb)': ('pb', 500), 'pH': ('ph', 14)}
 
 PUNTOS = ((r'Río San Francisco.*antes.*Yerba Loca', 'Río San Francisco antes del Yerba Loca'), (r'Estero Yerba Loca antes', 'Estero Yerba Loca'),
-          (r'Río Molina antes', 'Río Molina'), (r'Confluencia (estero )?La Disputada', 'Confluencia La Disputada, bajo la mina'),
-          (r'Estero Plomito', 'Estero Plomito-Dolores, sobre el derrame'), (r'Canal Chinihue', 'Canal Chiñihue'))
+          (r'Río Molina antes', 'Río Molina'), (r'Confluencia ?/? ?(estero )?La Disputada', 'Confluencia La Disputada, bajo la mina'),
+          (r'Estero Plomito', 'Estero Plomito-Dolores, sobre el derrame'), (r'Canal Chinihue', 'Canal Chiñihue'),
+          (r'(MP-?1 |R[ií]o )?Mapocho en Los Almendros', 'Río Mapocho en Los Almendros'), (r'(MP-?2\.1 )?Mapocho en Las Hualtatas|Río Mapocho desp de junta con estero Hualtatas', 'Río Mapocho después del estero Hualtatas'),
+          (r'Estero del Arrayan en la Montosa', 'Estero Arrayán en La Montosa'),
+          (r'P Cabimbao', 'Río Maipo en Cabimbao'), (r'P Desemboca', 'Río Maipo en la desembocadura'))
 
 
 def bajar():
@@ -45,7 +48,10 @@ def numero(t, tope):
 def limpiar(nombre):
     """'P3 - Río San Francisco (antes junta) (B. N° 38)' -> 'Río San Francisco (antes junta)'."""
     n = re.sub(r'\((?:Bid[oó]n|B\.\s*N|C[oó]digo)[^)]*\)', '', nombre)
+    if re.fullmatch(r'\s*FRA NSCA OBS\s*', n, re.I):  # a veces solo viene la sigla de la estación
+        return 'Río San Francisco antes del Yerba Loca'
     n = re.sub(r'^\s*P\s*\d+\s*[-–]?\s*', '', n)
+    n = re.sub(r'^[\w. -]{0,12}NSCA (?:OBS|C)\b[\s,.-]*', '', n, flags=re.I)
     n = re.sub(r'\b(?:en )?FRA NSCA OBS\s*[-.]?\s*', '', n, flags=re.I)
     n = re.sub(r'\s+', ' ', n).strip(' -–,')
     if n.isupper():
@@ -82,7 +88,12 @@ def leer(j, ahora):
                 continue
             if t > ahora + timedelta(hours=2) or emision < t - timedelta(days=1):
                 raise ValueError(f'informe {i["numero"]}: fecha imposible')
-            m = {'i': re.sub(r'[^\w/-]', '', i['numero'])[:20], 'e': emision.strftime('%Y-%m-%d'), 't': t.strftime('%Y-%m-%dT%H:%M'), 'p': limpiar(e['nombre'])}
+            m = {'mn': None, 'cu': None, 'cd': None, 'i': re.sub(r'[^\w/-]', '', i['numero'])[:20], 'e': emision.strftime('%Y-%m-%d'), 't': t.strftime('%Y-%m-%dT%H:%M')}
+            try:
+                m['p'] = limpiar(e['nombre'])
+            except ValueError as error:  # un nombre que no se entiende no debe dejar la página sin los demás análisis
+                print(f'informe {i["numero"]}, se omite una muestra: {error}', file=sys.stderr)
+                continue
             m.update({k: v[n] for k, v in valores.items()})
             if m.get('mn') is not None or m.get('cu') is not None:
                 muestras.append(m)
