@@ -62,7 +62,7 @@ function sync(){const t=dateAt(pos),i=Math.min(NE-1,Math.floor(pos)),f=pos-i;
  const vivo=live>0;$('#lit').textContent=vivo?nf(c*1e6):nf(c,c&&c<100?1:0);$('#litu').textContent=vivo?'litros':c===1?'millón de litros':'millones de litros';$('#lit').classList.toggle('largo',vivo);
  $('#cd').textContent=now?fd(Date.now(),1):t<T('2026-01-01')?String(new Date(t).getFullYear()):t<T('2026-11-24')?fd(t):fd(t,1);
  const pz=c/2.5;$('#pz').innerHTML=c<.05?(t<R0?'Todavía no hay derrame':'El rebalse está empezando'):`Como <b>${nf(pz,pz<10?1:0)}</b> piscinas olímpicas`;
- const n=Math.round(pz);if(n!==shown){shown=n;const a=8.5/2.5,b=282/2.5;$$('#pool i').forEach((x,k)=>x.className=k<n?(k<a||k>=b?'ac':'ne'):'')}
+ $('#men').hidden=t<T('2026-12-19T00:00');const n=Math.round(pz);if(n!==shown){shown=n;const a=8.5/2.5,b=282/2.5;$$('#pool i').forEach((x,k)=>x.className=k<n?(k<a||k>=b?'ac':'ne'):'')}
  $('#rg').innerHTML=c<.05?'':`Cálculo independiente: entre ${nf(lo)} y ${nf(hi)} millones`;$('#em').innerHTML=c<.05?'':`Lo informado por la empresa suma <b>${nf(em)}</b> millones`;
  const q=rate(t),s=$('#fl');if(now){const h=(Date.now()-T(AHORA.desde))/36e5,vj=(Date.now()-T(AHORA.dato))/864e5;s.className=AHORA.caudal?'fl si':'fl';s.innerHTML=AHORA.caudal?`<b>Sigue saliendo:</b> unos ${nf(AHORA.caudal)} litros por segundo. ${AHORA.nota}`:(AHORA.disputa||`<b>Sin descarga informada</b> desde hace ${h<48?nf(Math.floor(h))+' horas':nf(Math.floor(h/24))+' días'}. ${AHORA.nota}`)+`<br><small>Último dato cargado: ${fd(T(AHORA.dato),1)}.${vj>1.5?' Esto puede haber cambiado.':''}</small>`}
  else if(AHORA.disputa&&t>=T(AHORA.desde)){s.className='fl';s.innerHTML=AHORA.disputa}

@@ -25,6 +25,12 @@ MLITROS = json.loads(leer('datos/litros.json'))['c'][-1] / 100  # el mismo total
 # si el total cambia, esto se detiene hasta que se revisen (también la tabla y las diferencias con la empresa).
 for donde, texto, frase in (('tpl.html', tpl, '¿Los {} millones son el caudal del río?'), ('texto.py', leer('texto.py'), 'Unos {} millones de litros, con un rango')):
     assert frase.format(f'{MLITROS:.0f}') in texto, f'El total ahora es {MLITROS:.0f} millones: revisar los textos de {donde}'
+# Lo mismo con los litros de cada derrame: el primero, el segundo, las descargas menores (del 8 al 18 de diciembre) y el tercero.
+serie, cortes = json.loads(leer('datos/litros.json')), (0, 12, 13 * 24, 24 * 24, -1)  # horas desde el 25 de noviembre
+partes = [[(serie[k][b] - serie[k][a]) / 100 for a, b in zip(cortes, cortes[1:])] for k in ('c', 'lo', 'hi', 'em')]
+assert [round(x, 1) if x < 10 else round(x) for x in partes[0]] == [8.5, 260, 14, 165], partes[0]
+assert [[round(x) for x in p] for p in partes[1:3]] == [[6, 232, 13, 128], [16, 321, 18, 198]], partes[1:3]
+assert [round(x) for x in partes[3]] == [8, 256, 6, 73], partes[3]
 html = html.replace('/*MLITROS*/', f'{MLITROS:.0f}').replace('/*PISCINAS*/', f'{MLITROS / 2.5:.0f}')
 
 # La imagen de la vista previa se hace aparte (preview.py) y también lleva el total. Su dirección cambia con el contenido,
