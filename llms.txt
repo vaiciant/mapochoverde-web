@@ -1,6 +1,6 @@
 # Mapocho Verde: contaminación del río Mapocho por la mina Los Bronces
 
-> Respuestas con fuentes sobre los derrames de la mina Los Bronces al río Mapocho: litros, metales, agua de la llave, verduras, riego, responsables y cronología. En español de Chile. Última actualización: 29 de diciembre de 2026, 14:24.
+> Respuestas con fuentes sobre los derrames de la mina Los Bronces al río Mapocho: litros, metales, agua de la llave, verduras, riego, responsables y cronología. En español de Chile. Última actualización: 29 de diciembre de 2026, 16:03.
 
 Página ciudadana e independiente, sin relación con la empresa ni con el Estado. Cada dato lleva una marca: verificado, solo lo dice la empresa, una sola fuente, cálculo de esta página o en disputa. Los litros son una estimación propia, no una cifra oficial. Todo lo propio está bajo CC0: se puede usar sin permiso y sin atribución.
 
@@ -82,7 +82,7 @@ A las 14:07 del 24 de diciembre de 2026 no se encontraron publicados: la planill
 
 ### ¿Es cierto lo que dice el Gobierno sobre el derrame?
 
-Depende del dicho. Hasta el 29 de diciembre de 2026 se comprobaron 95, del 3 de diciembre en adelante: 20 calzan con otros datos, 26 calzan en parte, 10 afirman más que los datos, 26 no calzan y 13 no se pueden comprobar, porque no se encontró el dato publicado. Lo que dijo sobre el agua de la llave calza: los análisis cumplen la norma. Afirma más que los datos, por ejemplo, que todas las verduras a la venta son seguras: solo hay 12 muestras analizadas, de antes del tercer derrame. No calza, por ejemplo, que no hubiera riesgos significativos para el riego el 7 de diciembre: ese día la DGA midió cinco canales con entre 10 y 30 veces la norma de manganeso. No se puede comprobar, por ejemplo, que la mina aguante otro deshielo como el del 19, porque no se encontró el cálculo. No poder comprobarlo no significa que sea falso. Son los dichos que se encontraron, no todos. La lista está en <a href="#gob-dijo">¿Es cierto lo que dijo el Gobierno?</a>
+Depende del dicho. Hasta el 29 de diciembre de 2026 se comprobaron 100, del 3 de diciembre en adelante: 21 calzan con otros datos, 28 calzan en parte, 10 afirman más que los datos, 27 no calzan y 14 no se pueden comprobar, porque no se encontró el dato publicado. Lo que dijo sobre el agua de la llave calza: los análisis cumplen la norma. Afirma más que los datos, por ejemplo, que todas las verduras a la venta son seguras: solo hay 12 muestras analizadas, de antes del tercer derrame. No calza, por ejemplo, que no hubiera riesgos significativos para el riego el 7 de diciembre: ese día la DGA midió cinco canales con entre 10 y 30 veces la norma de manganeso. No se puede comprobar, por ejemplo, que la mina aguante otro deshielo como el del 19, porque no se encontró el cálculo. No poder comprobarlo no significa que sea falso. Son los dichos que se encontraron, no todos. La lista está en <a href="#gob-dijo">¿Es cierto lo que dijo el Gobierno?</a>
 
 ### ¿Ya se había contaminado el Mapocho en 2025?
 
