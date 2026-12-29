@@ -419,7 +419,7 @@ $('#srcs').innerHTML=Object.values(S).map(s=>`<li><a href="${s[1]}" target="_bla
 $('#rng').max=NE-1;$('#rng').oninput=e=>{stop();setNow(false);tw=null;pos=+e.target.value;const i=Math.round(pos);if(i!==cur)goto(i,{scrub:1});sync()};
 $('#rng').onchange=()=>{goto(Math.round(pos))};
 $('#rng').onkeydown=e=>{const d={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[e.key];if(d){e.preventDefault();e.stopPropagation();stop();goto(cur+d)}};
-$('#play').onclick=()=>playing?stop():play();$('#prev').onclick=()=>{stop();goto(cur-1)};$('#next').onclick=()=>{stop();goto(cur+1)};$('#now').onclick=gotoNow;EK.forEach(k=>$('#e-'+k).onclick=()=>{abierto=abierto===k?null:k;detalle()});$$('#tres button').forEach((b,k)=>b.onclick=()=>{stop();goto(D3[k][0])});$$('#modo button').forEach(b=>b.onclick=()=>setModo(b.dataset.m));
+$('#play').onclick=()=>playing?stop():play();$('#prev').onclick=()=>{stop();goto(cur-1)};$('#next').onclick=()=>{stop();goto(cur+1)};$('#now').onclick=gotoNow;EK.forEach(k=>$('#e-'+k).onclick=()=>{abierto=abierto===k?null:k;detalle();if(abierto&&innerWidth<880)$('#est .fila').scrollIntoView({block:'start',behavior:calm?'auto':'smooth'})});$$('#tres button').forEach((b,k)=>b.onclick=()=>{stop();goto(D3[k][0])});$$('#modo button').forEach(b=>b.onclick=()=>setModo(b.dataset.m));
 $$('#sp button').forEach(b=>b.onclick=()=>{if(innerWidth<880)b=$$('#sp button')[($$('#sp button').indexOf(b)+1)%3];speed=+b.dataset.s;$$('#sp button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
 $$('#eye button').forEach(b=>b.onclick=()=>{cerca=+b.dataset.e;$$('#eye button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#leg').hidden=!!cerca;sync()});
 $$('#cams button').forEach(b=>b.onclick=()=>{stop();setModo('terreno',b.dataset.v)});
